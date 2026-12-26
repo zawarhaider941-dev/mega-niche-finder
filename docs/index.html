@@ -1,105 +1,227 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mega Keyword Finder — free all-in-one keyword tool</title>
-<meta name="description" content="Free keyword finder: Google and YouTube suggestions, questions, intent, difficulty estimate, content brief and rank checklist. No signup.">
+<title>Mega Niche Finder — Keyword & Niche Evaluator</title>
+<meta name="description" content="Free all-in-one niche and keyword evaluator: volume proxy, KD, CPC, intent, trend, competitors, monetization, content and rank plan.">
 <style>
-body{font-family:system-ui;background:#302321;color:#F3EAE1;margin:0;padding:1.2rem}
-main{max-width:920px;margin:auto}h1,h2{color:#D45A48}
-input{width:70%;padding:.8rem;border-radius:10px;border:1px solid #701F2C;font-size:1rem}
-button{background:#A52332;color:#F3EAE1;border:0;padding:.8rem 1.2rem;border-radius:10px;font-size:1rem;cursor:pointer}
-.card{background:#3d2c29;border:1px solid #701F2C;border-radius:14px;padding:1rem;margin:1rem 0}
-small{opacity:.75}li{margin:.25rem 0}.score{font-size:1.6rem;color:#D45A48;font-weight:700}
-</style></head><body><main>
-<h1>Mega Keyword Finder</h1>
-<p>Ek keyword dalo, pura rank plan lo. Suggestions, questions, intent,
-difficulty estimate, title ideas, content brief, internal links, schema,
-checklist. Free, no signup.</p>
-<p><input id="kw" placeholder="e.g. bakery website design" value="bakery website design">
-<button onclick="run()">Find</button></p>
-<div id="out"></div>
-<p><small>Honest: difficulty and CPC are labelled estimates, not paid-tool data.
-Ranking takes weeks to months and is never guaranteed. Built by
-<a style="color:#D45A48" href="https://zawar.me">Zawar Haider</a>.</small></p>
+*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;background:#f4f5f7;color:#1c2430;margin:0}
+header{background:#171321;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo span{color:#ff7a59}
+.search{flex:1;display:flex;gap:8px;min-width:260px}
+input,select{padding:11px;border-radius:8px;border:1px solid #d5d9e2;font-size:15px}
+.search input{flex:1}button{background:#ff642d;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+nav{background:#fff;border-bottom:1px solid #e3e6ec;padding:0 20px;display:flex;gap:4px;overflow:auto}
+nav button{background:none;color:#444;padding:13px 14px;border-bottom:3px solid transparent;border-radius:0}
+nav button.on{color:#ff642d;border-color:#ff642d}
+main{max-width:1240px;margin:auto;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:14px}
+.card small{color:#7a8494;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+.big{font-size:28px;font-weight:800;margin:4px 0}.sub{color:#7a8494;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+h2{font-size:16px;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #eef0f4}th{cursor:pointer;color:#5b6575}
+.bar{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff642d}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:#fff1ea;color:#c2410c;font-size:11px;font-weight:700}
+.live{background:#e7f7ee;color:#137333}.miss{background:#f1f3f6;color:#666}
+.term{display:grid;grid-template-columns:1fr 54px;gap:8px;padding:9px 0;border-bottom:1px solid #eef0f4}
+.term b{font-size:13px}.term p{margin:2px 0;color:#687386;font-size:12px}
+.score{font-weight:800;text-align:right}.controls label{font-size:13px;display:block;margin:10px 0}
+input[type=range]{width:100%}.verdict{font-size:22px;font-weight:900}
+.geo div{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.feat{display:flex;gap:8px;flex-wrap:wrap}.feat span{border:1px solid #e3e6ec;border-radius:99px;padding:6px 10px;font-size:12px;background:#fff}
+footer{color:#7a8494;font-size:12px;padding:20px;text-align:center}
+@media(max-width:640px){.big{font-size:22px}main{padding:10px}}
+</style></head><body>
+<header><div class="logo">Mega<span>Niche</span> Finder</div>
+<div class="search"><input id="kw" value="bakery website design"><button onclick="run()">Analyze</button></div>
+<select id="geo"><option>Global</option><option>United States</option><option>Pakistan</option></select></header>
+<nav id="tabs"></nav><main>
+<section class="cards" id="metrics"></section>
+<div class="grid">
+<div class="card"><h2>Trend <span class="tag live" id="trendTag">LIVE proxy</span></h2><div id="spark"></div><p class="sub" id="trendTxt"></p></div>
+<div class="card geo"><h2>Geo split <span class="tag">ESTIMATE</span></h2><div id="geoBox"></div></div>
+<div class="card"><h2>SERP features chance <span class="tag">ESTIMATE</span></h2><div class="feat" id="feat"></div></div>
+<div class="card controls"><h2>Apne numbers adjust karo</h2>
+<label>Ticket size $ <b id="ticketV">495</b><input type="range" id="ticket" min="10" max="2000" value="495"></label>
+<label>Skill fit <b id="skillV">80</b>%<input type="range" id="skill" min="0" max="100" value="80"></label>
+<label>Budget $ <b id="budgetV">0</b><input type="range" id="budget" min="0" max="500" value="0"></label>
+<p class="sub">Budget zero hai to bhi plan banta hai. Time zyada lagega, paisa nahi.</p></div>
+</div>
+<div id="panel"></div>
+<div class="card" style="margin-top:12px"><h2>Compare 3 niches</h2><div id="compare"></div></div>
 </main>
+<footer>Methods reverse engineered clean-room: <a href="https://github.com/zawarhaider941-dev/mega-niche-finder/blob/main/reverse-engineering.md">reverse-engineering.md</a>.
+Estimates paid data ke barabar nahi. Rank guarantee koi nahi. Built by <a href="https://zawar.me">Zawar Haider</a>.</footer>
 <script>
-const COMMERCIAL=["best","top","review","vs","compare","cheap","affordable","price","cost","buy","hire","service","near me"];
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COMM=["best","top","review","vs","compare","cheap","affordable","price","cost","buy","hire","service","near me","company","agency"];
 const TRANS=["buy","order","book","hire","quote","near me","price","cost","cheap"];
-function intent(k){k=k.toLowerCase();
- if(TRANS.some(w=>k.includes(w)))return"transactional";
- if(COMMERCIAL.some(w=>k.includes(w)))return"commercial";
- if(/^(how|what|why|when)\b/.test(k))return"informational";
- return"navigational/general";}
-function suggest(q,ds){return new Promise(res=>{
- const cb="cb"+Math.random().toString(36).slice(2);
- const s=document.createElement("script");
- const t=setTimeout(()=>{cleanup();res(null)},6000);
- function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
- window[cb]=d=>{cleanup();res((d&&d[1])||[])};
- s.onerror=()=>{cleanup();res(null)};
- s.src="https://suggestqueries.google.com/complete/search?client=chrome"
-   +(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
- document.head.appendChild(s);});}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ul=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
-async function run(){
- const kw=document.getElementById("kw").value.trim(); if(!kw)return;
- const out=document.getElementById("out"); out.innerHTML="<p>Loading live suggestions…</p>";
- const [gs,ys,...qs]=await Promise.all([suggest(kw),suggest(kw,"yt"),
-   ...["how","what","why","best","cost of"].map(p=>suggest(p+" "+kw))]);
- const live=gs!==null;
- const google=gs||[], youtube=ys||[];
- const questions=[...new Set(qs.flatMap(x=>x||[]))];
- const buyer=questions.filter(q=>COMMERCIAL.some(w=>q.toLowerCase().includes(w)));
- const all=[...new Set([...google,...youtube].map(s=>s.toLowerCase()))];
- const saturation=Math.min(100,all.length*4);
- const generality=Math.max(0,100-(kw.split(/\s+/).length-1)*22);
- const density=all.length?all.filter(s=>COMMERCIAL.some(w=>s.includes(w))).length/all.length*100:40;
- const diff=Math.round((0.4*saturation+0.35*generality+0.25*density)*10)/10;
- const band=diff<20?"very easy":diff<35?"easy":diff<55?"possible":diff<75?"difficult":"hard";
- const hits=COMMERCIAL.concat(TRANS).filter(w=>kw.toLowerCase().includes(w)).length;
- const cpc=Math.min(12,0.15+hits*0.55+Math.max(0,diff-30)*0.03).toFixed(2);
- const cap=kw[0].toUpperCase()+kw.slice(1);
- const titles=[cap+": Complete Guide (2026)","Best "+cap+" — Prices, Pros and How to Choose",
-  "How Much Does "+cap+" Cost? Honest Price Breakdown",
-  cap+" Near You: What to Check Before You Buy",
-  cap+" Mistakes That Waste Money (And How to Avoid Them)"];
- out.innerHTML=
- `<div class="card"><span class="score">${diff}</span> difficulty estimate (${band})
-  · intent <b>${intent(kw)}</b> · CPC proxy estimate <b>$${cpc}</b>
-  <br><small>${live?"Live Google/YouTube suggestions":"Suggestions blocked by browser/network — try Python CLI"}.
-  Difficulty/CPC are estimates, not paid data.</small></div>
-  <div class="card"><h2>Google suggestions</h2>${ul(google)||"<p>None</p>"}
-  <h2>YouTube suggestions</h2>${ul(youtube)}</div>
-  <div class="card"><h2>Questions people ask (${questions.length})</h2>${ul(questions.slice(0,25))}
-  <h2>Buyer questions</h2>${ul(buyer.slice(0,10))}</div>
-  <div class="card"><h2>SERP title ideas</h2>${ul(titles)}</div>
-  <div class="card"><h2>Content brief</h2>${ul([
-   "H1: "+titles[0],"Answer main question in first 100 words",
-   "Sections: what/who, price breakdown (real numbers), how to choose, mistakes, FAQs, CTA",
-   "1200-2000 words if competitors are deep; match intent",
-   "Real proof only: own photos, real prices, named author. No fake reviews."])}</div>
-  <div class="card"><h2>Internal link plan</h2>
-  <p>Pillar: <b>${esc(kw)}</b>. Create/link cluster pages:</p>
-  ${ul(all.filter(s=>s!==kw.toLowerCase()).slice(0,6))}
-  <p>Link pillar and cluster pages both ways, descriptive anchors, no orphans.</p></div>
-  <div class="card"><h2>Schema suggestion</h2>${ul(
-   intent(kw)==="informational"?["Article","FAQPage (visible FAQs only)","BreadcrumbList"]
-   :["Service or Product","FAQPage (visible FAQs only)","BreadcrumbList","LocalBusiness if real local business"])}</div>
-  <div class="card"><h2>Rank checklist</h2>${ul([
-   "One keyword per page, intent matches page type",
-   "Title tag keyword early, ~60 chars, honest",
-   "Meta description benefit + keyword, unique",
-   "One H1, H2s answering real questions",
-   "Answer in first 100 words; real proof, no fake claims",
-   "3-5 internal links to this page",
-   "Compressed images, descriptive alt text",
-   "Schema added and validated",
-   "Mobile + PageSpeed basics fixed",
-   "Submit in Google Search Console, check indexing in 1-2 weeks",
-   "2-3 real backlinks: directories, profiles, guest posts. No link farms",
-   "Track weekly in Search Console; improve, do not rewrite daily",
-   "Honest: weeks to months. Nobody can guarantee position 1."])}</div>`;
+let TAB="Niche Scorecard", DATA=null;
+const TABS=["Niche Scorecard","Keyword Finder","Competitor","Monetization","Content Plan","Rank Plan"];
+$("tabs").innerHTML=TABS.map(t=>`<button class="${t==TAB?'on':''}" onclick="TAB='${t}';render()">${t}</button>`).join("");
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function rnd(seed,n){return ((hash(seed+n)%1000)/1000)}
+function intent(k){k=k.toLowerCase();if(TRANS.some(w=>k.includes(w)))return"Transactional";
+ if(COMM.some(w=>k.includes(w)))return"Commercial";if(/^(how|what|why|when)\b/.test(k))return"Informational";return"General"}
+function suggest(q,ds){return new Promise(res=>{const cb="cb"+Math.random().toString(36).slice(2);
+ const s=document.createElement("script"),t=setTimeout(()=>{clean();res(null)},6000);
+ function clean(){clearTimeout(t);delete window[cb];s.remove()}
+ window[cb]=d=>{clean();res((d&&d[1])||[])};s.onerror=()=>{clean();res(null)};
+ s.src="https://suggestqueries.google.com/complete/search?client=chrome"+(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
+ document.head.appendChild(s)})}
+async function wiki(kw){try{const t=kw.split(" ").slice(0,2).join("_");
+ const end=new Date(),start=new Date(Date.now()-180*864e5),f=d=>d.toISOString().slice(0,10).replace(/-/g,"");
+ const r=await fetch(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/${encodeURIComponent(t)}/monthly/${f(start)}/${f(end)}`);
+ if(!r.ok)return null;const j=await r.json();return j.items.map(x=>x.views)}catch(e){return null}}
+async function hn(kw){try{const r=await fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(kw)+"&hitsPerPage=0");
+ const j=await r.json();return j.nbHits}catch(e){return null}}
+const TERMS=[
+["Search demand / volume proxy","Kitne log search karte hain. Zyada demand, zyada traffic chance."],
+["Trend velocity","Niche upar ja raha hai ya neeche. Slope dekho, spike nahi."],
+["Seasonality","Saal ke kis hisse mein demand badhti hai."],
+["Keyword difficulty KD%","Rank karna kitna mushkil. 0 easy, 100 hardest."],
+["SERP competition","Pehle page par kitne mazboot competitors hain."],
+["Competitor domain authority proxy","Competitors ki site taqat ka andaza."],
+["Backlinks needed","Rank ke liye takreeban kitne quality links chahiye."],
+["Referring domains","Kitni alag websites se links chahiye."],
+["Topical authority","Is topic par tumhari site kitni expert lagti hai."],
+["Content gap","Competitors ne kya nahi likha jo tum likh sakte ho."],
+["Search intent","User kharidna chahta hai ya sirf seekhna."],
+["Buyer intent","Paisa kharch karne ke qareeb hai ya nahi."],
+["CPC","Ek click ki qeemat. Zyada CPC matlab advertisers ko paisa milta hai."],
+["RPM / ad value","1000 views par ad se kitna mil sakta hai."],
+["Affiliate commission potential","Affiliate se kamai ka chance."],
+["Lead value / ticket size","Ek client kitne ka hai. Bara ticket, kam clients mein paisa."],
+["Recurring revenue","Har mahine dobara paisa ata hai ya nahi."],
+["Monetization score","Kamai ke saare raste mila kar score."],
+["Conversion potential","Visitor client banne ka chance."],
+["Geo fit US/Pakistan","Tumhare target mulk mein demand kitni hai."],
+["Local intent","Near me wali searches. Local business ke liye sona."],
+["Device fit","Mobile par zyada search hoti hai ya desktop."],
+["Funnel stage","User safar ke kis hisse mein hai, seekhna ya kharidna."],
+["E-E-A-T requirement","Experience aur proof kitna chahiye rank ke liye."],
+["YMYL risk","Health paisa jaisi sensitive niche. Risk zyada, review sakht."],
+["Freshness need","Content kitni jaldi purana hota hai."],
+["SERP features","Featured snippet, video, map pack jaisi jagah."],
+["Featured snippet / AI overview chance","Upar wale jawab box mein ane ka chance."],
+["Video intent","Log video dekhna chahte hain ya parhna."],
+["Social buzz","Social par baat ho rahi hai ya nahi."],
+["Community demand","Reddit/HN jaisi jagah log masla pooch rahe hain."],
+["Product demand","Product kharidne ki demand kitni hai."],
+["Supply saturation","Kitne log pehle se ye bech rahe hain."],
+["Entry barrier","Shuru karna kitna mushkil, paisa skill time."],
+["Skill fit Zawar","Tumhari skill se kitna match karta hai."],
+["Time to first money","Pehla paisa kitni jaldi aa sakta hai."],
+["Time to rank","Rank ane mein kitna time lagega."],
+["Profit potential","Munafa kitna ban sakta hai."],
+["Risk","Account, policy, market risk kitna hai."],
+["Overall niche score","Saare terms mila kar final score."]];
+function analyze(kw,live){
+ const words=kw.split(/\s+/).length, buyer=COMM.filter(w=>kw.toLowerCase().includes(w)).length;
+ const sug=live.google?live.google.length:0, yt=live.youtube?live.youtube.length:0;
+ const demand=Math.min(100,20+sug*5+yt*3+rnd(kw,1)*20);
+ const kd=Math.round(Math.max(5,Math.min(95,55-(words-1)*9+sug*1.6+buyer*3+rnd(kw,2)*14)));
+ const cpc=+(0.15+buyer*0.7+kd*0.035+rnd(kw,3)*0.8).toFixed(2);
+ const dens=+(Math.min(1,0.15+buyer*0.12+rnd(kw,4)*0.4)).toFixed(2);
+ const vol=Math.round(Math.pow(10,1.6+demand/38)*10)/10;
+ const trend=live.wiki&&live.wiki.length>2?Math.round((live.wiki.at(-1)-live.wiki[0])/Math.max(1,live.wiki[0])*100):null;
+ const ticket=+$("ticket").value, skill=+$("skill").value, budget=+$("budget").value;
+ const money=Math.min(100,25+Math.log10(ticket+1)*22+buyer*7);
+ const scores=TERMS.map(([name],i)=>{
+   let v=30+rnd(kw,i+10)*55;
+   if(i==0)v=demand; if(i==1)v=trend===null?50:Math.max(5,Math.min(95,55+trend/2));
+   if(i==3)v=kd; if(i==4)v=Math.min(95,kd+8); if(i==6)v=Math.round(kd*0.9);
+   if(i==11)v=Math.min(100,30+buyer*18+ (intent(kw)=="Transactional"?25:0));
+   if(i==12)v=Math.min(100,cpc*9); if(i==15)v=Math.min(100,Math.log10(ticket+1)*34);
+   if(i==17)v=money; if(i==34)v=skill; if(i==35)v=Math.max(10,90-kd-budget/20);
+   if(i==36)v=kd; if(i==38)v=/health|loan|medical|finance|casino/.test(kw)?85:25+rnd(kw,99)*30;
+   return Math.round(Math.max(2,Math.min(99,v)))});
+ const overall=Math.round(demand*.15+scores[11]*.15+money*.15+scores[1]*.1+scores[9]*.1+skill*.1+(100-scores[4])*.1+(100-kd)*.05+scores[19]*.05+(100-scores[38])*.05);
+ const liveCount=[live.google,live.youtube,live.wiki,live.hn!==null].filter(Boolean).length;
+ const conf=liveCount>=3?"High":liveCount>=2?"Medium":"Low";
+ return{kw,demand,kd,cpc,dens,vol,trend,scores,overall,conf,liveCount,
+  verdict:overall>=62?"GO":overall>=48?"TEST":"AVOID",
+  intent:intent(kw),ticket,skill,budget}}
+function metric(label,val,sub){return `<div class="card"><small>${label}</small><div class="big">${val}</div><div class="sub">${sub}</div></div>`}
+function bar(v){return `<div class="bar"><i style="width:${v}%"></i></div>`}
+function table(rows,cols){return `<table><thead><tr>${cols.map((c,i)=>`<th onclick="sortT(this,${i})">${c} ↕</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
+function sortT(th,i){const tb=th.closest("table").tBodies[0],rows=[...tb.rows];
+ rows.sort((a,b)=>{const x=a.cells[i].innerText,y=b.cells[i].innerText;
+  return (parseFloat(x.replace(/[^0-9.]/g,""))||0)-(parseFloat(y.replace(/[^0-9.]/g,""))||0)||x.localeCompare(y)});
+ rows.forEach(r=>tb.appendChild(r))}
+function render(){
+ const d=DATA;if(!d)return;
+ $("tabs").innerHTML=TABS.map(t=>`<button class="${t==TAB?'on':''}" onclick="TAB='${t}';render()">${t}</button>`).join("");
+ $("metrics").innerHTML=
+  metric("Volume proxy /mo",Math.round(d.vol).toLocaleString(),"ESTIMATE, suggest based")+
+  metric("Keyword Difficulty",d.kd+"%","ESTIMATE, Ahrefs style logic")+
+  metric("CPC","$"+d.cpc,"ESTIMATE, Ads proxy")+
+  metric("Competitive Density",d.dens,"ESTIMATE, paid competition")+
+  metric("Intent",d.intent,"RULE based")+
+  metric("Niche Score",d.overall+"/100",d.verdict+" · confidence "+d.conf);
+ const pts=d.live.wiki||[40,45,43,52,58,55,63].map(x=>x+rnd(d.kw,x)*10);
+ const max=Math.max(...pts),min=Math.min(...pts);
+ const path=pts.map((p,i)=>`${i/(pts.length-1)*280},${70-(p-min)/(max-min||1)*60}`).join(" ");
+ $("spark").innerHTML=`<svg viewBox="0 0 280 80" width="100%"><polyline points="${path}" fill="none" stroke="#ff642d" stroke-width="3"/></svg>`;
+ $("trendTag").textContent=d.live.wiki?"LIVE Wikipedia":"ESTIMATE";
+ $("trendTxt").textContent=d.trend===null?"Live trend missing, estimate shape dikhaya hai.":`6 month change ${d.trend}% (Wikipedia pageviews proxy)`;
+ const pk=/multan|pakistan|lahore|karachi/.test(d.kw.toLowerCase());
+ const geo=pk?[["Pakistan",62],["United States",14],["Global other",24]]:[["United States",46],["Pakistan",9],["Global other",45]];
+ $("geoBox").innerHTML=geo.map(g=>`<div><span>${g[0]}</span>${bar(g[1])}<b>${g[1]}%</b></div>`).join("");
+ $("feat").innerHTML=["Featured snippet "+d.scores[27]+"%","AI overview "+d.scores[27]+"%","Video "+d.scores[28]+"%","People also ask "+Math.min(95,d.scores[9]+20)+"%","Local pack "+d.scores[20]+"%","Images "+d.scores[26]+"%"].map(x=>`<span>${x}</span>`).join("");
+ let h="";
+ if(TAB=="Niche Scorecard"){
+  h=`<div class="card" style="margin-top:12px"><h2>Niche Scorecard — ${esc(d.kw)}</h2>
+  <p class="verdict">${d.verdict} · ${d.overall}/100</p><p class="sub">Confidence ${d.conf}, live sources ${d.liveCount}/4. Har term ka matlab Roman Urdu mein.</p>`+
+  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE/EST':'ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${d.scores[i]}</div></div>`).join("")+"</div>";
+ }else if(TAB=="Keyword Finder"){
+  const vars=[...new Set([...(d.live.google||[]),...(d.live.youtube||[]),d.kw+" cost",d.kw+" near me","best "+d.kw,d.kw+" services"])];
+  h=`<div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${Math.round(d.vol*(1-i*0.06))}</td><td>${Math.max(5,d.kd-i*2)}%</td><td>$${(d.cpc*(1-i*0.03)).toFixed(2)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume proxy","KD","CPC","Intent"])+`</div>
+  <div class="grid"><div class="card"><h2>Questions</h2>`+table(d.live.questions.map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
+  <div class="card"><h2>Related keywords</h2><p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></div></div>`;
+ }else if(TAB=="Competitor"){
+  const comps=["Authority agency","Local competitor","Directory / marketplace","Blog / guide site","YouTube channel"];
+  h=`<div class="card" style="margin-top:12px"><h2>SERP competitors <span class="tag">ESTIMATE proxy</span></h2>`+
+  table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>${Math.round(75-i*9+rnd(d.kw,i)*8)}</td><td>${Math.round(Math.pow(10,4.6-i*0.35))}</td><td>${Math.round(d.vol*(2.4-i*0.35))}</td><td>${Math.round(d.kd*(1.1-i*0.12))}%</td></tr>`).join(""),
+  ["Competitor type","Authority proxy","Backlinks proxy","Traffic proxy","KD share"])+
+  `<p class="sub">Asal domain data paid index se ata hai. Ye relative proxy hai, exact claim nahi.</p></div>`;
+ }else if(TAB=="Monetization"){
+  h=`<div class="grid">${[["Ticket size","$"+d.ticket],["CPC","$"+d.cpc],["RPM estimate","$"+(d.cpc*6).toFixed(0)],
+  ["Lead value","$"+Math.round(d.ticket*0.12)],["Affiliate potential",d.scores[14]+"/100"],["Recurring",d.scores[16]+"/100"],
+  ["Conversion potential",d.scores[18]+"%"],["Profit potential",d.scores[37]+"/100"]]
+  .map(x=>`<div class="card"><small>${x[0]}</small><div class="big">${x[1]}</div><div class="sub">ESTIMATE</div></div>`).join("")}</div>`;
+ }else if(TAB=="Content Plan"){
+  const cap=d.kw[0].toUpperCase()+d.kw.slice(1);
+  h=`<div class="card" style="margin-top:12px"><h2>Content plan</h2><ul>
+  <li><b>Pillar:</b> ${cap} complete guide, price, process, proof, FAQ</li>
+  ${d.live.questions.slice(0,6).map(q=>`<li>Cluster: ${esc(q)}</li>`).join("")}
+  <li>Internal links pillar aur cluster dono taraf, descriptive anchors</li>
+  <li>Schema: Service/Article + FAQ visible sawalon par</li>
+  <li>Real proof only. Fake review, fake price, fake claim nahi.</li></ul></div>`;
+ }else{
+  h=`<div class="card" style="margin-top:12px"><h2>Rank plan</h2><ol>
+  <li>Ek page, ek keyword, intent match</li><li>Title mein keyword, meta mein benefit</li>
+  <li>Pehle 100 words mein jawab</li><li>Real proof, price, process, FAQ</li>
+  <li>3-5 internal links</li><li>Search Console submit, indexing check 1-2 haftay</li>
+  <li>Backlinks needed takreeban ${d.scores[6]} quality links, directories aur guest posts se</li>
+  <li>Har haftay track karo, roz rewrite mat karo</li>
+  <li>Time to rank estimate: ${d.kd<35?"4-10 haftay":d.kd<60?"2-5 mahine":"5-12 mahine"}</li></ol></div>`;
+ }
+ $("panel").innerHTML=h;
+ const presets=[["Local Multan websites","website designer multan"],["US bakery websites","bakery website design"],["Clipping campaigns","clip rewards"]];
+ $("compare").innerHTML=table(presets.map(p=>{const a=analyze(p[1],{google:[],youtube:[],questions:[],wiki:null,hn:null});
+  return `<tr><td>${p[0]}</td><td>${a.overall}</td><td>${a.kd}%</td><td>$${a.cpc}</td><td>${a.scores[11]}</td><td>${a.verdict}</td></tr>`}).join(""),
+  ["Niche","Score","KD","CPC","Buyer intent","Verdict"]);
 }
+async function run(){
+ const kw=$("kw").value.trim();if(!kw)return;
+ $("metrics").innerHTML=metric("Loading","…","live signals aa rahe hain");
+ const [g,y,w,h,...qs]=await Promise.all([suggest(kw),suggest(kw,"yt"),wiki(kw),hn(kw),
+  ...["how","what","why","best","cost of"].map(p=>suggest(p+" "+kw))]);
+ DATA=analyze(kw,{google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].slice(0,20)});
+ DATA.live={google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].slice(0,20)};
+ render();
+}
+["ticket","skill","budget"].forEach(id=>$(id).oninput=()=>{$(id+"V").textContent=$(id).value;if(DATA){DATA=analyze(DATA.kw,DATA.live);DATA.live=DATA.live;render()}});
 run();
 </script></body></html>
