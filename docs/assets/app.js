@@ -5,8 +5,12 @@ const TRANS=["buy","order","book","hire","quote","near me","price","cost","cheap
 let TAB=document.body.dataset.page||"Niche Scorecard", DATA=null;
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function rnd(seed,n){return ((hash(seed+n)%1000)/1000)}
-function intent(k){k=k.toLowerCase();if(TRANS.some(w=>k.includes(w)))return"Transactional";
- if(COMM.some(w=>k.includes(w)))return"Commercial";if(/^(how|what|why|when)\b/.test(k))return"Informational";return"General"}
+function hasWord(k,w){return new RegExp("\\b"+w.replace(/ /g,"\\s+")+"\\b").test(k)}
+function intent(k){k=k.toLowerCase();
+ if(/\b(how much|price|cost|pricing|buy|order|book|hire|quote|near me|cheap)\b/.test(k))return"Transactional";
+ if(/\b(best|top|review|reviews|vs|compare|comparison|affordable|service|services|company|agency|alternative|alternatives)\b/.test(k))return"Commercial";
+ if(/^(how|what|why|when|where|who|can|is|do|does)\b/.test(k))return"Informational";
+ return"General"}
 
 const COUNTRIES={
 "Global":{gl:"us",hl:"en",cur:"USD",tier:1,rpm:[8,25],cpc:[0.5,3],lang:"English",payout:"Payoneer/Wise IBAN",geo:70},
@@ -22,17 +26,18 @@ const COUNTRIES={
 "Saudi Arabia":{gl:"sa",hl:"en",cur:"SAR",tier:2,rpm:[6,20],cpc:[0.4,3],lang:"Arabic/English",payout:"Payoneer/Wise, Gulf clients",geo:74}};
 function country(){const g=$("geo");return COUNTRIES[g?g.value:"Global"]||COUNTRIES.Global}
 function countryName(){const g=$("geo");return g?g.value:"Global"}
+function fetchT(u,ms=4500){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
 function suggest(q,ds){return new Promise(res=>{const cb="cb"+Math.random().toString(36).slice(2);
- const s=document.createElement("script"),t=setTimeout(()=>{clean();res(null)},6000);
+ const s=document.createElement("script"),t=setTimeout(()=>{clean();res(null)},4000);
  function clean(){clearTimeout(t);delete window[cb];s.remove()}
  window[cb]=d=>{clean();res((d&&d[1])||[])};s.onerror=()=>{clean();res(null)};
  const C=country();s.src="https://suggestqueries.google.com/complete/search?client=chrome&gl="+C.gl+"&hl="+C.hl+(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
  document.head.appendChild(s)})}
 async function wiki(kw){try{const t=kw.split(" ").slice(0,2).join("_");
  const end=new Date(),start=new Date(Date.now()-180*864e5),f=d=>d.toISOString().slice(0,10).replace(/-/g,"");
- const r=await fetch(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/${encodeURIComponent(t)}/monthly/${f(start)}/${f(end)}`);
+ const r=await fetchT(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/${encodeURIComponent(t)}/monthly/${f(start)}/${f(end)}`);
  if(!r.ok)return null;const j=await r.json();return j.items.map(x=>x.views)}catch(e){return null}}
-async function hn(kw){try{const r=await fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(kw)+"&hitsPerPage=0");
+async function hn(kw){try{const r=await fetchT("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(kw)+"&hitsPerPage=0");
  const j=await r.json();return j.nbHits}catch(e){return null}}
 const TERMS=[
 ["Search demand / volume proxy","Kitne log search karte hain. Zyada demand, zyada traffic chance."],
@@ -77,8 +82,10 @@ const TERMS=[
 ["Overall niche score","Saare terms mila kar final score."]];
 function analyze(kw,live){
  const words=kw.split(/\s+/).length, buyer=COMM.filter(w=>kw.toLowerCase().includes(w)).length;
- const sug=live.google?live.google.length:0, yt=live.youtube?live.youtube.length:0;
- const demand=Math.min(100,20+sug*5+yt*3+rnd(kw,1)*20);
+ const toks=kw.toLowerCase().split(/\s+/).filter(t=>t.length>2);
+ const rel=a=>a?a.filter(x=>toks.some(t=>x.toLowerCase().includes(t))).length:0;
+ const sug=rel(live.google), yt=rel(live.youtube);
+ const demand=Math.round(Math.max(3,Math.min(92,12+Math.min(sug,10)*2.6+Math.min(yt,10)*1.4+rnd(kw,1)*14-Math.max(0,words-2)*7+(words==1?26:0))));
  const kd=Math.round(Math.max(5,Math.min(95,55-(words-1)*9+sug*1.6+buyer*3+rnd(kw,2)*14)));
  const cpc=+(0.15+buyer*0.7+kd*0.035+rnd(kw,3)*0.8).toFixed(2);
  const dens=+(Math.min(1,0.15+buyer*0.12+rnd(kw,4)*0.4)).toFixed(2);
@@ -97,7 +104,7 @@ function analyze(kw,live){
    return Math.round(Math.max(2,Math.min(99,v)))});
  const overall=Math.round(demand*.15+scores[11]*.15+money*.15+scores[1]*.1+scores[9]*.1+skill*.1+(100-scores[4])*.1+(100-kd)*.05+scores[19]*.05+(100-scores[38])*.05);
  const liveCount=[live.google,live.youtube,live.wiki,live.hn!==null].filter(Boolean).length;
- const conf=liveCount>=3?"High":liveCount>=2?"Medium":"Low";
+ const conf=liveCount>=2?"Medium":"Low"; // estimate confidence kabhi High nahi
  return{kw,demand,kd,cpc,dens,vol,trend,scores,overall,conf,liveCount,
   verdict:overall>=62?"GO":overall>=48?"TEST":"AVOID",
   intent:intent(kw),ticket,skill,budget}}
@@ -110,10 +117,16 @@ function sortT(th,i){const tb=th.closest("table").tBodies[0],rows=[...tb.rows];
  rows.forEach(r=>tb.appendChild(r))}
 
 const TS=()=>new Date().toISOString().slice(0,19).replace("T"," ")+" UTC";
-function volBand(d){const b=d.demand<25?"0–100":d.demand<45?"100–1,000":d.demand<65?"1,000–10,000":d.demand<85?"10,000–100,000":"100,000+";return b+"/mo"}
+function volBand(d){return volBandScore(d.demand)}
+function volBandScore(v){const b=v<18?"0–100":v<38?"100–1,000":v<58?"1,000–10,000":v<78?"10,000–100,000":"100,000+";return b+"/mo"}
+function varMetrics(v,i,d){const w=v.split(/\s+/).length,b=COMM.filter(x=>hasWord(v.toLowerCase(),x)).length;
+ const dem=Math.max(2,d.demand-i*3-Math.max(0,w-3)*9+(w<=2?8:0)+Math.round(rnd(v,7)*8-4));
+ const kd=Math.max(3,Math.min(96,d.kd-Math.max(0,w-3)*7+b*4+Math.round(rnd(v,8)*10-5)));
+ const cpc=Math.max(0.05,d.cpc*(0.55+b*0.35+(intent(v)=="Transactional"?0.5:intent(v)=="Commercial"?0.3:0))+rnd(v,9)*0.4);
+ return{vol:volBandScore(dem),kd:kdBand(kd),cpc:cpcBand(cpc)}}
 function kdBand(k){return Math.max(0,k-15)+"–"+Math.min(100,k+15)+"%"}
 function cpcBand(c){return "$"+(c*0.4).toFixed(2)+"–$"+(c*2.2).toFixed(2)}
-function scoreBand(s,conf){const w=conf=="High"?6:conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
+function scoreBand(s,conf){const w=conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
 function render(){
  const d=DATA;if(!d)return;
  if($("metrics"))$("metrics").innerHTML=
@@ -128,8 +141,8 @@ function render(){
  const path=pts.map((p,i)=>`${i/(pts.length-1)*280},${70-(p-min)/(max-min||1)*60}`).join(" ");
  if($("spark"))$("spark").innerHTML=pts.length>2?`<svg viewBox="0 0 280 80" width="100%"><polyline points="${path}" fill="none" stroke="#ff642d" stroke-width="3"/></svg>`:"<p class=\"sub\">NO DATA — live trend source missing, fake graph nahi banaya.</p>";
  if($("trendTag"))$("trendTag").textContent=d.live.wiki?"LIVE REAL · Wikipedia pageviews · "+TS():"NO DATA";
- if($("trendTxt"))$("trendTxt").textContent=d.trend===null?"NO DATA. Wikipedia par ye topic nahi mila.":`Asal pageviews change ${d.trend}% (Wikipedia, LIVE REAL)`;
- if($("geoBox"))$("geoBox").innerHTML="<p class=\"sub\">NO DATA — geo split exact number paid clickstream se ata hai. Free mein number nahi banaya gaya. Apni site ka asal geo Search Console mein hai.</p>";
+ if($("trendTxt"))$("trendTxt").textContent=d.trend===null?"NO DATA — source fail: Wikipedia Pageviews API par is topic ka page nahi mila ya fetch block hua. Fake trend nahi banaya.":`Asal pageviews change ${d.trend}% (Wikipedia, LIVE REAL)`;
+ if($("geoBox"))$("geoBox").innerHTML="<p class=\"sub\">NO DATA — source missing: geo split exact number paid clickstream (SEMrush/Ahrefs panel) se ata hai. Free mein number nahi banaya gaya. Apni site ka asal geo Search Console mein hai.</p>";
  const chance=v=>v>=65?"High chance":v>=40?"Medium chance":"Low chance";
  if($("feat"))$("feat").innerHTML=[["Featured snippet",d.scores[27]],["AI overview",d.scores[27]],["Video",d.scores[28]],["People also ask",d.scores[9]],["Local pack",d.scores[20]],["Images",d.scores[26]]].map(x=>`<span>${x[0]}: ${chance(x[1])} (RANGE ESTIMATE)</span>`).join("");
  let h="";
@@ -143,8 +156,8 @@ function render(){
   h=`<div class="card" style="margin-top:12px"><h2>Country compare — ${esc(d.kw)} <span class="tag">RANGE ESTIMATE bands</span></h2>`+
   table(ctryRows,["Country","Currency","RPM band","CPC band","Language","Payout fit (Pakistan seller)","Geo score"])+
   `<p class="sub">Selected country: <b>${countryName()}</b> · Google Suggest live gl=${country().gl} hl=${country().hl} (LIVE REAL input). RPM/CPC country tier bands hain, exact nahi.</p></div>
-  <div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${volBand(d)}</td><td>${kdBand(Math.max(5,d.kd-i*2))}</td><td>${cpcBand(d.cpc)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
-  <div class="grid"><div class="card"><h2>Questions</h2>`+table(d.live.questions.map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
+  <div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>{const m=varMetrics(v,i,d);return `<tr><td>${esc(v)}</td><td>${m.vol}</td><td>${m.kd}</td><td>${m.cpc}</td><td>${intent(v)}</td></tr>`}).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
+  <div class="grid"><div class="card"><h2>Questions</h2>`+table((d.live.questions.length?d.live.questions:["NO DATA — live questions source blocked/offline"]).map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
   <div class="card"><h2>Related keywords</h2><p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></div></div>`;
  }else if(TAB=="Competitor"){
   const comps=["Authority agency","Local competitor","Directory / marketplace","Blog / guide site","YouTube channel"];
@@ -191,41 +204,81 @@ function render(){
   ["Niche","Score band","KD band","CPC band","Buyer intent band","Verdict"]);
 }
 
+async function fetchAny(u){
+ const tries=[u,"https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+  "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u),"https://corsproxy.io/?url="+encodeURIComponent(u)];
+ for(const t of tries){try{const r=await fetchT(t,6000);if(r.ok){const txt=await r.text();if(txt&&txt.length>20)return txt}}catch(e){}}
+ return null}
 async function siteAnalyze(mode){
- const url=$("siteUrl").value.trim().replace(/\/$/,""); if(!url)return;
- const box=$("siteOut"); box.innerHTML="<p>Live fetch try kar raha hoon…</p>";
- let html=null,ads="",sitemap=null;
- try{const r=await fetch(url+"/"); if(r.ok)html=await r.text()}catch(e){}
- try{const r=await fetch(url+"/ads.txt"); if(r.ok)ads=await r.text()}catch(e){}
- try{const r=await fetch(url+"/sitemap.xml"); if(r.ok){const t=await r.text(); sitemap=(t.match(/<loc>/g)||[]).length}}catch(e){}
+ const inp=$("siteUrl");let url=(inp?inp.value:"").trim();const box=$("siteOut");
+ if(!url){if(box)box.innerHTML='<p class="sub">Pehle site ka link dalo, jaise zawar.me</p>';return}
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+ url=url.replace(/\/$/,"");
+ if(box)box.innerHTML="<p>Live fetch try kar raha hoon… direct, phir proxy fallback. 10-15 second lag sakte hain.</p>";
+ try{
+ const host=url.replace(/^https?:\/\//,"").split("/")[0];
+ const jget=async u=>{try{const r=await fetchT(u,7000);return r.ok?await r.json():null}catch(e){return null}};
+ const [html,ads,sm,dns,rdap,psi]=await Promise.all([fetchAny(url+"/"),fetchAny(url+"/ads.txt"),fetchAny(url+"/sitemap.xml"),
+  jget("https://dns.google/resolve?name="+host+"&type=A"),
+  jget(/\.(com|net)$/.test(host)?"https://rdap.verisign.com/com/v1/domain/"+host:"https://rdap.org/domain/"+host),
+  jget("https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url="+encodeURIComponent(url)+"&strategy=mobile&category=performance")]);
+ const sitemap=sm?(sm.match(/<loc>/g)||[]).length||null:null;
  const SIG={"AdSense":["adsbygoogle","ca-pub-"],"Ezoic":["ezoic"],"Mediavine":["mediavine"],
  "Amazon affiliate":["amzn.to","amazon."],"Shopify":["cdn.shopify.com","myshopify"],
  "WooCommerce":["woocommerce"],"Stripe":["js.stripe.com"],"PayPal":["paypalobjects"],
  "Donation":["buymeacoffee","ko-fi.com","patreon.com"]};
  let mon=[];
- if(html){const low=html.toLowerCase(); for(const k in SIG) if(SIG[k].some(m=>low.includes(m)))mon.push(k);
-  if(ads.includes("pub-")&&!mon.includes("AdSense"))mon.push("AdSense (ads.txt)")}
+ if(html){const low=html.toLowerCase();for(const k in SIG)if(SIG[k].some(m=>low.includes(m)))mon.push(k);
+  if(ads&&ads.includes("pub-")&&!mon.includes("AdSense"))mon.push("AdSense (ads.txt)")}
  const traf=sitemap?Math.max(10,sitemap*2).toLocaleString()+"–"+(sitemap*400).toLocaleString()+" visits/mo (RANGE ESTIMATE, sitemap "+sitemap+" URLs proxy)":"NO DATA — sitemap fetch nahi hua";
- const earn=mon.length&&sitemap?"$"+Math.round(sitemap*2/1000*3)+"–$"+Math.round(sitemap*400/1000*18)+"/mo (RANGE ESTIMATE, US general RPM band)":"NO DATA — monetization ya traffic signal missing";
+ const earn=mon.length&&sitemap?"$"+Math.round(sitemap*2/1000*3)+"–$"+Math.round(sitemap*400/1000*18)+"/mo (RANGE ESTIMATE, RPM band)":"NO DATA — monetization ya traffic signal missing";
  const siteCard=`<div class="card"><h2>Site Analyzer — ${esc(url)}</h2>
- <p><b>Monetized:</b> ${html?(mon.length?"Haan — "+mon.join(", ")+" (LIVE REAL signals, "+TS()+")":"Signal nahi mila (LIVE REAL fetch)"):"NO DATA — browser CORS se fetch block, Python module use karo"}</p>
- <p><b>Monthly traffic:</b> ${traf}</p>
- <p><b>Monthly earning:</b> ${earn}</p>
- <p class="sub">Sach: Search Console sirf owner ki verified site ka data deta hai. Dusri site ka GSC nahi mil sakta. Apni site ka asal clicks/impressions GSC CSV import se ayega (Python: gsc_csv_import). Exact traffic/earning paid index bhi estimate hi deta hai.</p></div>
-`; const backCard=`<div class="card"><h2>Backlink Analyzer</h2>
- <p><b>Referring domains:</b> NO DATA browser mein — Common Crawl/GitHub proxy Python module se, RANGE ESTIMATE milega, exact nahi.</p>
- <p><b>Referral traffic:</b> RANGE ESTIMATE Python module se. Zyada tar backlinks 0 click bhejte hain. Asal referral sirf owner GA4 mein hai.</p>
- <p class="sub">Apni site: Search Console Links export CSV import = LIVE REAL top linking sites. Exact backlink count Ahrefs index bhi estimate hai.</p></div>`;
- box.innerHTML=mode=="backlink"?backCard:siteCard;
+ <p><b>Monetized:</b> ${html?(mon.length?"Haan — "+mon.join(", ")+" (LIVE REAL signals, "+TS()+")":"Signal nahi mila (LIVE REAL fetch)"):"NO DATA — direct aur proxy dono se fetch block hua. Site galat hai ya bot block hai."}</p>
+ <p><b>Monthly traffic:</b> ${traf}</p><p><b>Monthly earning:</b> ${earn}</p>
+ <p><b>DNS:</b> ${dns&&dns.Answer?"LIVE REAL · "+dns.Answer.length+" A record(s), IP "+esc(dns.Answer[0].data):"NO DATA — DNS-over-HTTPS fail"}</p>
+ <p><b>Domain:</b> ${rdap&&rdap.events?"LIVE REAL RDAP · registered "+esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA — RDAP fail"}</p>
+ <p><b>PageSpeed mobile:</b> ${psi&&psi.lighthouseResult?"LIVE REAL · score "+Math.round(psi.lighthouseResult.categories.performance.score*100)+"/100":"NO DATA — PageSpeed API fail ya quota"}</p>
+ <p><b>Search Console asal data:</b> apni site hai to GSC Performance CSV yahan dalo <input type="file" accept=".csv" onchange="gscImport(this)"> <span id="gscOut"></span></p>
+ <p class="sub">Sach: Search Console sirf owner ki verified site ka data deta hai. Dusri site ka GSC nahi mil sakta.</p></div>`;
+ const backCard=`<div class="card"><h2>Backlink Analyzer — ${esc(url)}</h2>
+ <p><b>Site live fetch:</b> ${html?"Haan, homepage mila (LIVE REAL, "+TS()+")":"NO DATA — fetch block"}</p>
+ <p><b>Sitemap URLs:</b> ${sitemap?sitemap+" (LIVE REAL)":"NO DATA"}</p>
+ <p><b>DNS:</b> ${dns&&dns.Answer?"LIVE REAL · IP "+esc(dns.Answer[0].data):"NO DATA"}</p>
+ <p><b>Domain age source:</b> ${rdap&&rdap.events?"LIVE REAL RDAP · registered "+esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA"}</p>
+ <p><b>Referring domains:</b> NO DATA browser mein — exact backlink count paid index se ata hai, fake number nahi dunga.</p>
+ <p><b>Referral traffic:</b> RANGE ESTIMATE sirf owner GA4 se asal milti hai. Zyada tar backlinks 0 click bhejte hain.</p>
+ <p class="sub">Apni site: Search Console Links export = LIVE REAL top linking sites.</p></div>`;
+ if(box)box.innerHTML=mode=="backlink"?backCard:siteCard;
+ }catch(e){if(box)box.innerHTML='<div class="card"><h2>NO DATA</h2><p>Fetch fail ho gaya. Link check karo aur dobara try karo.</p></div>'}
 }
+function gscImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const lines=String(r.result).split(/\r?\n/).filter(Boolean);
+  let clicks=0,imp=0,rows=0;
+  lines.slice(1).forEach(l=>{const c=l.split(",").map(x=>parseFloat(x.replace(/[^0-9.]/g,"")));if(c.length>=3&&!isNaN(c[1])){clicks+=c[1]||0;imp+=c[2]||0;rows++}});
+  const o=$("gscOut");if(o)o.innerHTML="<b>LIVE REAL GSC import:</b> "+rows+" rows, clicks "+clicks+", impressions "+imp};
+ r.readAsText(f)}
 async function run(){
- const kw=$("kw").value.trim();if(!kw)return;
- if($("metrics"))$("metrics").innerHTML=metric("Loading","…","live signals aa rahe hain");
- const [g,y,w,h,...qs]=await Promise.all([suggest(kw),suggest(kw,"yt"),wiki(kw),hn(kw),
-  ...["how","what","why","best","cost of"].map(p=>suggest(p+" "+kw))]);
- DATA=analyze(kw,{google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].slice(0,20)});
- DATA.live={google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].slice(0,20)};
- render();
+ const kwEl=$("kw");if(!kwEl)return;
+ const kw=kwEl.value.trim();
+ if(!kw){if($("panel"))$("panel").innerHTML='<div class="card"><h2>Keyword dalo</h2><p>Upar box mein niche ya keyword likho, jaise bakery website design, phir Analyze dabao.</p></div>';return}
+ try{
+  // Instant offline result first: panel kabhi khali nahi rahega
+  const empty={google:null,youtube:null,wiki:null,hn:null,questions:[]};
+  DATA=analyze(kw,empty);DATA.live=empty;render();
+  const btn=document.querySelector(".search button");if(btn)btn.textContent="Analyzing…";
+  if($("metrics"))$("metrics").insertAdjacentHTML("afterbegin",metric("Status","Loading live data… "+new Date().toLocaleTimeString(),"Result neeche ready hai. Live signals ate hi update hoga."));
+  const [g,y,w,h,...qs]=await Promise.allSettled([suggest(kw),suggest(kw,"yt"),wiki(kw),hn(kw),
+   ...["how much does","how to","what is","why is","best"].map(p=>suggest(p+" "+kw))]).then(a=>a.map(x=>x.status=="fulfilled"?x.value:null));
+  const live={google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].filter(q=>/^(how|what|why|when|where|who|can|is|do|does|best)\b/i.test(q)&&kw.toLowerCase().split(/\s+/).filter(t=>t.length>2).some(t=>q.toLowerCase().includes(t))).slice(0,20)};
+  DATA=analyze(kw,live);DATA.live=live;render();
+  try{const h=JSON.parse(localStorage.getItem("mnf_history")||"[]");h.push({kw,page:TAB,t:Date.now()});
+   localStorage.setItem("mnf_history",JSON.stringify(h.slice(-200)))}catch(e){}
+  if($("metrics"))$("metrics").insertAdjacentHTML("afterbegin",metric("Last run",new Date().toLocaleTimeString(),"Keyword: "+esc(kw)+" · live sources "+DATA.liveCount+"/4 · dobara Analyze dabane par ye time update hoga"));
+  const btn2=document.querySelector(".search button");if(btn2)btn2.textContent="Analyze";
+ }catch(e){
+  if($("panel"))$("panel").innerHTML='<div class="card"><h2>Error</h2><p>Tool mein masla aya: '+esc(e.message||e)+'</p><p>Page refresh karke dobara try karo.</p></div>';
+ }
 }
-["ticket","skill","budget"].forEach(id=>{if(!$(id))return;$(id).oninput=()=>{$(id+"V").textContent=$(id).value;if(DATA){DATA=analyze(DATA.kw,DATA.live);DATA.live=DATA.live;render()}}});
-if($("kw"))run();
+["ticket","skill","budget"].forEach(id=>{if(!$(id))return;$(id).oninput=()=>{if($(id+"V"))$(id+"V").textContent=$(id).value;if(DATA){const live=DATA.live;DATA=analyze(DATA.kw,live);DATA.live=live;render()}}});
+if($("geo"))$("geo").onchange=()=>run();
+if($("kw")){$("kw").addEventListener("keydown",e=>{if(e.key=="Enter")run()});run()}
