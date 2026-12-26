@@ -215,3 +215,50 @@ def test_innovation_eeat_schema_migration():
     assert hreflang_checker('<link hreflang="en" href="https://x.example/">')["issues"]
     mig=migration_redirect_mapper(["/old/about.html","/gone.html"],["/about.html"])
     assert len(mig["mapping"])==1 and mig["unmatched"]==["/gone.html"]
+
+# ---- v3 competitor-first + proof rule tests ----
+from scoring import score_v3, competitor_opportunity, V3_WEIGHTS, WEIGHTS
+from proof import proof_bundle, proof_for_signal, proof_summary
+
+def test_competitor_is_heaviest_weight():
+    assert abs(WEIGHTS["competition"]) == max(abs(v) for v in WEIGHTS.values())
+    assert V3_WEIGHTS["competitor_opportunity"] == max(V3_WEIGHTS.values())
+    assert V3_WEIGHTS["competitor_opportunity"] > V3_WEIGHTS["demand"] + V3_WEIGHTS["growth"]
+
+def test_competitor_gate_blocks_crowded():
+    crowded = json.loads(json.dumps(BASE))
+    crowded["seed"] = "seo"
+    crowded["estimates"].update({"competition": 100, "demand": 100,
+                                  "monetization": 100, "buyer_intent": 100,
+                                  "content_gap": 0, "fit": 100})
+    s = score_niche(crowded)
+    assert s["v3"]["competitor"]["competitor_pressure"] >= 85
+    assert s["v3"]["score_v3"] <= 45 and s["v3"]["verdict"] == "AVOID"
+
+def test_fewer_competitors_rank_higher():
+    easy = json.loads(json.dumps(BASE)); easy["name"] = "Easy"
+    easy["estimates"]["competition"] = 15; easy["estimates"]["content_gap"] = 85
+    hard = json.loads(json.dumps(BASE)); hard["name"] = "Hard"
+    hard["estimates"]["competition"] = 90; hard["estimates"]["demand"] = 95
+    ranked = rank([(hard, {}), (easy, {})])
+    assert ranked[0]["name"] == "Easy"
+
+def test_proof_no_proof_no_claim():
+    missing = proof_for_signal("google_suggest_count", {"value": None, "source": "missing"}, "seo")
+    assert missing["badge"] == "NO DATA" and missing["verified"] is False
+    old = proof_for_signal("google_suggest_count", {"value": 5, "source": "live"}, "seo")
+    assert old["badge"] == "UNVERIFIED" and old["verified"] is False  # no timestamp
+    live = proof_for_signal("google_suggest_count",
+                            {"value": 5, "source": "live", "timestamp": "2026-12-26T00:00:00+00:00"}, "seo")
+    assert live["badge"] == "LIVE REAL" and live["sample_size"] == 5
+    assert live["source_link"].startswith("https://suggestqueries.google.com/")
+    b = proof_bundle(BASE, {})
+    assert b["verified_count"] == 0 and b["confidence"] == "none"
+    assert "NO DATA" in proof_summary(b)
+    assert b["analyst_estimates"]["verified"] is False
+
+if __name__ == "__main__":
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_"):
+            fn(); print("PASS", name)
+    print("ALL PASS (full suite)")

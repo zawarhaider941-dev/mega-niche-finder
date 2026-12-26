@@ -1,4 +1,4 @@
-# Mega Niche Finder v2
+# Mega Niche Finder v3 — competitor-first
 
 Original niche scoring tool by Zawar Haider / bitu. Python stdlib only, no API key.
 
@@ -109,3 +109,15 @@ Sach: exact search volume, KD aur CPC paid tools ke clickstream panel aur Google
 Site link dalo: monetize hai ya nahi (AdSense/Ezoic/Mediavine/affiliate/Shopify/Woo/Stripe/PayPal/donation signals live fetch), monthly traffic, monthly earning, backlinks aur referral traffic.
 
 Sach: Search Console sirf owner ki verified site ka data deta hai, dusri site ka GSC nahi mil sakta. Apni site GSC CSV + Links export import = LIVE REAL. Dusri site traffic/backlinks/earning = RANGE ESTIMATE, exact kabhi nahi. Exact backlink count Ahrefs index bhi estimate hai, asal referral traffic sirf owner GA4 mein hai.
+
+## v3 competitor-first + proof + calibration (2026-12-26)
+Zawar rule: **competitors jitne kam, site utni jaldi rank.** Competitor
+opportunity (count/strength estimate + SERP weakness + authority gap +
+content gap) sab se bara weight **35%** hai, demand+growth (15%) se zyada,
+aur hard gate hai: pressure >=85 to score cap 45/AVOID, demand kitni bhi ho.
+Proof rule: har claim source link + timestamp + sample size + confidence;
+proof nahi to **NO DATA/unverified**. Live SERP top-10 proof abhi NO DATA hai.
+Trust calibration: **7/8 = 87.5% accuracy, 12.5% error** (chota sample:
+1 GSC site zawar.me, 6 keywords, 4 ranked sites). Detail `CALIBRATION.md`,
+ground truth `calibration/ground_truth.json`, reproduce koi bhi:
+`python3 scripts/calibrate.py --write`

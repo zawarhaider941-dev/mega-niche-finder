@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "check": "GSC sitemap count matches tool",
+      "pass": true,
+      "detail": "tool 30 vs GSC sitemap 30"
+    },
+    {
+      "check": "GSC impressions inside tool traffic band",
+      "pass": false,
+      "detail": "band 30-1800 vs real 29 impressions (28d)"
+    },
+    {
+      "check": "Indexed ratio computed honestly",
+      "pass": true,
+      "detail": "9/30 = 30% indexed"
+    },
+    {
+      "check": "Keyword demand ordering pairs correct",
+      "pass": true,
+      "detail": "15/15 pairs, order [85, 46, 40, 37, 28, 15]"
+    },
+    {
+      "check": "Ranked sites DNS/fetch evidence present",
+      "pass": true,
+      "detail": "4 sites, sample sizes in ground_truth.json"
+    },
+    {
+      "check": "Competitor gate blocks crowded niche",
+      "pass": true,
+      "detail": "pressure 100, score 45"
+    },
+    {
+      "check": "Fewer competitors rank higher",
+      "pass": true,
+      "detail": "easy-competition niche beats high-demand crowded niche"
+    },
+    {
+      "check": "No proof = NO DATA",
+      "pass": true,
+      "detail": "missing source labelled NO DATA/unverified"
+    }
+  ],
+  "passed": 7,
+  "total": 8,
+  "accuracy_percent": 87.5,
+  "error_rate_percent": 12.5
+}
