@@ -1,54 +1,62 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Innovation Tools — Mega Niche Finder</title><meta name="description" content="Decay, cannibalization, topical map, schema, E-E-A-T">
-<link rel="stylesheet" href="assets/style.css?v=5"></head>
-<body data-page=""><header><div class="logo">Mega<span>Niche</span> Finder</div>
-</header><nav><a class="" href="index.html">Home</a><a class="" href="niche-finder.html">Niche Finder</a><a class="" href="keyword-finder.html">Keyword Finder</a><a class="" href="site-analyzer.html">Site Analyzer</a><a class="" href="backlink-analyzer.html">Backlink Analyzer</a><a class="" href="competitor.html">Competitor</a><a class="" href="monetization.html">Monetization</a><a class="" href="content-plan.html">Content Plan</a><a class="" href="rank-plan.html">Rank Plan</a><a class="on" href="innovation.html">Innovation</a></nav><main><div class="hero"><h1>Innovation Tools</h1><p>Khud discover kiye hue tools. Har ek alag section, simple Roman Urdu.</p></div>
-<div class="grid">
-<div class="card"><h2>Content Decay Detector</h2><p class="sub">Purana page gir raha hai? Pehle aur ab ke monthly clicks dalo.</p>
-<label>Pehle clicks <input id="decayOld" type="number" value="1000"></label>
-<label>Ab clicks <input id="decayNew" type="number" value="620"></label>
-<p><button onclick="decay()">Check decay</button></p><div id="decayOut"></div></div>
-<div class="card"><h2>Keyword Cannibalization</h2><p class="sub">Har line: page URL, keyword. Do pages ek keyword par lad rahe hon to pakda jayega.</p>
+<title>More Tools — Mega Niche Finder</title><meta name="description" content="Decay, cannibalization, topical map, schema, E-E-A-T tools.">
+<link rel="stylesheet" href="assets/style.css?v=6"></head>
+<body data-page="">
+<a class="skip" href="#main">Seedha content par jao</a>
+<header><a class="logo" href="index.html">Mega<span>Niche</span> Finder</a></header>
+<nav aria-label="Main"><a class="" href="index.html">Home</a><a class="" href="niche-finder.html">Niche Finder</a><a class="" href="keyword-finder.html">Keyword Finder</a><a class="" href="site-analyzer.html">Site Analyzer</a><a class="" href="backlink-analyzer.html">Backlink Analyzer</a><a class="on" href="innovation.html">More Tools</a></nav>
+<main id="main"><p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> More Tools</p>
+<h1>More Tools</h1>
+<p class="lede">Roz ke kaam ke chote tools. Jo chahiye, usi ko kholo.</p>
+<h2 class="sect">SEO tools</h2>
+<div class="rows"><a class="rowlink" href="competitor.html"><span><b>Competitor Checker</b><small>Pehle page walay kitne mazboot hain</small></span><span aria-hidden="true">→</span></a><a class="rowlink" href="monetization.html"><span><b>Monetization</b><small>Ticket, CPC, RPM, lead value</small></span><span aria-hidden="true">→</span></a><a class="rowlink" href="content-plan.html"><span><b>Content Plan</b><small>Pillar, cluster, internal links</small></span><span aria-hidden="true">→</span></a><a class="rowlink" href="rank-plan.html"><span><b>Rank Plan</b><small>Step by step rank checklist</small></span><span aria-hidden="true">→</span></a></div>
+<h2 class="sect">Innovation tools</h2>
+<details class="adv"><summary>Content Decay Detector — purana page gir raha hai?</summary>
+<p class="sub">Pehle aur ab ke monthly clicks dalo.</p>
+<label class="fld"><span>Pehle clicks</span><input id="decayOld" type="number" value="1000"></label>
+<label class="fld"><span>Ab clicks</span><input id="decayNew" type="number" value="620"></label>
+<p><button onclick="decay()">Check karo</button></p><div id="decayOut"></div></details>
+<details class="adv"><summary>Keyword Cannibalization — do pages lad rahe hain?</summary>
+<p class="sub">Har line: page URL, keyword.</p>
 <textarea id="cannIn" rows="4">/web-design, web designer multan
 /services, web designer multan
 /blog/seo, seo services</textarea>
-<p><button onclick="cann()">Check</button></p><div id="cannOut"></div></div>
-<div class="card"><h2>Topical Map Builder</h2><p class="sub">Topic dalo, pillar aur cluster ka map milega.</p>
-<input id="topicIn" value="bakery website design" style="width:70%">
-<button onclick="topical()">Build map</button><div id="topicOut"></div></div>
-<div class="card"><h2>Schema Generator</h2><p class="sub">Service schema JSON-LD, asal details dalo, fake review nahi.</p>
-<label>Business <input id="schName" value="Zawar Haider"></label>
-<label>Service <input id="schSvc" value="Web Design"></label>
-<label>City <input id="schCity" value="Multan"></label>
-<p><button onclick="schemaGen()">Generate</button></p><pre id="schOut"></pre></div>
-<div class="card"><h2>E-E-A-T Audit</h2><p class="sub">Check karo proof hai ya nahi.</p>
-<label><input type="checkbox" class="eeat"> Asal author naam aur photo</label><br>
-<label><input type="checkbox" class="eeat"> Asal projects / case studies</label><br>
-<label><input type="checkbox" class="eeat"> Asal testimonials</label><br>
-<label><input type="checkbox" class="eeat"> Price saaf likhi hai</label><br>
-<label><input type="checkbox" class="eeat"> Contact asal hai</label>
-<p><button onclick="eeat()">Score</button></p><div id="eeatOut"></div></div>
-<div class="card"><h2>Broken Link + Unlinked Mentions</h2><p class="sub">Python module se chalta hai. Toote links aur bina link wale mentions backlink mauqa hain.</p>
-<p><span class="tag">RANGE ESTIMATE</span> Asal list live fetch se banti hai, browser CORS rokta hai is liye CLI use karo.</p>
-<pre>python3 -c "from src.innovation import broken_link_opportunities"</pre></div>
-</div>
+<p><button onclick="cann()">Check karo</button></p><div id="cannOut"></div></details>
+<details class="adv"><summary>Topical Map Builder — topic ka pura map</summary>
+<label class="fld"><span>Topic</span><input id="topicIn" value="bakery website design"></label>
+<p><button onclick="topical()">Map banao</button></p><div id="topicOut"></div></details>
+<details class="adv"><summary>Schema Generator — Google ko business samjhao</summary>
+<label class="fld"><span>Business naam</span><input id="schName" value="Zawar Haider"></label>
+<label class="fld"><span>Service</span><input id="schSvc" value="Web Design"></label>
+<label class="fld"><span>Sheher (City)</span><input id="schCity" value="Multan"></label>
+<p><button onclick="schemaGen()">Generate karo</button></p><pre id="schOut"></pre></details>
+<details class="adv"><summary>E-E-A-T Audit — proof kitna mazboot hai?</summary>
+<label class="check"><input type="checkbox" class="eeat"> Asal author naam aur photo</label>
+<label class="check"><input type="checkbox" class="eeat"> Asal projects / case studies</label>
+<label class="check"><input type="checkbox" class="eeat"> Asal testimonials</label>
+<label class="check"><input type="checkbox" class="eeat"> Price saaf likhi hai</label>
+<label class="check"><input type="checkbox" class="eeat"> Contact asal hai</label>
+<p><button onclick="eeat()">Score dekho</button></p><div id="eeatOut"></div></details>
+<details class="adv"><summary>Broken Link + Unlinked Mentions — backlink mauqa</summary>
+<p class="sub">Toote links aur bina link wale mentions backlink ka mauqa hain. Ye Python module se chalta hai, browser CORS rokta hai.</p>
+<pre>python3 -c "from src.innovation import broken_link_opportunities"</pre></details>
 <script>
 function decay(){const o=+document.getElementById('decayOld').value,n=+document.getElementById('decayNew').value;
 const p=o?Math.round((n-o)/o*100):0;document.getElementById('decayOut').innerHTML=
-`<p class="verdict">${p}%</p><p>${p<-20?'Decay hai. Page refresh karo, naye sawal, asal proof, internal links.':p<0?'Halki girawat. Nazar rakho.':'Growth hai. Isi page ko aur mazboot karo.'}</p>`}
+'<p class="verdict">'+p+'%</p><p>'+(p<-20?'Decay hai. Page refresh karo, naye sawal, asal proof, internal links.':p<0?'Halki girawat. Nazar rakho.':'Growth hai. Isi page ko aur mazboot karo.')+'</p>'}
 function cann(){const m={};document.getElementById('cannIn').value.split('\n').forEach(l=>{const[a,b]=l.split(',').map(s=>s&&s.trim());if(a&&b)(m[b]=m[b]||[]).push(a)});
 const bad=Object.entries(m).filter(x=>x[1].length>1);
-document.getElementById('cannOut').innerHTML=bad.length?bad.map(x=>`<p><b>${x[0]}</b>: ${x[1].join(', ')} lad rahe hain. Ek page rakho, dusra merge ya alag intent do.</p>`).join(''):'<p>Koi cannibalization nahi mili.</p>'}
+document.getElementById('cannOut').innerHTML=bad.length?bad.map(x=>'<p><b>'+x[0]+'</b>: '+x[1].join(', ')+' lad rahe hain. Ek page rakho, dusra merge ya alag intent do.</p>').join(''):'<p>Koi cannibalization nahi mili.</p>'}
 function topical(){const t=document.getElementById('topicIn').value;
 document.getElementById('topicOut').innerHTML='<ul><li><b>Pillar:</b> '+t+' complete guide</li>'+['cost','near me','best','how to choose','mistakes','faq'].map(s=>'<li>Cluster: '+t+' '+s+'</li>').join('')+'</ul><p class="sub">Pillar aur cluster dono taraf internal links.</p>'}
 function schemaGen(){const n=document.getElementById('schName').value,s=document.getElementById('schSvc').value,c=document.getElementById('schCity').value;
 document.getElementById('schOut').textContent=JSON.stringify({"@context":"https://schema.org","@type":"ProfessionalService",name:n,areaServed:c,makesOffer:{"@type":"Offer",itemOffered:{"@type":"Service",name:s}}},null,2)}
 function eeat(){const all=document.querySelectorAll('.eeat'),got=[...all].filter(x=>x.checked).length;
-document.getElementById('eeatOut').innerHTML=`<p class="verdict">${got}/${all.length}</p><p>${got>=4?'Proof mazboot hai.':got>=2?'Proof adhoora hai, testimonials aur price add karo.':'Proof kamzor hai, Google bharosa nahi karega.'}</p>`}
+document.getElementById('eeatOut').innerHTML='<p class="verdict">'+got+'/'+all.length+'</p><p>'+(got>=4?'Proof mazboot hai.':got>=2?'Proof adhoora hai, testimonials aur price add karo.':'Proof kamzor hai, Google bharosa nahi karega.')+'</p>'}
 </script>
-<div class="card" style="margin-top:12px"><b>Data honesty:</b> <span class="tag live">LIVE REAL</span> asal source + time.
-<span class="tag">RANGE ESTIMATE</span> band + confidence, exact number nahi.
-<span class="tag miss">NO DATA</span> source missing, number banaya hi nahi.</div></main>
-<footer>Free tool by <a href="https://zawar.me">Zawar Haider</a>. Rank guarantee koi nahi.</footer>
-<script src="assets/app.js?v=5"></script></body></html>
+
+<p class="honest"><span class="tag live">LIVE REAL</span> asal data &nbsp;<span class="tag">RANGE ESTIMATE</span> andaza band &nbsp;<span class="tag miss">NO DATA</span> data nahi mila, number nahi banaya</p>
+</main>
+<footer>Free tool by <a href="https://zawar.me">Zawar Haider</a>. Rank ki guarantee koi nahi deta.</footer>
+<script src="assets/app.js?v=6"></script></body></html>

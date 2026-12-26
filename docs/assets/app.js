@@ -129,13 +129,18 @@ function cpcBand(c){return "$"+(c*0.4).toFixed(2)+"–$"+(c*2.2).toFixed(2)}
 function scoreBand(s,conf){const w=conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
 function render(){
  const d=DATA;if(!d)return;
+ const why=d.verdict=="GO"?"Demand aur paisa dono theek hain. Is par kaam shuru kar sakte ho."
+  :d.verdict=="TEST"?"Chance hai lekin pakka nahi. Chota test karo, bara paisa mat lagao."
+  :"Abhi is mein paisa mushkil hai. Dusri niche dekho.";
+ if($("verdict"))$("verdict").innerHTML=`<div class="verdict-card">
+  <p class="verdict">${d.verdict} · ${scoreBand(d.overall,d.conf)}/100</p>
+  <p><b>${esc(d.kw)}</b> — ${why}</p>
+  <p class="sub">Log kya chahte hain (Intent): ${d.intent} · Bharosa (Confidence): ${d.conf} · Live sources ${d.liveCount}/4 · Score RANGE ESTIMATE hai</p></div>`;
  if($("metrics"))$("metrics").innerHTML=
-  metric("Volume band",volBand(d),"RANGE ESTIMATE · confidence "+d.conf+" · exact volume paid Ads data hai, free nahi")+
-  metric("Keyword Difficulty band",kdBand(d.kd),"RANGE ESTIMATE · Ahrefs/SEMrush KD nahi")+
-  metric("CPC band",cpcBand(d.cpc),"RANGE ESTIMATE · Google Ads CPC nahi")+
-  metric("Live Google suggestions",d.live.google?d.live.google.length:"NO DATA",d.live.google?"LIVE REAL · Google Suggest · "+TS():"NO DATA · source missing, number nahi banaya")+
-  metric("Intent",d.intent,"RULE based classification")+
-  metric("Niche Score band",scoreBand(d.overall,d.conf)+"/100",d.verdict+" · RANGE ESTIMATE · confidence "+d.conf);
+  metric("Demand kitni hai (Volume)",volBand(d),"RANGE ESTIMATE · exact volume paid Ads data hai")+
+  metric("Rank kitna mushkil (KD)",kdBand(d.kd),"RANGE ESTIMATE · kam matlab asan")+
+  metric("Paisa kitna hai (CPC)",cpcBand(d.cpc),"RANGE ESTIMATE · ek click ki qeemat")+
+  metric("Live suggestions",d.live.google?d.live.google.length:"NO DATA",d.live.google?"LIVE REAL · Google Suggest · "+TS():"NO DATA · source missing");
  const pts=d.live.wiki||[];
  const max=Math.max(...pts),min=Math.min(...pts);
  const path=pts.map((p,i)=>`${i/(pts.length-1)*280},${70-(p-min)/(max-min||1)*60}`).join(" ");
@@ -147,32 +152,49 @@ function render(){
  if($("feat"))$("feat").innerHTML=[["Featured snippet",d.scores[27]],["AI overview",d.scores[27]],["Video",d.scores[28]],["People also ask",d.scores[9]],["Local pack",d.scores[20]],["Images",d.scores[26]]].map(x=>`<span>${x[0]}: ${chance(x[1])} (RANGE ESTIMATE)</span>`).join("");
  let h="";
  if(TAB=="Niche Scorecard"){
-  h=`<div class="card" style="margin-top:12px"><h2>Niche Scorecard — ${esc(d.kw)}</h2>
-  <p class="verdict">${d.verdict} · score band ${scoreBand(d.overall,d.conf)}/100</p><p class="sub">Confidence ${d.conf}, live sources ${d.liveCount}/4. Har term ka matlab Roman Urdu mein.</p>`+
-  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE REAL input + RANGE ESTIMATE':'RANGE ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</div>";
+  const top=[["Demand (search kitni hai)",d.scores[0]],["Buyer intent (kharidne ke qareeb)",d.scores[11]],
+   ["Paisa (monetization)",d.scores[17]],["Mushkil (competition)",d.scores[4]]];
+  h=`<div class="card"><h2>Kyun? 4 main wajah</h2>`+
+  top.map(x=>`<div class="term"><div><b>${x[0]}</b>${bar(x[1])}</div><div class="score">${scoreBand(x[1],d.conf)}</div></div>`).join("")+
+  `<p class="sub">Agla step: ${d.verdict=="AVOID"?"dusri niche check karo.":"ek chota page ya demo banao, phir Search Console mein indexing dekho."}</p></div>
+  <details class="adv"><summary>Advanced: saare 40 SEO terms</summary>
+  <p class="sub">Har term ka matlab Roman Urdu mein. Score RANGE ESTIMATE hai, confidence ${d.conf}.</p>`+
+  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE REAL input':'RANGE ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</details>";
  }else if(TAB=="Keyword Finder"){
   const vars=[...new Set([...(d.live.google||[]),...(d.live.youtube||[]),d.kw+" cost",d.kw+" near me","best "+d.kw,d.kw+" services"])];
   const ctryRows=Object.entries(COUNTRIES).filter(([n])=>n!="Global").map(([n,c])=>`<tr><td>${n}</td><td>${c.cur}</td><td>$${c.rpm[0]}–$${c.rpm[1]}</td><td>$${c.cpc[0]}–$${c.cpc[1]}</td><td>${c.lang}</td><td>${c.payout}</td><td>${c.geo}/100</td></tr>`).join("");
-  h=`<div class="card" style="margin-top:12px"><h2>Country compare — ${esc(d.kw)} <span class="tag">RANGE ESTIMATE bands</span></h2>`+
-  table(ctryRows,["Country","Currency","RPM band","CPC band","Language","Payout fit (Pakistan seller)","Geo score"])+
-  `<p class="sub">Selected country: <b>${countryName()}</b> · Google Suggest live gl=${country().gl} hl=${country().hl} (LIVE REAL input). RPM/CPC country tier bands hain, exact nahi.</p></div>
-  <div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>{const m=varMetrics(v,i,d);return `<tr><td>${esc(v)}</td><td>${m.vol}</td><td>${m.kd}</td><td>${m.cpc}</td><td>${intent(v)}</td></tr>`}).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
-  <div class="grid"><div class="card"><h2>Questions</h2>`+table((d.live.questions.length?d.live.questions:["NO DATA — live questions source blocked/offline"]).map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
-  <div class="card"><h2>Related keywords</h2><p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></div></div>`;
+  h=`<div class="card"><h2>Log ye search karte hain (Keyword variations)</h2>
+  <p class="sub">Volume, KD aur CPC RANGE ESTIMATE bands hain, exact number nahi.</p>`+
+  table(vars.map((v,i)=>{const m=varMetrics(v,i,d);return `<tr><td>${esc(v)}</td><td>${m.vol}</td><td>${m.kd}</td><td>${m.cpc}</td><td>${intent(v)}</td></tr>`}).join(""),["Keyword","Demand (Volume)","Mushkil (KD)","Paisa (CPC)","Intent"])+`</div>
+  <details class="adv"><summary>Sawal jo log poochte hain (Questions)</summary>`+
+  table((d.live.questions.length?d.live.questions:["NO DATA — live questions source blocked/offline"]).map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Sawal (Question)","Intent"])+`</details>
+  <details class="adv"><summary>Related keywords</summary>
+  <p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></details>
+  <details class="adv"><summary>Advanced: mulk compare karo (Country compare)</summary>`+
+  table(ctryRows,["Mulk (Country)","Currency","RPM band","CPC band","Language","Payout fit","Geo score"])+
+  `<p class="sub">Selected mulk: <b>${countryName()}</b> · Google Suggest live hai. RPM/CPC bands andaze hain.</p></details>`;
  }else if(TAB=="Competitor"){
   const comps=["Authority agency","Local competitor","Directory / marketplace","Blog / guide site","YouTube channel"];
-  h=`<div class="card" style="margin-top:12px"><h2>SERP competitors <span class="tag">ESTIMATE proxy</span></h2>`+
+  h=`<div class="card" style="margin-top:12px"><h2>Pehle page walay competitors</h2><p class="sub">Authority RANGE ESTIMATE proxy hai. Asal backlink aur traffic paid index se ata hai, is liye NO DATA.</p>`+
   table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>${scoreBand(Math.round(75-i*9),d.conf)}</td><td>NO DATA</td><td>NO DATA</td><td>${kdBand(d.kd)}</td></tr>`).join(""),
   ["Competitor type","Authority band (RANGE ESTIMATE)","Backlinks","Traffic","KD band"])+
   `<p class="sub">Asal domain data paid index se ata hai. Ye relative proxy hai, exact claim nahi.</p></div>`;
  }else if(TAB=="Monetization"){
-  h=`<div class="grid">${[["Ticket size (tumhara input, REAL)","$"+d.ticket],["CPC band",cpcBand(d.cpc)],["RPM band","$"+Math.round(d.cpc*2)+"–$"+Math.round(d.cpc*13)],
-  ["Lead value band","$"+Math.round(d.ticket*0.05)+"–$"+Math.round(d.ticket*0.25)],["Affiliate potential band",scoreBand(d.scores[14],d.conf)+"/100"],["Recurring band",scoreBand(d.scores[16],d.conf)+"/100"],
-  ["Conversion chance",chance(d.scores[18])],["Profit potential band",scoreBand(d.scores[37],d.conf)+"/100"]]
-  .map(x=>`<div class="card"><small>${x[0]}</small><div class="big">${x[1]}</div><div class="sub">RANGE ESTIMATE · confidence ${d.conf}</div></div>`).join("")}</div>`;
+  const main4=[["Ek client kitne ka (Ticket)","$"+d.ticket,"Tumhara input, REAL"],
+   ["Click ki qeemat (CPC)",cpcBand(d.cpc),"RANGE ESTIMATE"],
+   ["Ad se kamai (RPM)","$"+Math.round(d.cpc*2)+"–$"+Math.round(d.cpc*13),"RANGE ESTIMATE · 1000 views par"],
+   ["Ek lead ki value","$"+Math.round(d.ticket*0.05)+"–$"+Math.round(d.ticket*0.25),"RANGE ESTIMATE"]];
+  const adv=[["Affiliate potential",scoreBand(d.scores[14],d.conf)+"/100"],
+   ["Har mahine paisa (Recurring)",scoreBand(d.scores[16],d.conf)+"/100"],
+   ["Visitor client banne ka chance",chance(d.scores[18])],
+   ["Munafa (Profit potential)",scoreBand(d.scores[37],d.conf)+"/100"]];
+  h=`<div class="cards" style="grid-template-columns:repeat(2,1fr)">`+
+   main4.map(x=>metric(x[0],x[1],x[2]+" · confidence "+d.conf)).join("")+`</div>
+   <details class="adv"><summary>Advanced: aur kamai ke raste</summary>`+
+   adv.map(x=>`<div class="term"><div><b>${x[0]}</b></div><div class="score">${x[1]}</div></div>`).join("")+"</details>";
  }else if(TAB=="Content Plan"){
   const cap=d.kw[0].toUpperCase()+d.kw.slice(1);
-  h=`<div class="card" style="margin-top:12px"><h2>Content plan</h2><ul>
+  h=`<div class="card" style="margin-top:12px"><h2>Kya likhna hai (Content plan)</h2><ul>
   <li><b>Pillar:</b> ${cap} complete guide, price, process, proof, FAQ</li>
   ${d.live.questions.slice(0,6).map(q=>`<li>Cluster: ${esc(q)}</li>`).join("")}
   <li>Internal links pillar aur cluster dono taraf, descriptive anchors</li>
@@ -189,7 +211,7 @@ function render(){
   <p><input id="siteUrl" placeholder="https://example.com" value="https://zawar.me" style="width:65%">
   <button onclick="siteAnalyze('site')">Analyze site</button></p><div id="siteOut"></div></div>`;
  }else{
-  h=`<div class="card" style="margin-top:12px"><h2>Rank plan</h2><ol>
+  h=`<div class="card" style="margin-top:12px"><h2>Rank ke steps (Rank plan)</h2><ol>
   <li>Ek page, ek keyword, intent match</li><li>Title mein keyword, meta mein benefit</li>
   <li>Pehle 100 words mein jawab</li><li>Real proof, price, process, FAQ</li>
   <li>3-5 internal links</li><li>Search Console submit, indexing check 1-2 haftay</li>
@@ -232,22 +254,32 @@ async function siteAnalyze(mode){
   if(ads&&ads.includes("pub-")&&!mon.includes("AdSense"))mon.push("AdSense (ads.txt)")}
  const traf=sitemap?Math.max(10,sitemap*2).toLocaleString()+"–"+(sitemap*400).toLocaleString()+" visits/mo (RANGE ESTIMATE, sitemap "+sitemap+" URLs proxy)":"NO DATA — sitemap fetch nahi hua";
  const earn=mon.length&&sitemap?"$"+Math.round(sitemap*2/1000*3)+"–$"+Math.round(sitemap*400/1000*18)+"/mo (RANGE ESTIMATE, RPM band)":"NO DATA — monetization ya traffic signal missing";
- const siteCard=`<div class="card"><h2>Site Analyzer — ${esc(url)}</h2>
- <p><b>Monetized:</b> ${html?(mon.length?"Haan — "+mon.join(", ")+" (LIVE REAL signals, "+TS()+")":"Signal nahi mila (LIVE REAL fetch)"):"NO DATA — direct aur proxy dono se fetch block hua. Site galat hai ya bot block hai."}</p>
- <p><b>Monthly traffic:</b> ${traf}</p><p><b>Monthly earning:</b> ${earn}</p>
- <p><b>DNS:</b> ${dns&&dns.Answer?"LIVE REAL · "+dns.Answer.length+" A record(s), IP "+esc(dns.Answer[0].data):"NO DATA — DNS-over-HTTPS fail"}</p>
- <p><b>Domain:</b> ${rdap&&rdap.events?"LIVE REAL RDAP · registered "+esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA — RDAP fail"}</p>
- <p><b>PageSpeed mobile:</b> ${psi&&psi.lighthouseResult?"LIVE REAL · score "+Math.round(psi.lighthouseResult.categories.performance.score*100)+"/100":"NO DATA — PageSpeed API fail ya quota"}</p>
- <p><b>Search Console asal data:</b> apni site hai to GSC Performance CSV yahan dalo <input type="file" accept=".csv" onchange="gscImport(this)"> <span id="gscOut"></span></p>
- <p class="sub">Sach: Search Console sirf owner ki verified site ka data deta hai. Dusri site ka GSC nahi mil sakta.</p></div>`;
- const backCard=`<div class="card"><h2>Backlink Analyzer — ${esc(url)}</h2>
- <p><b>Site live fetch:</b> ${html?"Haan, homepage mila (LIVE REAL, "+TS()+")":"NO DATA — fetch block"}</p>
- <p><b>Sitemap URLs:</b> ${sitemap?sitemap+" (LIVE REAL)":"NO DATA"}</p>
+ const siteCard=`<div class="verdict-card"><p class="verdict">${html?(mon.length?"Monetized hai":"Monetize signal nahi"):"NO DATA"}</p>
+ <p><b>${esc(url)}</b>${html&&mon.length?" — "+mon.join(", ")+" (LIVE REAL signals)":html?" — ads, affiliate ya shop ka signal nahi mila (LIVE REAL fetch)":" — site fetch block ho gaya, number nahi banaya."}</p></div>
+ <section class="cards">
+ ${metric("Traffic mahina (band)",sitemap?traf.split(" (")[0]:"NO DATA",sitemap?"RANGE ESTIMATE · sitemap "+sitemap+" URLs proxy":"NO DATA · sitemap nahi mila")}
+ ${metric("Earning mahina (band)",mon.length&&sitemap?earn.split(" (")[0]:"NO DATA",mon.length&&sitemap?"RANGE ESTIMATE · RPM band":"NO DATA · signal missing")}
+ ${metric("Speed mobile (PageSpeed)",psi&&psi.lighthouseResult?Math.round(psi.lighthouseResult.categories.performance.score*100)+"/100":"NO DATA",psi&&psi.lighthouseResult?"LIVE REAL · PageSpeed API":"NO DATA · API fail ya quota")}
+ ${metric("Sitemap pages",sitemap||"NO DATA",sitemap?"LIVE REAL fetch":"NO DATA")}
+ </section>
+ <details class="adv"><summary>Advanced: DNS, domain aur Search Console</summary>
  <p><b>DNS:</b> ${dns&&dns.Answer?"LIVE REAL · IP "+esc(dns.Answer[0].data):"NO DATA"}</p>
- <p><b>Domain age source:</b> ${rdap&&rdap.events?"LIVE REAL RDAP · registered "+esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA"}</p>
- <p><b>Referring domains:</b> NO DATA browser mein — exact backlink count paid index se ata hai, fake number nahi dunga.</p>
- <p><b>Referral traffic:</b> RANGE ESTIMATE sirf owner GA4 se asal milti hai. Zyada tar backlinks 0 click bhejte hain.</p>
- <p class="sub">Apni site: Search Console Links export = LIVE REAL top linking sites.</p></div>`;
+ <p><b>Domain registered:</b> ${rdap&&rdap.events?"LIVE REAL RDAP · "+esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA"}</p>
+ <p><b>Apni site ka asal data:</b> Search Console Performance CSV dalo <input type="file" accept=".csv" onchange="gscImport(this)"> <span id="gscOut"></span></p>
+ <p class="sub">Sach: Search Console sirf owner ki verified site ka data deta hai. Dusri site ka nahi mil sakta.</p></details>`;
+ const backCard=`<div class="verdict-card"><p class="verdict">${html?"Site live hai":"NO DATA"}</p>
+ <p><b>${esc(url)}</b>${html?" — homepage fetch ho gaya (LIVE REAL)":" — fetch block ho gaya, number nahi banaya."}</p>
+ <p class="sub">Exact backlink count paid index se ata hai. Fake number nahi dunga.</p></div>
+ <section class="cards">
+ ${metric("Backlinks (exact)","NO DATA","Paid index chahiye, andaza nahi banaya")}
+ ${metric("Referral traffic","NO DATA","Asal sirf owner ke GA4 mein hai")}
+ ${metric("Sitemap pages",sitemap||"NO DATA",sitemap?"LIVE REAL fetch":"NO DATA")}
+ ${metric("Domain registered",rdap&&rdap.events?esc((rdap.events.find(e=>e.eventAction=="registration")||{}).eventDate||"?").slice(0,10):"NO DATA",rdap&&rdap.events?"LIVE REAL RDAP":"NO DATA")}
+ </section>
+ <details class="adv"><summary>Advanced: DNS aur asal backlink data kahan milega</summary>
+ <p><b>DNS:</b> ${dns&&dns.Answer?"LIVE REAL · IP "+esc(dns.Answer[0].data):"NO DATA"}</p>
+ <p>Apni site hai to Search Console ke Links export mein asal top linking sites milti hain (LIVE REAL).</p>
+ <p class="sub">Zyada tar backlinks 0 click bhejte hain. Traffic ka dawa koi kare to jhoot hai.</p></details>`;
  if(box)box.innerHTML=mode=="backlink"?backCard:siteCard;
  }catch(e){if(box)box.innerHTML='<div class="card"><h2>NO DATA</h2><p>Fetch fail ho gaya. Link check karo aur dobara try karo.</p></div>'}
 }
@@ -265,20 +297,23 @@ async function run(){
   // Instant offline result first: panel kabhi khali nahi rahega
   const empty={google:null,youtube:null,wiki:null,hn:null,questions:[]};
   DATA=analyze(kw,empty);DATA.live=empty;render();
-  const btn=document.querySelector(".search button");if(btn)btn.textContent="Analyzing…";
-  if($("metrics"))$("metrics").insertAdjacentHTML("afterbegin",metric("Status","Loading live data… "+new Date().toLocaleTimeString(),"Result neeche ready hai. Live signals ate hi update hoga."));
+  const btn=document.querySelector(".searchcard button");if(btn)btn.textContent="Check ho raha hai…";
+  if($("status"))$("status").textContent="Live data aa raha hai… result neeche ready hai, update ho jayega.";
   const [g,y,w,h,...qs]=await Promise.allSettled([suggest(kw),suggest(kw,"yt"),wiki(kw),hn(kw),
    ...["how much does","how to","what is","why is","best"].map(p=>suggest(p+" "+kw))]).then(a=>a.map(x=>x.status=="fulfilled"?x.value:null));
   const live={google:g,youtube:y,wiki:w,hn:h,questions:[...new Set(qs.flatMap(x=>x||[]))].filter(q=>/^(how|what|why|when|where|who|can|is|do|does|best)\b/i.test(q)&&kw.toLowerCase().split(/\s+/).filter(t=>t.length>2).some(t=>q.toLowerCase().includes(t))).slice(0,20)};
   DATA=analyze(kw,live);DATA.live=live;render();
   try{const h=JSON.parse(localStorage.getItem("mnf_history")||"[]");h.push({kw,page:TAB,t:Date.now()});
    localStorage.setItem("mnf_history",JSON.stringify(h.slice(-200)))}catch(e){}
-  if($("metrics"))$("metrics").insertAdjacentHTML("afterbegin",metric("Last run",new Date().toLocaleTimeString(),"Keyword: "+esc(kw)+" · live sources "+DATA.liveCount+"/4 · dobara Analyze dabane par ye time update hoga"));
-  const btn2=document.querySelector(".search button");if(btn2)btn2.textContent="Analyze";
+  if($("status"))$("status").textContent="Last check "+new Date().toLocaleTimeString()+" · "+kw+" · live sources "+DATA.liveCount+"/4";
+  const btn2=document.querySelector(".searchcard button");if(btn2)btn2.textContent="Check karo";
  }catch(e){
   if($("panel"))$("panel").innerHTML='<div class="card"><h2>Error</h2><p>Tool mein masla aya: '+esc(e.message||e)+'</p><p>Page refresh karke dobara try karo.</p></div>';
  }
 }
 ["ticket","skill","budget"].forEach(id=>{if(!$(id))return;$(id).oninput=()=>{if($(id+"V"))$(id+"V").textContent=$(id).value;if(DATA){const live=DATA.live;DATA=analyze(DATA.kw,live);DATA.live=live;render()}}});
+const QS=new URLSearchParams(location.search);
+if(QS.get("kw")&&$("kw"))$("kw").value=QS.get("kw");
+if(QS.get("geo")&&$("geo")&&COUNTRIES[QS.get("geo")])$("geo").value=QS.get("geo");
 if($("geo"))$("geo").onchange=()=>run();
-if($("kw")){$("kw").addEventListener("keydown",e=>{if(e.key=="Enter")run()});run()}
+if($("kw"))run();

@@ -1,11 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Site Analyzer — Mega Niche Finder</title><meta name="description" content="Site Analyzer">
-<link rel="stylesheet" href="assets/style.css?v=5"></head>
-<body data-page="Site Analyzer"><header><div class="logo">Mega<span>Niche</span> Finder</div>
-<div class="search"><input id="siteUrl" value="https://zawar.me" placeholder="https://example.com"><button onclick="siteAnalyze('site')">Analyze site</button></div></header><nav><a class="" href="index.html">Home</a><a class="" href="niche-finder.html">Niche Finder</a><a class="" href="keyword-finder.html">Keyword Finder</a><a class="on" href="site-analyzer.html">Site Analyzer</a><a class="" href="backlink-analyzer.html">Backlink Analyzer</a><a class="" href="competitor.html">Competitor</a><a class="" href="monetization.html">Monetization</a><a class="" href="content-plan.html">Content Plan</a><a class="" href="rank-plan.html">Rank Plan</a><a class="" href="innovation.html">Innovation</a></nav><main><div class="card"><h2>Analyze site</h2><p>Upar site ka link dalo aur button dabao. Monetize hai ya nahi, traffic band, earning band, backlinks. Exact fake number nahi milega. Fetch block ho to NO DATA ayega.</p><div id="siteOut"></div></div>
-<div class="card" style="margin-top:12px"><b>Data honesty:</b> <span class="tag live">LIVE REAL</span> asal source + time.
-<span class="tag">RANGE ESTIMATE</span> band + confidence, exact number nahi.
-<span class="tag miss">NO DATA</span> source missing, number banaya hi nahi.</div></main>
-<footer>Free tool by <a href="https://zawar.me">Zawar Haider</a>. Rank guarantee koi nahi.</footer>
-<script src="assets/app.js?v=5"></script></body></html>
+<title>Site Analyzer — Mega Niche Finder</title><meta name="description" content="Site ka link dalo. Monetize hai ya nahi, traffic aur earning ka band milega.">
+<link rel="stylesheet" href="assets/style.css?v=6"></head>
+<body data-page="Site Analyzer">
+<a class="skip" href="#main">Seedha content par jao</a>
+<header><a class="logo" href="index.html">Mega<span>Niche</span> Finder</a></header>
+<nav aria-label="Main"><a class="" href="index.html">Home</a><a class="" href="niche-finder.html">Niche Finder</a><a class="" href="keyword-finder.html">Keyword Finder</a><a class="on" href="site-analyzer.html">Site Analyzer</a><a class="" href="backlink-analyzer.html">Backlink Analyzer</a><a class="" href="innovation.html">More Tools</a></nav>
+<main id="main"><p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Site Analyzer</p>
+<h1>Site Analyzer</h1>
+<p class="lede">Site ka link dalo. Monetize hai ya nahi, traffic aur earning ka band milega.</p>
+<form class="searchcard" onsubmit="event.preventDefault();siteAnalyze('site')">
+<label class="fld grow"><span>Site ka link (URL)</span>
+<input id="siteUrl" value="https://zawar.me" placeholder="https://example.com" autocomplete="off" inputmode="url"></label>
+<button type="submit">Site check karo</button></form>
+<div id="siteOut" aria-live="polite"></div>
+
+<p class="honest"><span class="tag live">LIVE REAL</span> asal data &nbsp;<span class="tag">RANGE ESTIMATE</span> andaza band &nbsp;<span class="tag miss">NO DATA</span> data nahi mila, number nahi banaya</p>
+</main>
+<footer>Free tool by <a href="https://zawar.me">Zawar Haider</a>. Rank ki guarantee koi nahi deta.</footer>
+<script src="assets/app.js?v=6"></script></body></html>
