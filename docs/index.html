@@ -73,7 +73,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 const COMM=["best","top","review","vs","compare","cheap","affordable","price","cost","buy","hire","service","near me","company","agency"];
 const TRANS=["buy","order","book","hire","quote","near me","price","cost","cheap"];
 let TAB="Niche Scorecard", DATA=null;
-const TABS=["Niche Scorecard","Keyword Finder","Competitor","Monetization","Content Plan","Rank Plan"];
+const TABS=["Niche Scorecard","Keyword Finder","Competitor","Monetization","Content Plan","Rank Plan","Site Analyzer"];
 $("tabs").innerHTML=TABS.map(t=>`<button class="${t==TAB?'on':''}" onclick="TAB='${t}';render()">${t}</button>`).join("");
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function rnd(seed,n){return ((hash(seed+n)%1000)/1000)}
@@ -219,6 +219,11 @@ function render(){
   <li>Internal links pillar aur cluster dono taraf, descriptive anchors</li>
   <li>Schema: Service/Article + FAQ visible sawalon par</li>
   <li>Real proof only. Fake review, fake price, fake claim nahi.</li></ul></div>`;
+ }else if(TAB=="Site Analyzer"){
+  h=`<div class="card" style="margin-top:12px"><h2>Site Analyzer</h2>
+  <p>Site ka link dalo. Monetize hai ya nahi, traffic band, earning band, backlinks. Exact fake number nahi milega.</p>
+  <p><input id="siteUrl" placeholder="https://example.com" value="https://zawar.me" style="width:65%">
+  <button onclick="siteAnalyze()">Analyze site</button></p><div id="siteOut"></div></div>`;
  }else{
   h=`<div class="card" style="margin-top:12px"><h2>Rank plan</h2><ol>
   <li>Ek page, ek keyword, intent match</li><li>Title mein keyword, meta mein benefit</li>
@@ -233,6 +238,33 @@ function render(){
  $("compare").innerHTML=table(presets.map(p=>{const a=analyze(p[1],{google:[],youtube:[],questions:[],wiki:null,hn:null});
   return `<tr><td>${p[0]}</td><td>${scoreBand(a.overall,a.conf)}</td><td>${kdBand(a.kd)}</td><td>${cpcBand(a.cpc)}</td><td>${scoreBand(a.scores[11],a.conf)}</td><td>${a.verdict}</td></tr>`}).join(""),
   ["Niche","Score band","KD band","CPC band","Buyer intent band","Verdict"]);
+}
+
+async function siteAnalyze(){
+ const url=$("siteUrl").value.trim().replace(/\/$/,""); if(!url)return;
+ const box=$("siteOut"); box.innerHTML="<p>Live fetch try kar raha hoon…</p>";
+ let html=null,ads="",sitemap=null;
+ try{const r=await fetch(url+"/"); if(r.ok)html=await r.text()}catch(e){}
+ try{const r=await fetch(url+"/ads.txt"); if(r.ok)ads=await r.text()}catch(e){}
+ try{const r=await fetch(url+"/sitemap.xml"); if(r.ok){const t=await r.text(); sitemap=(t.match(/<loc>/g)||[]).length}}catch(e){}
+ const SIG={"AdSense":["adsbygoogle","ca-pub-"],"Ezoic":["ezoic"],"Mediavine":["mediavine"],
+ "Amazon affiliate":["amzn.to","amazon."],"Shopify":["cdn.shopify.com","myshopify"],
+ "WooCommerce":["woocommerce"],"Stripe":["js.stripe.com"],"PayPal":["paypalobjects"],
+ "Donation":["buymeacoffee","ko-fi.com","patreon.com"]};
+ let mon=[];
+ if(html){const low=html.toLowerCase(); for(const k in SIG) if(SIG[k].some(m=>low.includes(m)))mon.push(k);
+  if(ads.includes("pub-")&&!mon.includes("AdSense"))mon.push("AdSense (ads.txt)")}
+ const traf=sitemap?Math.max(10,sitemap*2).toLocaleString()+"–"+(sitemap*400).toLocaleString()+" visits/mo (RANGE ESTIMATE, sitemap "+sitemap+" URLs proxy)":"NO DATA — sitemap fetch nahi hua";
+ const earn=mon.length&&sitemap?"$"+Math.round(sitemap*2/1000*3)+"–$"+Math.round(sitemap*400/1000*18)+"/mo (RANGE ESTIMATE, US general RPM band)":"NO DATA — monetization ya traffic signal missing";
+ box.innerHTML=`<div class="card"><h2>Site Analyzer — ${esc(url)}</h2>
+ <p><b>Monetized:</b> ${html?(mon.length?"Haan — "+mon.join(", ")+" (LIVE REAL signals, "+TS()+")":"Signal nahi mila (LIVE REAL fetch)"):"NO DATA — browser CORS se fetch block, Python module use karo"}</p>
+ <p><b>Monthly traffic:</b> ${traf}</p>
+ <p><b>Monthly earning:</b> ${earn}</p>
+ <p class="sub">Sach: Search Console sirf owner ki verified site ka data deta hai. Dusri site ka GSC nahi mil sakta. Apni site ka asal clicks/impressions GSC CSV import se ayega (Python: gsc_csv_import). Exact traffic/earning paid index bhi estimate hi deta hai.</p></div>
+ <div class="card"><h2>Backlink Analyzer</h2>
+ <p><b>Referring domains:</b> NO DATA browser mein — Common Crawl/GitHub proxy Python module se, RANGE ESTIMATE milega, exact nahi.</p>
+ <p><b>Referral traffic:</b> RANGE ESTIMATE Python module se. Zyada tar backlinks 0 click bhejte hain. Asal referral sirf owner GA4 mein hai.</p>
+ <p class="sub">Apni site: Search Console Links export CSV import = LIVE REAL top linking sites. Exact backlink count Ahrefs index bhi estimate hai.</p></div>`;
 }
 async function run(){
  const kw=$("kw").value.trim();if(!kw)return;

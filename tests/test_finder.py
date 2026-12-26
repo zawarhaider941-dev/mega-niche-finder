@@ -162,3 +162,56 @@ def test_gsc_csv_import(tmp_path=None):
     fd,path=tempfile.mkstemp(suffix=".csv"); os.write(fd,b"Query,Clicks,Impressions,CTR,Position\nzawar haider,3,29,10.3%,10.4\n"); os.close(fd)
     r=gsc_csv_import(path)
     assert r["badge"]=="LIVE REAL" and r["total_clicks"]==3 and r["rows"][0]["position"]==10.4
+
+from site_analyzer import analyze_site, detect_monetization, traffic_range, backlink_range, referral_traffic_range, anchor_analysis, gsc_links_import
+def test_site_monetization_detect():
+    m=detect_monetization('<script src="https://pagead2.googlesyndication.com/adsbygoogle.js?client=ca-pub-123"></script>')
+    assert m["monetized"] and "AdSense" in m["signals"]
+    assert detect_monetization("<p>hello</p>")["monetized"] is False
+def test_site_traffic_honesty():
+    t=traffic_range(sitemap_urls=30)
+    assert t["badge"]=="RANGE ESTIMATE" and t["range"][0]<t["range"][1]
+    g=traffic_range(gsc={"total_clicks":3,"total_impressions":29})
+    assert g["badge"]=="LIVE REAL" and g["monthly_clicks"]==3
+    assert traffic_range()["badge"]=="NO DATA"
+def test_site_earning_range():
+    r=analyze_site("https://x.example",html="adsbygoogle ca-pub-1",sitemap_urls=100)
+    assert r["earning"]["badge"]=="RANGE ESTIMATE"
+    r2=analyze_site("https://x.example",html="<p>hi</p>",sitemap_urls=100)
+    assert r2["earning"]["badge"]=="NO DATA"
+def test_backlink_honesty():
+    b=backlink_range(commoncrawl_captures=50,github_mentions=5)
+    assert b["badge"]=="RANGE ESTIMATE"
+    assert backlink_range()["badge"]=="NO DATA"
+    ref=referral_traffic_range(b); assert ref["badge"]=="RANGE ESTIMATE"
+    a=anchor_analysis([{"anchor":"zawar","rel":""},{"anchor":"click","rel":"nofollow"}])
+    assert a["dofollow_pct"]==50.0
+def test_gsc_links_import():
+    import tempfile,os
+    fd,path=tempfile.mkstemp(suffix=".csv");os.write(fd,b"Site,Linking pages\nexample.com,5\ntest.com,2\n");os.close(fd)
+    r=gsc_links_import(path)
+    assert r["badge"]=="LIVE REAL" and r["referring_domains"]==2 and r["total_links"]==7
+
+from innovation import (content_decay, keyword_cannibalization, topical_map,
+                        broken_link_finder, unlinked_mentions, entity_eeat_audit,
+                        schema_generator, hreflang_checker, migration_redirect_mapper)
+def test_innovation_decay_cannibal():
+    assert content_decay([("2026-10",100),("2026-11",80),("2026-12",40)])["status"]=="decaying"
+    r=keyword_cannibalization([{"query":"seo multan","page":"/a","position":5},
+                               {"query":"seo multan","page":"/b","position":9}])
+    assert r["cannibalized_queries"]==1 and r["issues"][0]["winner"]=="/a"
+def test_innovation_topical_links_mentions():
+    m=topical_map("bakery website",["bakery website cost","how to build bakery site"])
+    assert "money" in m["clusters"] and "guide" in m["clusters"]
+    b=broken_link_finder({"index.html":'<a href="missing.html">x</a>'})
+    assert b["count"]==1
+    u=unlinked_mentions("Zawar Haider",[{"url":"x.com","text":"Zawar Haider made it","has_link":False}])
+    assert u["unlinked_mention_urls"]==["x.com"]
+def test_innovation_eeat_schema_migration():
+    e=entity_eeat_audit('<a href="/about">About</a> Zawar Haider $495 "Person"',"Zawar Haider")
+    assert e["checks"]["author_named"] and e["checks"]["real_price_shown"]
+    s=schema_generator("Person",{"name":"Zawar Haider","url":"https://zawar.me"})
+    assert "Zawar Haider" in s["json_ld"]
+    assert hreflang_checker('<link hreflang="en" href="https://x.example/">')["issues"]
+    mig=migration_redirect_mapper(["/old/about.html","/gone.html"],["/about.html"])
+    assert len(mig["mapping"])==1 and mig["unmatched"]==["/gone.html"]
