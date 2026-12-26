@@ -84,4 +84,35 @@ def collect_live(niche):
     if niche.get("subreddit"):
         rd = reddit_community(niche["subreddit"])
         out["reddit"] = {"value": rd, "source": "live" if rd else "missing"}
+    gh = github_ecosystem(seed)
+    out["github_ecosystem"] = {"value": gh, "source": "live" if gh else "missing"}
+    qm = question_mining(seed)
+    out["question_mining"] = {"value": qm, "source": "live" if qm else "missing"}
     return out
+
+def github_ecosystem(seed):
+    """Public GitHub repo search: total repos + top stars, or None.
+    Unauthenticated rate limit is low; caller must accept missing."""
+    try:
+        q = urllib.parse.quote(seed)
+        data = json.loads(_get(
+            f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=5"))
+        items = data.get("items", [])
+        return {"total_repos": data.get("total_count", 0),
+                "top_stars": max([i.get("stargazers_count", 0) for i in items], default=0)}
+    except Exception:
+        return None
+
+def question_mining(seed):
+    """AnswerThePublic-style fan-out over public suggest endpoints.
+    5 prefixes, Google only, to stay low-rate. Returns classified dict/None."""
+    from questions import QUESTION_PREFIXES, classify_questions
+    found, ok = [], False
+    for p in QUESTION_PREFIXES:
+        s = google_suggest(f"{p} {seed}")
+        if s is not None:
+            ok = True
+            found.extend(s)
+    if not ok:
+        return None
+    return classify_questions(found)

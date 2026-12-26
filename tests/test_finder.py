@@ -37,6 +37,54 @@ def test_niches_file_valid():
     for n in niches:
         assert score_niche(n)["score"] > 0
 
+
+# ---- v2 module tests ----
+from difficulty import estimate_difficulty
+from trend import trend_velocity, pageview_velocity
+from questions import classify_questions, content_gap
+from authority import authority_proxy
+from monetization import monetization, parse_price_anchors
+from scoring import score_v2, data_quality
+
+def test_difficulty_bands_and_label():
+    d = estimate_difficulty(BASE, {})
+    assert 0 <= d["score"] <= 100 and "estimate" in d["basis"]
+    hard = json.loads(json.dumps(BASE)); hard["estimates"]["competition"] = 100
+    hard["seed"] = "seo"
+    assert estimate_difficulty(hard, {})["score"] > d["score"]
+
+def test_trend_velocity_slope():
+    assert pageview_velocity([100, 150, 200]) > 50
+    assert pageview_velocity([200, 150, 100]) < 50
+    assert pageview_velocity([100]) is None
+    t = trend_velocity(BASE, {"wiki_pageviews": {"value": [100, 200, 400], "source": "live"}})
+    assert t["label"] in ("exploding", "growing", "regular", "cooling/peaked")
+
+def test_question_classify_buyer():
+    c = classify_questions(["how much does seo cost", "what is seo", "best seo company near me"])
+    assert c["total_unique"] == 3 and c["buyer_ratio"] > 0.5
+    g = content_gap(BASE, {"question_mining": {"value": c, "source": "live"}})
+    assert g["questions_found"] == 3
+
+def test_authority_and_monetization():
+    a = authority_proxy(BASE, {"github_ecosystem": {"value": {"total_repos": 5000, "top_stars": 2000}, "source": "live"}})
+    assert a["github_repos"] == 5000 and 0 <= a["score"] <= 100
+    assert parse_price_anchors("Rs25k website, $495 bundle") == [89.29, 495.0]
+    m = monetization({**BASE, "money_path": "$495 + $249/mo"}, {})
+    assert m["recurring_signal"] is True and m["score"] > 50
+
+def test_score_v2_ci_and_grade():
+    v2 = score_v2(BASE, {}, 50)
+    lo, hi = v2["confidence_interval"]
+    assert lo <= v2["score_v2"] <= hi and hi - lo > 20  # offline = wide CI
+    assert v2["data_quality"]["grade"] == "D"
+    live = {k: {"value": 1, "source": "live"} for k in
+            ["google_suggest_count", "youtube_suggest_count", "hn_buzz",
+             "github_ecosystem", "question_mining", "wiki_pageviews"]}
+    assert data_quality(live)["grade"] == "A"
+    v2b = score_v2(BASE, live, 50)
+    assert (v2b["confidence_interval"][1] - v2b["confidence_interval"][0]) < (hi - lo)
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

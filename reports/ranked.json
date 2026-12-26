@@ -1,5 +1,703 @@
 [
   {
+    "name": "Local Multan business websites",
+    "seed": "website designer multan",
+    "score": 62.5,
+    "parts": {
+      "demand": 45.0,
+      "growth": 33.4,
+      "monetization": 85,
+      "buyer_intent": 90,
+      "content_gap": 70,
+      "fit": 95,
+      "competition": 60,
+      "difficulty": 35
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "days to 2 weeks",
+    "money_path": "Rs25k website, Rs49k bundle, JazzCash advance",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 1,
+        "source": "live",
+        "samples": [
+          "website designer in multan"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 0,
+        "source": "live",
+        "samples": []
+      },
+      "wiki_pageviews": {
+        "value": [
+          23325,
+          26226,
+          29438,
+          26846,
+          21082,
+          22822,
+          20579,
+          18314,
+          18238,
+          16189,
+          17002,
+          15004,
+          16820,
+          14188,
+          14708
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 2,
+          "points": 12
+        },
+        "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 0,
+          "top_stars": 0
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 0,
+          "buyer_questions": [],
+          "buyer_ratio": 0
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 61.3,
+      "confidence_interval": [
+        57.3,
+        65.3
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 39,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 43.5,
+          "band": "possible",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 41.0,
+          "label": "cooling/peaked",
+          "wiki_velocity": 39.4,
+          "hn_buzz_score": 26.1,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 70,
+          "questions_found": 0,
+          "buyer_ratio": 0,
+          "sample_buyer_questions": [],
+          "basis": "analyst estimate only (question mining missing)"
+        },
+        "competitor_authority": {
+          "score": 35.3,
+          "github_repos": 0,
+          "github_top_stars": 0,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 55.1,
+          "price_anchors_usd_equiv": [
+            89.29,
+            175.0
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
+  },
+  {
+    "name": "Toy store websites US",
+    "seed": "toy store website",
+    "score": 60.2,
+    "parts": {
+      "demand": 42.0,
+      "growth": 40,
+      "monetization": 80,
+      "buyer_intent": 80,
+      "content_gap": 80,
+      "fit": 80,
+      "competition": 45,
+      "difficulty": 40
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "1-4 weeks outreach",
+    "money_path": "$495 website + Shopify setup",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "toy store websites",
+          "toy store website design",
+          "toy store website templates",
+          "toy shops websites",
+          "toy store web"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 0,
+        "source": "live",
+        "samples": []
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 1588,
+          "points": 691
+        },
+        "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 373,
+          "top_stars": 23
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 7,
+          "buyer_questions": [
+            "best kids toy store online",
+            "best toy store online",
+            "best toy store online india",
+            "best toy store online usa",
+            "best toy store website"
+          ],
+          "buyer_ratio": 0.714
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 60.8,
+      "confidence_interval": [
+        54.4,
+        67.2
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining"
+        ],
+        "live_ratio": 0.83
+      },
+      "chance_percent_estimate_v2": 38,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 48.8,
+          "band": "possible",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 60.0,
+          "label": "growing",
+          "wiki_velocity": null,
+          "hn_buzz_score": 100,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 56.1,
+          "questions_found": 7,
+          "buyer_ratio": 0.714,
+          "sample_buyer_questions": [
+            "best kids toy store online",
+            "best toy store online",
+            "best toy store online india",
+            "best toy store online usa",
+            "best toy store website"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 50.8,
+          "github_repos": 373,
+          "github_top_stars": 23,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 71.5,
+          "price_anchors_usd_equiv": [
+            495.0
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
+  },
+  {
+    "name": "Plumber/HVAC marketing + CallBackly",
+    "seed": "plumber marketing",
+    "score": 66.1,
+    "parts": {
+      "demand": 64.0,
+      "growth": 58.1,
+      "monetization": 90,
+      "buyer_intent": 85,
+      "content_gap": 60,
+      "fit": 75,
+      "competition": 70,
+      "difficulty": 55
+    },
+    "chance_percent_estimate": 39,
+    "time_to_money": "2-6 weeks",
+    "money_path": "CallBackly $19-79/mo + website $495",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "plumber marketing firm",
+          "plumber marketing usa",
+          "plumber marketing",
+          "plumber marketing company",
+          "plumber marketing usa reviews"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 2,
+        "source": "live",
+        "samples": [
+          "plumber marketing",
+          "plumbing marketing ideas"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          12504,
+          10239,
+          10725,
+          13067,
+          11299,
+          10779,
+          11340,
+          12396,
+          12639,
+          18764,
+          10269,
+          10764,
+          14088,
+          70263,
+          14621
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 4,
+          "points": 4
+        },
+        "source": "live"
+      },
+      "reddit": {
+        "value": null,
+        "source": "missing"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 22,
+          "top_stars": 3
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 5,
+          "buyer_questions": [
+            "best plumber marketing agency",
+            "best plumbing marketing companies",
+            "who is the best plumber"
+          ],
+          "buyer_ratio": 0.6
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 58.5,
+      "confidence_interval": [
+        54.5,
+        62.5
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 34,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 65.9,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 54.7,
+          "label": "regular",
+          "wiki_velocity": 69.2,
+          "hn_buzz_score": 25.2,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 42.9,
+          "questions_found": 5,
+          "buyer_ratio": 0.6,
+          "sample_buyer_questions": [
+            "best plumber marketing agency",
+            "best plumbing marketing companies",
+            "who is the best plumber"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 53.4,
+          "github_repos": 22,
+          "github_top_stars": 3,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 76.2,
+          "price_anchors_usd_equiv": [
+            79.0,
+            495.0
+          ],
+          "recurring_signal": true,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
+  },
+  {
+    "name": "US bakery websites",
+    "seed": "bakery website design",
+    "score": 64.1,
+    "parts": {
+      "demand": 52.0,
+      "growth": 45,
+      "monetization": 85,
+      "buyer_intent": 85,
+      "content_gap": 75,
+      "fit": 80,
+      "competition": 55,
+      "difficulty": 40
+    },
+    "chance_percent_estimate": 40,
+    "time_to_money": "1-4 weeks outreach",
+    "money_path": "$495 website, $119/week video bundle",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "bakery website design",
+          "bakery website design ideas",
+          "bakery website design template",
+          "bakery website design inspiration",
+          "bakery website design figma"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 2,
+        "source": "live",
+        "samples": [
+          "bakery website design",
+          "bakery website design figma"
+        ]
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 1,
+          "points": 20
+        },
+        "source": "live"
+      },
+      "reddit": {
+        "value": null,
+        "source": "missing"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 861,
+          "top_stars": 62
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 4,
+          "buyer_questions": [
+            "best bakery website design"
+          ],
+          "buyer_ratio": 0.25
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 55.3,
+      "confidence_interval": [
+        48.9,
+        61.7
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining"
+        ],
+        "live_ratio": 0.83
+      },
+      "chance_percent_estimate_v2": 33,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 57.4,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 38.4,
+          "label": "cooling/peaked",
+          "wiki_velocity": null,
+          "hn_buzz_score": 25.1,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 44.3,
+          "questions_found": 4,
+          "buyer_ratio": 0.25,
+          "sample_buyer_questions": [
+            "best bakery website design"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 61.3,
+          "github_repos": 861,
+          "github_top_stars": 62,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 70.7,
+          "price_anchors_usd_equiv": [
+            495.0,
+            119.0
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
+  },
+  {
+    "name": "SEO services Pakistan/US",
+    "seed": "seo services pakistan",
+    "score": 65.8,
+    "parts": {
+      "demand": 69.0,
+      "growth": 64.3,
+      "monetization": 80,
+      "buyer_intent": 80,
+      "content_gap": 55,
+      "fit": 85,
+      "competition": 75,
+      "difficulty": 50
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "2-8 weeks",
+    "money_path": "Rs15-25k/mo local, $249/mo US",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "seo services pakistan",
+          "seo services pakistan reviews",
+          "seo in pakistan",
+          "seo company pakistan",
+          "seo company pakistan reviews"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 3,
+        "source": "live",
+        "samples": [
+          "seo in pakistan",
+          "seo earning in pakistan",
+          "seo freelancing"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          98737,
+          88495,
+          95002,
+          114768,
+          113878,
+          107145,
+          104819,
+          102669,
+          100688,
+          168585,
+          259725,
+          127121,
+          202166,
+          165699,
+          127917
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 0,
+          "points": 0
+        },
+        "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 39,
+          "top_stars": 5
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 14,
+          "buyer_questions": [
+            "best seo agency in pakistan",
+            "best seo company pakistan",
+            "best seo consultant in pakistan",
+            "best seo course in pakistan",
+            "best seo expert in pakistan",
+            "best seo in pakistan",
+            "best seo mentor in pakistan",
+            "best seo services pakistan",
+            "best seo specialist in pakistan",
+            "best seo trainer in pakistan",
+            "seo charges in pakistan"
+          ],
+          "buyer_ratio": 0.786
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 54.8,
+      "confidence_interval": [
+        50.8,
+        58.8
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 31,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 66.9,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 48.3,
+          "label": "regular",
+          "wiki_velocity": 60.8,
+          "hn_buzz_score": 0,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 50.1,
+          "questions_found": 14,
+          "buyer_ratio": 0.786,
+          "sample_buyer_questions": [
+            "best seo agency in pakistan",
+            "best seo company pakistan",
+            "best seo consultant in pakistan",
+            "best seo course in pakistan",
+            "best seo expert in pakistan"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 58.8,
+          "github_repos": 39,
+          "github_top_stars": 5,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 62.2,
+          "price_anchors_usd_equiv": [
+            89.29,
+            249.0
+          ],
+          "recurring_signal": true,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
+  },
+  {
     "name": "Shopify stores Pakistan sellers",
     "seed": "shopify store pakistan",
     "score": 69.0,
@@ -65,148 +763,93 @@
           "points": 0
         },
         "source": "live"
-      }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
-  },
-  {
-    "name": "Plumber/HVAC marketing + CallBackly",
-    "seed": "plumber marketing",
-    "score": 66.1,
-    "parts": {
-      "demand": 64.0,
-      "growth": 58.1,
-      "monetization": 90,
-      "buyer_intent": 85,
-      "content_gap": 60,
-      "fit": 75,
-      "competition": 70,
-      "difficulty": 55
-    },
-    "chance_percent_estimate": 39,
-    "time_to_money": "2-6 weeks",
-    "money_path": "CallBackly $19-79/mo + website $495",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "plumber marketing firm",
-          "plumber marketing usa",
-          "plumber marketing",
-          "plumber marketing company",
-          "plumber marketing usa reviews"
-        ]
       },
-      "youtube_suggest_count": {
-        "value": 2,
-        "source": "live",
-        "samples": [
-          "plumber marketing",
-          "plumbing marketing ideas"
-        ]
-      },
-      "wiki_pageviews": {
-        "value": [
-          12504,
-          10239,
-          10725,
-          13067,
-          11299,
-          10779,
-          11340,
-          12396,
-          12639,
-          18764,
-          10269,
-          10764,
-          14088,
-          70263,
-          14621
-        ],
-        "source": "live"
-      },
-      "hn_buzz": {
+      "github_ecosystem": {
         "value": {
-          "stories": 5,
-          "points": 18
+          "total_repos": 7,
+          "top_stars": 1
         },
         "source": "live"
       },
-      "reddit": {
-        "value": null,
-        "source": "missing"
-      }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
-  },
-  {
-    "name": "SEO services Pakistan/US",
-    "seed": "seo services pakistan",
-    "score": 65.8,
-    "parts": {
-      "demand": 69.0,
-      "growth": 64.3,
-      "monetization": 80,
-      "buyer_intent": 80,
-      "content_gap": 55,
-      "fit": 85,
-      "competition": 75,
-      "difficulty": 50
-    },
-    "chance_percent_estimate": 38,
-    "time_to_money": "2-8 weeks",
-    "money_path": "Rs15-25k/mo local, $249/mo US",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "seo services pakistan",
-          "seo services pakistan reviews",
-          "seo in pakistan",
-          "seo company pakistan",
-          "seo company pakistan reviews"
-        ]
-      },
-      "youtube_suggest_count": {
-        "value": 3,
-        "source": "live",
-        "samples": [
-          "seo in pakistan",
-          "seo kaj",
-          "seo earning in pakistan"
-        ]
-      },
-      "wiki_pageviews": {
-        "value": [
-          98737,
-          88495,
-          95002,
-          114768,
-          113878,
-          107145,
-          104819,
-          102669,
-          100688,
-          168585,
-          259725,
-          127121,
-          202166,
-          165699,
-          127917
-        ],
-        "source": "live"
-      },
-      "hn_buzz": {
+      "question_mining": {
         "value": {
-          "stories": 0,
-          "points": 0
+          "total_unique": 16,
+          "buyer_questions": [
+            "best ecommerce store in pakistan",
+            "best products for shopify store in pakistan",
+            "best shopify store in pakistan",
+            "best shopify store names in pakistan",
+            "what are the best shopify stores"
+          ],
+          "buyer_ratio": 0.312
         },
         "source": "live"
       }
     },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 53.8,
+      "confidence_interval": [
+        49.8,
+        57.8
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 31,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 66.8,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 48.6,
+          "label": "regular",
+          "wiki_velocity": 56.6,
+          "hn_buzz_score": 0,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 47.0,
+          "questions_found": 16,
+          "buyer_ratio": 0.312,
+          "sample_buyer_questions": [
+            "best ecommerce store in pakistan",
+            "best products for shopify store in pakistan",
+            "best shopify store in pakistan",
+            "best shopify store names in pakistan",
+            "what are the best shopify stores"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 45.8,
+          "github_repos": 7,
+          "github_top_stars": 1,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 50.8,
+          "price_anchors_usd_equiv": [
+            142.86
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
   },
   {
     "name": "WhatsApp automation for local shops",
@@ -270,168 +913,91 @@
       },
       "hn_buzz": {
         "value": {
-          "stories": 28,
+          "stories": 21,
           "points": 284
         },
         "source": "live"
-      }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
-  },
-  {
-    "name": "US bakery websites",
-    "seed": "bakery website design",
-    "score": 64.1,
-    "parts": {
-      "demand": 52.0,
-      "growth": 45,
-      "monetization": 85,
-      "buyer_intent": 85,
-      "content_gap": 75,
-      "fit": 80,
-      "competition": 55,
-      "difficulty": 40
-    },
-    "chance_percent_estimate": 40,
-    "time_to_money": "1-4 weeks outreach",
-    "money_path": "$495 website, $119/week video bundle",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "bakery website design",
-          "bakery website design ideas",
-          "bakery website design template",
-          "bakery website design inspiration",
-          "bakery website design figma"
-        ]
       },
-      "youtube_suggest_count": {
-        "value": 2,
-        "source": "live",
-        "samples": [
-          "bakery website design",
-          "bakery website design figma"
-        ]
-      },
-      "hn_buzz": {
+      "github_ecosystem": {
         "value": {
-          "stories": 1,
-          "points": 20
+          "total_repos": 930,
+          "top_stars": 286
         },
         "source": "live"
       },
-      "reddit": {
-        "value": null,
-        "source": "missing"
+      "question_mining": {
+        "value": {
+          "total_unique": 15,
+          "buyer_questions": [
+            "best whatsapp business automation",
+            "which is best whatsapp or whatsapp business"
+          ],
+          "buyer_ratio": 0.133
+        },
+        "source": "live"
       }
     },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
-  },
-  {
-    "name": "Local Multan business websites",
-    "seed": "website designer multan",
-    "score": 62.5,
-    "parts": {
-      "demand": 45.0,
-      "growth": 33.4,
-      "monetization": 85,
-      "buyer_intent": 90,
-      "content_gap": 70,
-      "fit": 95,
-      "competition": 60,
-      "difficulty": 35
-    },
-    "chance_percent_estimate": 38,
-    "time_to_money": "days to 2 weeks",
-    "money_path": "Rs25k website, Rs49k bundle, JazzCash advance",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 1,
-        "source": "live",
-        "samples": [
-          "website designer in multan"
-        ]
-      },
-      "youtube_suggest_count": {
-        "value": 0,
-        "source": "live",
-        "samples": []
-      },
-      "wiki_pageviews": {
-        "value": [
-          23325,
-          26226,
-          29438,
-          26846,
-          21082,
-          22822,
-          20579,
-          18314,
-          18238,
-          16189,
-          17002,
-          15004,
-          16820,
-          14188,
-          14708
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 51.7,
+      "confidence_interval": [
+        47.7,
+        55.7
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
         ],
-        "source": "live"
+        "live_ratio": 1.0
       },
-      "hn_buzz": {
-        "value": {
-          "stories": 2,
-          "points": 12
+      "chance_percent_estimate_v2": 29,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 69.0,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
         },
-        "source": "live"
-      }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
-  },
-  {
-    "name": "Toy store websites US",
-    "seed": "toy store website",
-    "score": 60.2,
-    "parts": {
-      "demand": 42.0,
-      "growth": 40,
-      "monetization": 80,
-      "buyer_intent": 80,
-      "content_gap": 80,
-      "fit": 80,
-      "competition": 45,
-      "difficulty": 40
-    },
-    "chance_percent_estimate": 38,
-    "time_to_money": "1-4 weeks outreach",
-    "money_path": "$495 website + Shopify setup",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "toy store websites",
-          "toy store website design",
-          "toy store website templates",
-          "toy shops websites",
-          "toy store web"
-        ]
-      },
-      "youtube_suggest_count": {
-        "value": 0,
-        "source": "live",
-        "samples": []
-      },
-      "hn_buzz": {
-        "value": {
-          "stories": 1303,
-          "points": 691
+        "trend_velocity": {
+          "score": 63.8,
+          "label": "growing",
+          "wiki_velocity": 52.6,
+          "hn_buzz_score": 63.9,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
         },
-        "source": "live"
+        "content_gap": {
+          "score": 46.0,
+          "questions_found": 15,
+          "buyer_ratio": 0.133,
+          "sample_buyer_questions": [
+            "best whatsapp business automation",
+            "which is best whatsapp or whatsapp business"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 68.0,
+          "github_repos": 930,
+          "github_top_stars": 286,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 48.3,
+          "price_anchors_usd_equiv": [
+            107.14
+          ],
+          "recurring_signal": true,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
       }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
+    }
   },
   {
     "name": "AI influencer Amazon finds",
@@ -499,9 +1065,99 @@
           "points": 509
         },
         "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 1598,
+          "top_stars": 2481
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 33,
+          "buyer_questions": [
+            "best amazon finds",
+            "best amazon finds 2026",
+            "best amazon finds for home",
+            "best amazon finds for men",
+            "best amazon finds for women",
+            "best amazon finds reddit",
+            "best amazon finds tiktok",
+            "best amazon finds under $10",
+            "best amazon finds under $20",
+            "best amazon finds under $50",
+            "what amazon products sell best",
+            "what is amazon's products and services",
+            "why is amazon products cheap"
+          ],
+          "buyer_ratio": 0.394
+        },
+        "source": "live"
       }
     },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 38.8,
+      "confidence_interval": [
+        34.8,
+        42.8
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 17,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 90.6,
+          "band": "hard",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 66.5,
+          "label": "growing",
+          "wiki_velocity": 51.2,
+          "hn_buzz_score": 100,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 48.8,
+          "questions_found": 33,
+          "buyer_ratio": 0.394,
+          "sample_buyer_questions": [
+            "best amazon finds",
+            "best amazon finds 2026",
+            "best amazon finds for home",
+            "best amazon finds for men",
+            "best amazon finds for women"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 92.2,
+          "github_repos": 1598,
+          "github_top_stars": 2481,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 35.2,
+          "price_anchors_usd_equiv": [],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
   },
   {
     "name": "Short-form clipping campaigns",
@@ -565,13 +1221,89 @@
       },
       "hn_buzz": {
         "value": {
-          "stories": 64,
+          "stories": 83,
           "points": 244
+        },
+        "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 56,
+          "top_stars": 53
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 1,
+          "buyer_questions": [
+            "best clip awards"
+          ],
+          "buyer_ratio": 1.0
         },
         "source": "live"
       }
     },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 31.7,
+      "confidence_interval": [
+        27.7,
+        35.7
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 13,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 79.1,
+          "band": "hard",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 58.8,
+          "label": "growing",
+          "wiki_velocity": 39.2,
+          "hn_buzz_score": 75.8,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 35.8,
+          "questions_found": 1,
+          "buyer_ratio": 1.0,
+          "sample_buyer_questions": [
+            "best clip awards"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 70.8,
+          "github_repos": 56,
+          "github_top_stars": 53,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 33.2,
+          "price_anchors_usd_equiv": [
+            5.0
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
   },
   {
     "name": "Roblox story reels",
@@ -639,8 +1371,94 @@
           "points": 79
         },
         "source": "live"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 246,
+          "top_stars": 501
+        },
+        "source": "live"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 22,
+          "buyer_questions": [
+            "best roblox stories",
+            "best roblox story games",
+            "best roblox story games 2026",
+            "best roblox story games multiplayer",
+            "best roblox story games reddit",
+            "best roblox story games to play with friends",
+            "best roblox story horror games",
+            "best roblox story horror games multiplayer",
+            "best roblox story mode games"
+          ],
+          "buyer_ratio": 0.409
+        },
+        "source": "live"
       }
     },
-    "data_honesty": "estimates labelled; live signals marked live/missing"
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 28.2,
+      "confidence_interval": [
+        24.2,
+        32.2
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 10,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 86.0,
+          "band": "hard",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 61.4,
+          "label": "growing",
+          "wiki_velocity": 69.3,
+          "hn_buzz_score": 48.6,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 45.6,
+          "questions_found": 22,
+          "buyer_ratio": 0.409,
+          "sample_buyer_questions": [
+            "best roblox stories",
+            "best roblox story games",
+            "best roblox story games 2026",
+            "best roblox story games multiplayer",
+            "best roblox story games reddit"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 80.2,
+          "github_repos": 246,
+          "github_top_stars": 501,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 30.9,
+          "price_anchors_usd_equiv": [],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    }
   }
 ]

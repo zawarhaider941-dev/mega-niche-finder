@@ -1,4 +1,4 @@
-# Mega Niche Finder
+# Mega Niche Finder v2
 
 Original niche scoring tool by Zawar Haider / bitu. Python stdlib only, no API key.
 
@@ -10,7 +10,7 @@ estimate, never a promise.
 
 ## Run
 ```bash
-python3 src/cli.py --json reports/ranked.json --html reports/dashboard.html
+python3 src/cli.py --json reports/ranked.json --html reports/dashboard.html --csv reports/ranked.csv
 python3 src/cli.py --offline          # estimates only, labelled
 python3 tests/test_finder.py
 ```
@@ -32,20 +32,26 @@ fallback; missing data is marked missing, never invented.
 - Reddit public JSON is often blocked; shown as missing, not faked.
 - Suggest count = demand breadth, not search volume. No fake volume numbers.
 
+## v2 modules (paid-tool methods combined, clean-room)
+Detail: `paid-tools-reverse.md` — Ahrefs, SEMrush, Moz, Exploding Topics,
+Jungle Scout, Helium 10, Similarweb, SpyFu, AnswerThePublic, BuzzSumo,
+Ubersuggest studied; methods approximated with free public data, labelled
+estimates, paid data is not equal to ours.
+- `src/difficulty.py` keyword difficulty estimator (competitor-strength idea)
+- `src/trend.py` trend velocity (Wikipedia slope + HN buzz)
+- `src/questions.py` content gap / question miner (autocomplete fan-out)
+- `src/authority.py` competitor authority proxy (GitHub ecosystem)
+- `src/monetization.py` ticket/recurring/buyer-word estimator
+- score v2 with confidence interval + data quality grade A-D
+- dashboard v2 niche comparison + CSV/JSON export
+
 ## Roadmap
 - Daily snapshot DB for trend diffing
 - Cross-source gate: cap score if fewer than 3 sources confirm
 - Outlier ratio for YouTube niches, BSR tracking for Amazon niches
 - Anchor calibration for Google Trends shape
 
-## Publish to GitHub (Zawar step)
-Repo creation is Zawar's step (integration cannot create repos).
-Create repo `mega-niche-finder` under `zawarhaider941-dev`, then:
-```bash
-cd ~/workspace/mega-niche-finder
-git remote add origin https://github.com/zawarhaider941-dev/mega-niche-finder.git
-git branch -M main
-git push -u origin main
-```
+## GitHub
+Live: https://github.com/zawarhaider941-dev/mega-niche-finder
 
 MIT License. See LICENSE.
