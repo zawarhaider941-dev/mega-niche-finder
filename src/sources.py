@@ -116,3 +116,71 @@ def question_mining(seed):
     if not ok:
         return None
     return classify_questions(found)
+
+# ---- v3 real free sources ----
+def pagespeed(url):
+    """PageSpeed Insights API, no key (quota limited). Real lab+field data."""
+    try:
+        q=urllib.parse.quote(url,safe="")
+        data=json.loads(_get(f"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url={q}&strategy=mobile",timeout=30))
+        lh=data.get("lighthouseResult",{}); audits=lh.get("audits",{})
+        return {"performance_score":round((lh.get("categories",{}).get("performance",{}).get("score") or 0)*100),
+                "lcp":audits.get("largest-contentful-paint",{}).get("displayValue"),
+                "cls":audits.get("cumulative-layout-shift",{}).get("displayValue"),
+                "source":"PageSpeed Insights API live"}
+    except Exception:
+        return None
+
+def commoncrawl_count(domain):
+    """Common Crawl index: captured URL count for domain. Real crawl data."""
+    try:
+        q=urllib.parse.quote(domain+"/*",safe="")
+        txt=_get(f"https://index.commoncrawl.org/CC-MAIN-2025-30-index?url={q}&output=json",timeout=20)
+        lines=[l for l in txt.splitlines() if l.strip()]
+        return {"captured_urls_sample":len(lines),"source":"Common Crawl index live"}
+    except Exception:
+        return None
+
+def site_signals(url):
+    """Live fetch: title/meta/robots/sitemap presence. Real, own fetch."""
+    import re
+    base=url.rstrip("/")
+    out={"source":"live fetch "+base}
+    try:
+        html=_get(base+"/",timeout=15)
+        t=re.search(r"<title>(.*?)</title>",html,re.S|re.I)
+        out["title"]=t.group(1).strip() if t else None
+        out["has_meta_description"]=bool(re.search(r'name=["\']description',html,re.I))
+        out["has_schema"]="application/ld+json" in html
+    except Exception:
+        return None
+    for name,path in [("robots","/robots.txt"),("sitemap","/sitemap.xml")]:
+        try:
+            body=_get(base+path,timeout=10)
+            out[name+"_ok"]=len(body)>0
+            if name=="sitemap": out["sitemap_urls"]=body.count("<loc>")
+        except Exception:
+            out[name+"_ok"]=False
+    return out
+
+def gsc_csv_import(path):
+    """Search Console own-site CSV export: real clicks/impressions/CTR/position.
+    Ye ek hi jagah exact volume jaisa asal data milta hai: apni site ka."""
+    import csv
+    rows=[]
+    with open(path,encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            rows.append(r)
+    def num(r,*keys):
+        for k in keys:
+            for kk in r:
+                if kk.strip().lower()==k:
+                    try: return float(str(r[kk]).replace(",","").replace("%",""))
+                    except Exception: return None
+        return None
+    parsed=[{"query":r.get("Query") or r.get("query") or list(r.values())[0],
+             "clicks":num(r,"clicks"),"impressions":num(r,"impressions"),
+             "ctr_pct":num(r,"ctr"),"position":num(r,"position")} for r in rows]
+    return {"badge":"LIVE REAL","source":"Search Console CSV import (own site)",
+            "rows":parsed,"total_clicks":sum(p["clicks"] or 0 for p in parsed),
+            "total_impressions":sum(p["impressions"] or 0 for p in parsed)}

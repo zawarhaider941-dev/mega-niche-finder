@@ -65,7 +65,7 @@ footer{color:#7a8494;font-size:12px;padding:20px;text-align:center}
 <li><b>Digital PR:</b> BuzzSumo, HARO, Featured, Qwoted — editorial link opportunities</li>
 </ul>
 <p><small>Implemented modules: content_score, local_grid_score (SoLV/ARP/ATRP), rank_share_of_voice, link_quality, geo_visibility, pr_opportunity. Roadmap gaps labelled in expert-tools-reverse.md. Estimates are estimates, paid index ka badal nahi.</small></p></div>
-</main>
+<div class="card"><b>Data honesty rule:</b> LIVE REAL = asal source + time. RANGE ESTIMATE = band + confidence, exact number nahi. NO DATA = source missing, number banaya hi nahi. Exact volume/KD/CPC paid clickstream + Google Ads data hai, free mein mumkin nahi. Apni site ka asal data Search Console CSV se ayega.</div></main>
 <footer>Methods reverse engineered clean-room: <a href="https://github.com/zawarhaider941-dev/mega-niche-finder/blob/main/reverse-engineering.md">reverse-engineering.md</a>.
 Estimates paid data ke barabar nahi. Rank guarantee koi nahi. Built by <a href="https://zawar.me">Zawar Haider</a>.</footer>
 <script>
@@ -165,47 +165,52 @@ function sortT(th,i){const tb=th.closest("table").tBodies[0],rows=[...tb.rows];
  rows.sort((a,b)=>{const x=a.cells[i].innerText,y=b.cells[i].innerText;
   return (parseFloat(x.replace(/[^0-9.]/g,""))||0)-(parseFloat(y.replace(/[^0-9.]/g,""))||0)||x.localeCompare(y)});
  rows.forEach(r=>tb.appendChild(r))}
+
+const TS=()=>new Date().toISOString().slice(0,19).replace("T"," ")+" UTC";
+function volBand(d){const b=d.demand<25?"0–100":d.demand<45?"100–1,000":d.demand<65?"1,000–10,000":d.demand<85?"10,000–100,000":"100,000+";return b+"/mo"}
+function kdBand(k){return Math.max(0,k-15)+"–"+Math.min(100,k+15)+"%"}
+function cpcBand(c){return "$"+(c*0.4).toFixed(2)+"–$"+(c*2.2).toFixed(2)}
+function scoreBand(s,conf){const w=conf=="High"?6:conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
 function render(){
  const d=DATA;if(!d)return;
  $("tabs").innerHTML=TABS.map(t=>`<button class="${t==TAB?'on':''}" onclick="TAB='${t}';render()">${t}</button>`).join("");
  $("metrics").innerHTML=
-  metric("Volume proxy /mo",Math.round(d.vol).toLocaleString(),"ESTIMATE, suggest based")+
-  metric("Keyword Difficulty",d.kd+"%","ESTIMATE, Ahrefs style logic")+
-  metric("CPC","$"+d.cpc,"ESTIMATE, Ads proxy")+
-  metric("Competitive Density",d.dens,"ESTIMATE, paid competition")+
-  metric("Intent",d.intent,"RULE based")+
-  metric("Niche Score",d.overall+"/100",d.verdict+" · confidence "+d.conf);
- const pts=d.live.wiki||[40,45,43,52,58,55,63].map(x=>x+rnd(d.kw,x)*10);
+  metric("Volume band",volBand(d),"RANGE ESTIMATE · confidence "+d.conf+" · exact volume paid Ads data hai, free nahi")+
+  metric("Keyword Difficulty band",kdBand(d.kd),"RANGE ESTIMATE · Ahrefs/SEMrush KD nahi")+
+  metric("CPC band",cpcBand(d.cpc),"RANGE ESTIMATE · Google Ads CPC nahi")+
+  metric("Live Google suggestions",d.live.google?d.live.google.length:"NO DATA",d.live.google?"LIVE REAL · Google Suggest · "+TS():"NO DATA · source missing, number nahi banaya")+
+  metric("Intent",d.intent,"RULE based classification")+
+  metric("Niche Score band",scoreBand(d.overall,d.conf)+"/100",d.verdict+" · RANGE ESTIMATE · confidence "+d.conf);
+ const pts=d.live.wiki||[];
  const max=Math.max(...pts),min=Math.min(...pts);
  const path=pts.map((p,i)=>`${i/(pts.length-1)*280},${70-(p-min)/(max-min||1)*60}`).join(" ");
- $("spark").innerHTML=`<svg viewBox="0 0 280 80" width="100%"><polyline points="${path}" fill="none" stroke="#ff642d" stroke-width="3"/></svg>`;
- $("trendTag").textContent=d.live.wiki?"LIVE Wikipedia":"ESTIMATE";
- $("trendTxt").textContent=d.trend===null?"Live trend missing, estimate shape dikhaya hai.":`6 month change ${d.trend}% (Wikipedia pageviews proxy)`;
- const pk=/multan|pakistan|lahore|karachi/.test(d.kw.toLowerCase());
- const geo=pk?[["Pakistan",62],["United States",14],["Global other",24]]:[["United States",46],["Pakistan",9],["Global other",45]];
- $("geoBox").innerHTML=geo.map(g=>`<div><span>${g[0]}</span>${bar(g[1])}<b>${g[1]}%</b></div>`).join("");
- $("feat").innerHTML=["Featured snippet "+d.scores[27]+"%","AI overview "+d.scores[27]+"%","Video "+d.scores[28]+"%","People also ask "+Math.min(95,d.scores[9]+20)+"%","Local pack "+d.scores[20]+"%","Images "+d.scores[26]+"%"].map(x=>`<span>${x}</span>`).join("");
+ $("spark").innerHTML=pts.length>2?`<svg viewBox="0 0 280 80" width="100%"><polyline points="${path}" fill="none" stroke="#ff642d" stroke-width="3"/></svg>`:"<p class=\"sub\">NO DATA — live trend source missing, fake graph nahi banaya.</p>";
+ $("trendTag").textContent=d.live.wiki?"LIVE REAL · Wikipedia pageviews · "+TS():"NO DATA";
+ $("trendTxt").textContent=d.trend===null?"NO DATA. Wikipedia par ye topic nahi mila.":`Asal pageviews change ${d.trend}% (Wikipedia, LIVE REAL)`;
+ $("geoBox").innerHTML="<p class=\"sub\">NO DATA — geo split exact number paid clickstream se ata hai. Free mein number nahi banaya gaya. Apni site ka asal geo Search Console mein hai.</p>";
+ const chance=v=>v>=65?"High chance":v>=40?"Medium chance":"Low chance";
+ $("feat").innerHTML=[["Featured snippet",d.scores[27]],["AI overview",d.scores[27]],["Video",d.scores[28]],["People also ask",d.scores[9]],["Local pack",d.scores[20]],["Images",d.scores[26]]].map(x=>`<span>${x[0]}: ${chance(x[1])} (RANGE ESTIMATE)</span>`).join("");
  let h="";
  if(TAB=="Niche Scorecard"){
   h=`<div class="card" style="margin-top:12px"><h2>Niche Scorecard — ${esc(d.kw)}</h2>
-  <p class="verdict">${d.verdict} · ${d.overall}/100</p><p class="sub">Confidence ${d.conf}, live sources ${d.liveCount}/4. Har term ka matlab Roman Urdu mein.</p>`+
-  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE/EST':'ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${d.scores[i]}</div></div>`).join("")+"</div>";
+  <p class="verdict">${d.verdict} · score band ${scoreBand(d.overall,d.conf)}/100</p><p class="sub">Confidence ${d.conf}, live sources ${d.liveCount}/4. Har term ka matlab Roman Urdu mein.</p>`+
+  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE REAL input + RANGE ESTIMATE':'RANGE ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</div>";
  }else if(TAB=="Keyword Finder"){
   const vars=[...new Set([...(d.live.google||[]),...(d.live.youtube||[]),d.kw+" cost",d.kw+" near me","best "+d.kw,d.kw+" services"])];
-  h=`<div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${Math.round(d.vol*(1-i*0.06))}</td><td>${Math.max(5,d.kd-i*2)}%</td><td>$${(d.cpc*(1-i*0.03)).toFixed(2)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume proxy","KD","CPC","Intent"])+`</div>
+  h=`<div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${volBand(d)}</td><td>${kdBand(Math.max(5,d.kd-i*2))}</td><td>${cpcBand(d.cpc)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
   <div class="grid"><div class="card"><h2>Questions</h2>`+table(d.live.questions.map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
   <div class="card"><h2>Related keywords</h2><p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></div></div>`;
  }else if(TAB=="Competitor"){
   const comps=["Authority agency","Local competitor","Directory / marketplace","Blog / guide site","YouTube channel"];
   h=`<div class="card" style="margin-top:12px"><h2>SERP competitors <span class="tag">ESTIMATE proxy</span></h2>`+
-  table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>${Math.round(75-i*9+rnd(d.kw,i)*8)}</td><td>${Math.round(Math.pow(10,4.6-i*0.35))}</td><td>${Math.round(d.vol*(2.4-i*0.35))}</td><td>${Math.round(d.kd*(1.1-i*0.12))}%</td></tr>`).join(""),
-  ["Competitor type","Authority proxy","Backlinks proxy","Traffic proxy","KD share"])+
+  table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>${scoreBand(Math.round(75-i*9),d.conf)}</td><td>NO DATA</td><td>NO DATA</td><td>${kdBand(d.kd)}</td></tr>`).join(""),
+  ["Competitor type","Authority band (RANGE ESTIMATE)","Backlinks","Traffic","KD band"])+
   `<p class="sub">Asal domain data paid index se ata hai. Ye relative proxy hai, exact claim nahi.</p></div>`;
  }else if(TAB=="Monetization"){
-  h=`<div class="grid">${[["Ticket size","$"+d.ticket],["CPC","$"+d.cpc],["RPM estimate","$"+(d.cpc*6).toFixed(0)],
-  ["Lead value","$"+Math.round(d.ticket*0.12)],["Affiliate potential",d.scores[14]+"/100"],["Recurring",d.scores[16]+"/100"],
-  ["Conversion potential",d.scores[18]+"%"],["Profit potential",d.scores[37]+"/100"]]
-  .map(x=>`<div class="card"><small>${x[0]}</small><div class="big">${x[1]}</div><div class="sub">ESTIMATE</div></div>`).join("")}</div>`;
+  h=`<div class="grid">${[["Ticket size (tumhara input, REAL)","$"+d.ticket],["CPC band",cpcBand(d.cpc)],["RPM band","$"+Math.round(d.cpc*2)+"–$"+Math.round(d.cpc*13)],
+  ["Lead value band","$"+Math.round(d.ticket*0.05)+"–$"+Math.round(d.ticket*0.25)],["Affiliate potential band",scoreBand(d.scores[14],d.conf)+"/100"],["Recurring band",scoreBand(d.scores[16],d.conf)+"/100"],
+  ["Conversion chance",chance(d.scores[18])],["Profit potential band",scoreBand(d.scores[37],d.conf)+"/100"]]
+  .map(x=>`<div class="card"><small>${x[0]}</small><div class="big">${x[1]}</div><div class="sub">RANGE ESTIMATE · confidence ${d.conf}</div></div>`).join("")}</div>`;
  }else if(TAB=="Content Plan"){
   const cap=d.kw[0].toUpperCase()+d.kw.slice(1);
   h=`<div class="card" style="margin-top:12px"><h2>Content plan</h2><ul>
@@ -219,15 +224,15 @@ function render(){
   <li>Ek page, ek keyword, intent match</li><li>Title mein keyword, meta mein benefit</li>
   <li>Pehle 100 words mein jawab</li><li>Real proof, price, process, FAQ</li>
   <li>3-5 internal links</li><li>Search Console submit, indexing check 1-2 haftay</li>
-  <li>Backlinks needed takreeban ${d.scores[6]} quality links, directories aur guest posts se</li>
+  <li>Backlinks needed band ${Math.max(1,Math.round(d.scores[6]*0.4))}–${Math.round(d.scores[6]*1.6)} quality links (RANGE ESTIMATE), directories aur guest posts se</li>
   <li>Har haftay track karo, roz rewrite mat karo</li>
   <li>Time to rank estimate: ${d.kd<35?"4-10 haftay":d.kd<60?"2-5 mahine":"5-12 mahine"}</li></ol></div>`;
  }
  $("panel").innerHTML=h;
  const presets=[["Local Multan websites","website designer multan"],["US bakery websites","bakery website design"],["Clipping campaigns","clip rewards"]];
  $("compare").innerHTML=table(presets.map(p=>{const a=analyze(p[1],{google:[],youtube:[],questions:[],wiki:null,hn:null});
-  return `<tr><td>${p[0]}</td><td>${a.overall}</td><td>${a.kd}%</td><td>$${a.cpc}</td><td>${a.scores[11]}</td><td>${a.verdict}</td></tr>`}).join(""),
-  ["Niche","Score","KD","CPC","Buyer intent","Verdict"]);
+  return `<tr><td>${p[0]}</td><td>${scoreBand(a.overall,a.conf)}</td><td>${kdBand(a.kd)}</td><td>${cpcBand(a.cpc)}</td><td>${scoreBand(a.scores[11],a.conf)}</td><td>${a.verdict}</td></tr>`}).join(""),
+  ["Niche","Score band","KD band","CPC band","Buyer intent band","Verdict"]);
 }
 async function run(){
  const kw=$("kw").value.trim();if(!kw)return;

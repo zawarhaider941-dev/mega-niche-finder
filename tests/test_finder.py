@@ -146,3 +146,19 @@ def test_geo_and_pr():
                       {"title":"b","relevance":0.1,"outlet_authority":20,"days_left":13}])
     assert p[0]["title"]=="a"
     assert expert_registry()["tools_documented"]==41
+
+from honesty import live_real, range_estimate, no_data, volume_band, kd_band, cpc_band, audit_metric
+def test_honesty_badges():
+    assert live_real(10,"Google Suggest")["badge"]=="LIVE REAL"
+    assert live_real(None,"x")["badge"]=="NO DATA"
+    v=volume_band(60,10); assert v["badge"]=="RANGE ESTIMATE" and v["range"][0]<v["range"][1]
+    assert kd_band(50)["range"]==[35,65]
+    assert cpc_band(2)["range"][0]<2<cpc_band(2)["range"][1]
+    assert audit_metric(v) and audit_metric(no_data())
+    assert volume_band(None)["value"] is None
+def test_gsc_csv_import(tmp_path=None):
+    import tempfile, os
+    from sources import gsc_csv_import
+    fd,path=tempfile.mkstemp(suffix=".csv"); os.write(fd,b"Query,Clicks,Impressions,CTR,Position\nzawar haider,3,29,10.3%,10.4\n"); os.close(fd)
+    r=gsc_csv_import(path)
+    assert r["badge"]=="LIVE REAL" and r["total_clicks"]==3 and r["rows"][0]["position"]==10.4
