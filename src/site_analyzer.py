@@ -51,7 +51,7 @@ def traffic_range(sitemap_urls=None, gsc=None):
     if not sitemap_urls:
         return no_data("sitemap/GSC missing")
     # crude page-count proxy, deliberately very wide
-    lo=max(10,int(sitemap_urls*2)); hi=int(sitemap_urls*400)
+    lo=max(10,int(sitemap_urls*1)); hi=int(sitemap_urls*60)  # self-test calibration: zawar.me GSC 29 impressions, purana 400/url band bekaar wide tha
     return range_estimate(lo,hi,f"sitemap {sitemap_urls} URLs proxy, asal traffic nahi; "
                           "exact sirf owner GSC/GA4 ya paid index estimate","low"," visits/mo")
 
@@ -107,9 +107,12 @@ def backlink_range(commoncrawl_captures=None, github_mentions=None, directory_co
         "Common Crawl/GitHub/directory proxy, exact backlink count paid index (Ahrefs) bhi estimate hai","low"," referring domains")
 
 def referral_traffic_range(referring_domains_range, avg_authority=30):
-    if not referring_domains_range or not referring_domains_range.get("range"):
+    if isinstance(referring_domains_range,(list,tuple)) and len(referring_domains_range)==2:
+        lo,hi=referring_domains_range
+    elif referring_domains_range and referring_domains_range.get("range"):
+        lo,hi=referring_domains_range["range"]
+    else:
         return no_data("referring domains missing")
-    lo,hi=referring_domains_range["range"]
     # most referring domains send ~0 clicks; few send real traffic. Wide band.
     return range_estimate(round(lo*0.1),round(hi*max(2,avg_authority/3)),
         "referral estimate: zyada tar backlinks 0 click bhejte hain, asal sirf GA4 owner data","low"," visits/mo")

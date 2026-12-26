@@ -7,11 +7,26 @@ function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function rnd(seed,n){return ((hash(seed+n)%1000)/1000)}
 function intent(k){k=k.toLowerCase();if(TRANS.some(w=>k.includes(w)))return"Transactional";
  if(COMM.some(w=>k.includes(w)))return"Commercial";if(/^(how|what|why|when)\b/.test(k))return"Informational";return"General"}
+
+const COUNTRIES={
+"Global":{gl:"us",hl:"en",cur:"USD",tier:1,rpm:[8,25],cpc:[0.5,3],lang:"English",payout:"Payoneer/Wise IBAN",geo:70},
+"Pakistan":{gl:"pk",hl:"en",cur:"PKR",tier:3,rpm:[1,5],cpc:[0.05,0.5],lang:"English/Urdu",payout:"JazzCash/Easypaisa/bank, sab se asan",geo:95},
+"United States":{gl:"us",hl:"en",cur:"USD",tier:1,rpm:[15,45],cpc:[1,8],lang:"English",payout:"Payoneer ACH 1%, Wise IBAN",geo:80},
+"United Kingdom":{gl:"gb",hl:"en",cur:"GBP",tier:1,rpm:[12,35],cpc:[0.8,6],lang:"English",payout:"Payoneer/Wise",geo:72},
+"Canada":{gl:"ca",hl:"en",cur:"CAD",tier:1,rpm:[12,32],cpc:[0.7,5],lang:"English/French",payout:"Payoneer/Wise",geo:70},
+"Australia":{gl:"au",hl:"en",cur:"AUD",tier:1,rpm:[12,32],cpc:[0.7,5],lang:"English",payout:"Payoneer/Wise",geo:68},
+"UAE":{gl:"ae",hl:"en",cur:"AED",tier:1,rpm:[8,25],cpc:[0.5,4],lang:"English/Arabic",payout:"Payoneer/Wise, Gulf clients qareeb",geo:78},
+"India":{gl:"in",hl:"en",cur:"INR",tier:3,rpm:[1,6],cpc:[0.05,0.6],lang:"English/Hindi",payout:"Payoneer, competition zyada",geo:55},
+"Bangladesh":{gl:"bd",hl:"en",cur:"BDT",tier:3,rpm:[1,4],cpc:[0.03,0.4],lang:"English/Bengali",payout:"Payoneer",geo:58},
+"Germany":{gl:"de",hl:"de",cur:"EUR",tier:1,rpm:[12,35],cpc:[0.8,6],lang:"German, language barrier",payout:"Payoneer/Wise",geo:60},
+"Saudi Arabia":{gl:"sa",hl:"en",cur:"SAR",tier:2,rpm:[6,20],cpc:[0.4,3],lang:"Arabic/English",payout:"Payoneer/Wise, Gulf clients",geo:74}};
+function country(){const g=$("geo");return COUNTRIES[g?g.value:"Global"]||COUNTRIES.Global}
+function countryName(){const g=$("geo");return g?g.value:"Global"}
 function suggest(q,ds){return new Promise(res=>{const cb="cb"+Math.random().toString(36).slice(2);
  const s=document.createElement("script"),t=setTimeout(()=>{clean();res(null)},6000);
  function clean(){clearTimeout(t);delete window[cb];s.remove()}
  window[cb]=d=>{clean();res((d&&d[1])||[])};s.onerror=()=>{clean();res(null)};
- s.src="https://suggestqueries.google.com/complete/search?client=chrome"+(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
+ const C=country();s.src="https://suggestqueries.google.com/complete/search?client=chrome&gl="+C.gl+"&hl="+C.hl+(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
  document.head.appendChild(s)})}
 async function wiki(kw){try{const t=kw.split(" ").slice(0,2).join("_");
  const end=new Date(),start=new Date(Date.now()-180*864e5),f=d=>d.toISOString().slice(0,10).replace(/-/g,"");
@@ -77,7 +92,7 @@ function analyze(kw,live){
    if(i==3)v=kd; if(i==4)v=Math.min(95,kd+8); if(i==6)v=Math.round(kd*0.9);
    if(i==11)v=Math.min(100,30+buyer*18+ (intent(kw)=="Transactional"?25:0));
    if(i==12)v=Math.min(100,cpc*9); if(i==15)v=Math.min(100,Math.log10(ticket+1)*34);
-   if(i==17)v=money; if(i==34)v=skill; if(i==35)v=Math.max(10,90-kd-budget/20);
+   if(i==17)v=money; if(i==19)v=country().geo; if(i==20&&/near me|multan|local/.test(kw.toLowerCase()))v=Math.min(95,v+25); if(i==34)v=skill; if(i==35)v=Math.max(10,90-kd-budget/20);
    if(i==36)v=kd; if(i==38)v=/health|loan|medical|finance|casino/.test(kw)?85:25+rnd(kw,99)*30;
    return Math.round(Math.max(2,Math.min(99,v)))});
  const overall=Math.round(demand*.15+scores[11]*.15+money*.15+scores[1]*.1+scores[9]*.1+skill*.1+(100-scores[4])*.1+(100-kd)*.05+scores[19]*.05+(100-scores[38])*.05);
@@ -124,7 +139,11 @@ function render(){
   TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE REAL input + RANGE ESTIMATE':'RANGE ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</div>";
  }else if(TAB=="Keyword Finder"){
   const vars=[...new Set([...(d.live.google||[]),...(d.live.youtube||[]),d.kw+" cost",d.kw+" near me","best "+d.kw,d.kw+" services"])];
-  h=`<div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${volBand(d)}</td><td>${kdBand(Math.max(5,d.kd-i*2))}</td><td>${cpcBand(d.cpc)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
+  const ctryRows=Object.entries(COUNTRIES).filter(([n])=>n!="Global").map(([n,c])=>`<tr><td>${n}</td><td>${c.cur}</td><td>$${c.rpm[0]}–$${c.rpm[1]}</td><td>$${c.cpc[0]}–$${c.cpc[1]}</td><td>${c.lang}</td><td>${c.payout}</td><td>${c.geo}/100</td></tr>`).join("");
+  h=`<div class="card" style="margin-top:12px"><h2>Country compare — ${esc(d.kw)} <span class="tag">RANGE ESTIMATE bands</span></h2>`+
+  table(ctryRows,["Country","Currency","RPM band","CPC band","Language","Payout fit (Pakistan seller)","Geo score"])+
+  `<p class="sub">Selected country: <b>${countryName()}</b> · Google Suggest live gl=${country().gl} hl=${country().hl} (LIVE REAL input). RPM/CPC country tier bands hain, exact nahi.</p></div>
+  <div class="card" style="margin-top:12px"><h2>Keyword variations</h2>`+table(vars.map((v,i)=>`<tr><td>${esc(v)}</td><td>${volBand(d)}</td><td>${kdBand(Math.max(5,d.kd-i*2))}</td><td>${cpcBand(d.cpc)}</td><td>${intent(v)}</td></tr>`).join(""),["Keyword","Volume band (RANGE ESTIMATE)","KD band","CPC band","Intent"])+`</div>
   <div class="grid"><div class="card"><h2>Questions</h2>`+table(d.live.questions.map(q=>`<tr><td>${esc(q)}</td><td>${intent(q)}</td></tr>`).join(""),["Question","Intent"])+`</div>
   <div class="card"><h2>Related keywords</h2><p>${vars.slice(0,12).map(v=>`<span class="tag">${esc(v)}</span>`).join(" ")}</p></div></div>`;
  }else if(TAB=="Competitor"){
