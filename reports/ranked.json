@@ -1,0 +1,646 @@
+[
+  {
+    "name": "Shopify stores Pakistan sellers",
+    "seed": "shopify store pakistan",
+    "score": 69.0,
+    "parts": {
+      "demand": 72.0,
+      "growth": 66.5,
+      "monetization": 80,
+      "buyer_intent": 85,
+      "content_gap": 60,
+      "fit": 85,
+      "competition": 65,
+      "difficulty": 45
+    },
+    "chance_percent_estimate": 42,
+    "time_to_money": "1-4 weeks",
+    "money_path": "Rs25-40k store setup",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "shopify store pakistan",
+          "shopify store pakistan online",
+          "shopify store pakistan price",
+          "shopify store pakistan online shopping",
+          "ecommerce store pakistan"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "shopify store pakistan",
+          "shopify store setup pakistan",
+          "shopify store design pakistan",
+          "shopify store payment setup pakistan",
+          "shopify store setting in pakistan"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          42825,
+          46999,
+          43596,
+          46719,
+          44235,
+          42107,
+          41379,
+          48770,
+          48262,
+          48784,
+          50539,
+          51926,
+          64931,
+          74979,
+          54912
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 0,
+          "points": 0
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "Plumber/HVAC marketing + CallBackly",
+    "seed": "plumber marketing",
+    "score": 66.1,
+    "parts": {
+      "demand": 64.0,
+      "growth": 58.1,
+      "monetization": 90,
+      "buyer_intent": 85,
+      "content_gap": 60,
+      "fit": 75,
+      "competition": 70,
+      "difficulty": 55
+    },
+    "chance_percent_estimate": 39,
+    "time_to_money": "2-6 weeks",
+    "money_path": "CallBackly $19-79/mo + website $495",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "plumber marketing firm",
+          "plumber marketing usa",
+          "plumber marketing",
+          "plumber marketing company",
+          "plumber marketing usa reviews"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 2,
+        "source": "live",
+        "samples": [
+          "plumber marketing",
+          "plumbing marketing ideas"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          12504,
+          10239,
+          10725,
+          13067,
+          11299,
+          10779,
+          11340,
+          12396,
+          12639,
+          18764,
+          10269,
+          10764,
+          14088,
+          70263,
+          14621
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 5,
+          "points": 18
+        },
+        "source": "live"
+      },
+      "reddit": {
+        "value": null,
+        "source": "missing"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "SEO services Pakistan/US",
+    "seed": "seo services pakistan",
+    "score": 65.8,
+    "parts": {
+      "demand": 69.0,
+      "growth": 64.3,
+      "monetization": 80,
+      "buyer_intent": 80,
+      "content_gap": 55,
+      "fit": 85,
+      "competition": 75,
+      "difficulty": 50
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "2-8 weeks",
+    "money_path": "Rs15-25k/mo local, $249/mo US",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "seo services pakistan",
+          "seo services pakistan reviews",
+          "seo in pakistan",
+          "seo company pakistan",
+          "seo company pakistan reviews"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 3,
+        "source": "live",
+        "samples": [
+          "seo in pakistan",
+          "seo kaj",
+          "seo earning in pakistan"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          98737,
+          88495,
+          95002,
+          114768,
+          113878,
+          107145,
+          104819,
+          102669,
+          100688,
+          168585,
+          259725,
+          127121,
+          202166,
+          165699,
+          127917
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 0,
+          "points": 0
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "WhatsApp automation for local shops",
+    "seed": "whatsapp business automation",
+    "score": 65.6,
+    "parts": {
+      "demand": 76.0,
+      "growth": 53.8,
+      "monetization": 75,
+      "buyer_intent": 80,
+      "content_gap": 65,
+      "fit": 80,
+      "competition": 60,
+      "difficulty": 55
+    },
+    "chance_percent_estimate": 40,
+    "time_to_money": "1-4 weeks",
+    "money_path": "Rs15-30k setup + monthly",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "whatsapp business automation",
+          "whatsapp business automation tool",
+          "whatsapp business automation free",
+          "whatsapp business automation platform",
+          "whatsapp business automation software"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "whatsapp business automation",
+          "whatsapp business automation free",
+          "whatsapp business automation n8n",
+          "whatsapp business automation setup",
+          "whatsapp business automation tutorial"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          502175,
+          585779,
+          534010,
+          529776,
+          393516,
+          402621,
+          402323,
+          378024,
+          524162,
+          737455,
+          363319,
+          336749,
+          876225,
+          723097,
+          394309
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 28,
+          "points": 284
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "US bakery websites",
+    "seed": "bakery website design",
+    "score": 64.1,
+    "parts": {
+      "demand": 52.0,
+      "growth": 45,
+      "monetization": 85,
+      "buyer_intent": 85,
+      "content_gap": 75,
+      "fit": 80,
+      "competition": 55,
+      "difficulty": 40
+    },
+    "chance_percent_estimate": 40,
+    "time_to_money": "1-4 weeks outreach",
+    "money_path": "$495 website, $119/week video bundle",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "bakery website design",
+          "bakery website design ideas",
+          "bakery website design template",
+          "bakery website design inspiration",
+          "bakery website design figma"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 2,
+        "source": "live",
+        "samples": [
+          "bakery website design",
+          "bakery website design figma"
+        ]
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 1,
+          "points": 20
+        },
+        "source": "live"
+      },
+      "reddit": {
+        "value": null,
+        "source": "missing"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "Local Multan business websites",
+    "seed": "website designer multan",
+    "score": 62.5,
+    "parts": {
+      "demand": 45.0,
+      "growth": 33.4,
+      "monetization": 85,
+      "buyer_intent": 90,
+      "content_gap": 70,
+      "fit": 95,
+      "competition": 60,
+      "difficulty": 35
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "days to 2 weeks",
+    "money_path": "Rs25k website, Rs49k bundle, JazzCash advance",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 1,
+        "source": "live",
+        "samples": [
+          "website designer in multan"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 0,
+        "source": "live",
+        "samples": []
+      },
+      "wiki_pageviews": {
+        "value": [
+          23325,
+          26226,
+          29438,
+          26846,
+          21082,
+          22822,
+          20579,
+          18314,
+          18238,
+          16189,
+          17002,
+          15004,
+          16820,
+          14188,
+          14708
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 2,
+          "points": 12
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "Toy store websites US",
+    "seed": "toy store website",
+    "score": 60.2,
+    "parts": {
+      "demand": 42.0,
+      "growth": 40,
+      "monetization": 80,
+      "buyer_intent": 80,
+      "content_gap": 80,
+      "fit": 80,
+      "competition": 45,
+      "difficulty": 40
+    },
+    "chance_percent_estimate": 38,
+    "time_to_money": "1-4 weeks outreach",
+    "money_path": "$495 website + Shopify setup",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "toy store websites",
+          "toy store website design",
+          "toy store website templates",
+          "toy shops websites",
+          "toy store web"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 0,
+        "source": "live",
+        "samples": []
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 1303,
+          "points": 691
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "AI influencer Amazon finds",
+    "seed": "amazon finds",
+    "score": 52.1,
+    "parts": {
+      "demand": 92.0,
+      "growth": 49.7,
+      "monetization": 45,
+      "buyer_intent": 60,
+      "content_gap": 35,
+      "fit": 70,
+      "competition": 90,
+      "difficulty": 60
+    },
+    "chance_percent_estimate": 26,
+    "time_to_money": "2-6 months",
+    "money_path": "Amazon affiliate commission",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "amazon finds",
+          "amazon finds home",
+          "amazon finds for women",
+          "amazon finds for men",
+          "amazon finds india instagram"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "amazon finds",
+          "amazon finds for teens",
+          "amazon finds 2026",
+          "amazon finds for men",
+          "amazon finds for home"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          329074,
+          309049,
+          329770,
+          303373,
+          302177,
+          277483,
+          239186,
+          237305,
+          251528,
+          276449,
+          340538,
+          336469,
+          408602,
+          354758,
+          264836
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 1031,
+          "points": 509
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "Short-form clipping campaigns",
+    "seed": "clip rewards",
+    "score": 41.9,
+    "parts": {
+      "demand": 75.0,
+      "growth": 35.0,
+      "monetization": 40,
+      "buyer_intent": 30,
+      "content_gap": 40,
+      "fit": 75,
+      "competition": 85,
+      "difficulty": 45
+    },
+    "chance_percent_estimate": 19,
+    "time_to_money": "days, tiny amounts",
+    "money_path": "$1.50-5 per 1k approved views",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "clip rewards",
+          "clip rewards program",
+          "clip reward bot",
+          "clip rewards campaign",
+          "rewards clip art"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 5,
+        "source": "live",
+        "samples": [
+          "clip reward",
+          "clip content rewards",
+          "ssemble clipper rewards",
+          "content rewards clip kaise banaye",
+          "content rewards clipfarm"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          513435,
+          493124,
+          503247,
+          546013,
+          465868,
+          451528,
+          453482,
+          457080,
+          391500,
+          360940,
+          317084,
+          282010,
+          319101,
+          343361,
+          219851
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 64,
+          "points": 244
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  },
+  {
+    "name": "Roblox story reels",
+    "seed": "roblox stories",
+    "score": 40.4,
+    "parts": {
+      "demand": 88.0,
+      "growth": 30.0,
+      "monetization": 35,
+      "buyer_intent": 20,
+      "content_gap": 45,
+      "fit": 65,
+      "competition": 85,
+      "difficulty": 50
+    },
+    "chance_percent_estimate": 18,
+    "time_to_money": "2-6 months",
+    "money_path": "Facebook monetization, uncertain",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "roblox stories",
+          "roblox stories youtube",
+          "roblox stories text to speech",
+          "roblox stories rp",
+          "roblox stories tiktok"
+        ]
+      },
+      "youtube_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "roblox stories",
+          "roblox stories enemies to lovers",
+          "roblox stories berry avenue",
+          "roblox stories in this town",
+          "roblox stories sus"
+        ]
+      },
+      "wiki_pageviews": {
+        "value": [
+          544618,
+          469332,
+          523460,
+          488186,
+          401312,
+          344102,
+          291553,
+          296873,
+          315779,
+          618966,
+          9820531,
+          827997,
+          335762,
+          300966,
+          210092
+        ],
+        "source": "live"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 9,
+          "points": 79
+        },
+        "source": "live"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing"
+  }
+]
