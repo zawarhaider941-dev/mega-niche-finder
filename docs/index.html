@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mega Keyword Finder — free all-in-one keyword tool</title>
+<meta name="description" content="Free keyword finder: Google and YouTube suggestions, questions, intent, difficulty estimate, content brief and rank checklist. No signup.">
+<style>
+body{font-family:system-ui;background:#302321;color:#F3EAE1;margin:0;padding:1.2rem}
+main{max-width:920px;margin:auto}h1,h2{color:#D45A48}
+input{width:70%;padding:.8rem;border-radius:10px;border:1px solid #701F2C;font-size:1rem}
+button{background:#A52332;color:#F3EAE1;border:0;padding:.8rem 1.2rem;border-radius:10px;font-size:1rem;cursor:pointer}
+.card{background:#3d2c29;border:1px solid #701F2C;border-radius:14px;padding:1rem;margin:1rem 0}
+small{opacity:.75}li{margin:.25rem 0}.score{font-size:1.6rem;color:#D45A48;font-weight:700}
+</style></head><body><main>
+<h1>Mega Keyword Finder</h1>
+<p>Ek keyword dalo, pura rank plan lo. Suggestions, questions, intent,
+difficulty estimate, title ideas, content brief, internal links, schema,
+checklist. Free, no signup.</p>
+<p><input id="kw" placeholder="e.g. bakery website design" value="bakery website design">
+<button onclick="run()">Find</button></p>
+<div id="out"></div>
+<p><small>Honest: difficulty and CPC are labelled estimates, not paid-tool data.
+Ranking takes weeks to months and is never guaranteed. Built by
+<a style="color:#D45A48" href="https://zawar.me">Zawar Haider</a>.</small></p>
+</main>
+<script>
+const COMMERCIAL=["best","top","review","vs","compare","cheap","affordable","price","cost","buy","hire","service","near me"];
+const TRANS=["buy","order","book","hire","quote","near me","price","cost","cheap"];
+function intent(k){k=k.toLowerCase();
+ if(TRANS.some(w=>k.includes(w)))return"transactional";
+ if(COMMERCIAL.some(w=>k.includes(w)))return"commercial";
+ if(/^(how|what|why|when)\b/.test(k))return"informational";
+ return"navigational/general";}
+function suggest(q,ds){return new Promise(res=>{
+ const cb="cb"+Math.random().toString(36).slice(2);
+ const s=document.createElement("script");
+ const t=setTimeout(()=>{cleanup();res(null)},6000);
+ function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
+ window[cb]=d=>{cleanup();res((d&&d[1])||[])};
+ s.onerror=()=>{cleanup();res(null)};
+ s.src="https://suggestqueries.google.com/complete/search?client=chrome"
+   +(ds?"&ds="+ds:"")+"&q="+encodeURIComponent(q)+"&callback="+cb;
+ document.head.appendChild(s);});}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ul=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+async function run(){
+ const kw=document.getElementById("kw").value.trim(); if(!kw)return;
+ const out=document.getElementById("out"); out.innerHTML="<p>Loading live suggestions…</p>";
+ const [gs,ys,...qs]=await Promise.all([suggest(kw),suggest(kw,"yt"),
+   ...["how","what","why","best","cost of"].map(p=>suggest(p+" "+kw))]);
+ const live=gs!==null;
+ const google=gs||[], youtube=ys||[];
+ const questions=[...new Set(qs.flatMap(x=>x||[]))];
+ const buyer=questions.filter(q=>COMMERCIAL.some(w=>q.toLowerCase().includes(w)));
+ const all=[...new Set([...google,...youtube].map(s=>s.toLowerCase()))];
+ const saturation=Math.min(100,all.length*4);
+ const generality=Math.max(0,100-(kw.split(/\s+/).length-1)*22);
+ const density=all.length?all.filter(s=>COMMERCIAL.some(w=>s.includes(w))).length/all.length*100:40;
+ const diff=Math.round((0.4*saturation+0.35*generality+0.25*density)*10)/10;
+ const band=diff<20?"very easy":diff<35?"easy":diff<55?"possible":diff<75?"difficult":"hard";
+ const hits=COMMERCIAL.concat(TRANS).filter(w=>kw.toLowerCase().includes(w)).length;
+ const cpc=Math.min(12,0.15+hits*0.55+Math.max(0,diff-30)*0.03).toFixed(2);
+ const cap=kw[0].toUpperCase()+kw.slice(1);
+ const titles=[cap+": Complete Guide (2026)","Best "+cap+" — Prices, Pros and How to Choose",
+  "How Much Does "+cap+" Cost? Honest Price Breakdown",
+  cap+" Near You: What to Check Before You Buy",
+  cap+" Mistakes That Waste Money (And How to Avoid Them)"];
+ out.innerHTML=
+ `<div class="card"><span class="score">${diff}</span> difficulty estimate (${band})
+  · intent <b>${intent(kw)}</b> · CPC proxy estimate <b>$${cpc}</b>
+  <br><small>${live?"Live Google/YouTube suggestions":"Suggestions blocked by browser/network — try Python CLI"}.
+  Difficulty/CPC are estimates, not paid data.</small></div>
+  <div class="card"><h2>Google suggestions</h2>${ul(google)||"<p>None</p>"}
+  <h2>YouTube suggestions</h2>${ul(youtube)}</div>
+  <div class="card"><h2>Questions people ask (${questions.length})</h2>${ul(questions.slice(0,25))}
+  <h2>Buyer questions</h2>${ul(buyer.slice(0,10))}</div>
+  <div class="card"><h2>SERP title ideas</h2>${ul(titles)}</div>
+  <div class="card"><h2>Content brief</h2>${ul([
+   "H1: "+titles[0],"Answer main question in first 100 words",
+   "Sections: what/who, price breakdown (real numbers), how to choose, mistakes, FAQs, CTA",
+   "1200-2000 words if competitors are deep; match intent",
+   "Real proof only: own photos, real prices, named author. No fake reviews."])}</div>
+  <div class="card"><h2>Internal link plan</h2>
+  <p>Pillar: <b>${esc(kw)}</b>. Create/link cluster pages:</p>
+  ${ul(all.filter(s=>s!==kw.toLowerCase()).slice(0,6))}
+  <p>Link pillar and cluster pages both ways, descriptive anchors, no orphans.</p></div>
+  <div class="card"><h2>Schema suggestion</h2>${ul(
+   intent(kw)==="informational"?["Article","FAQPage (visible FAQs only)","BreadcrumbList"]
+   :["Service or Product","FAQPage (visible FAQs only)","BreadcrumbList","LocalBusiness if real local business"])}</div>
+  <div class="card"><h2>Rank checklist</h2>${ul([
+   "One keyword per page, intent matches page type",
+   "Title tag keyword early, ~60 chars, honest",
+   "Meta description benefit + keyword, unique",
+   "One H1, H2s answering real questions",
+   "Answer in first 100 words; real proof, no fake claims",
+   "3-5 internal links to this page",
+   "Compressed images, descriptive alt text",
+   "Schema added and validated",
+   "Mobile + PageSpeed basics fixed",
+   "Submit in Google Search Console, check indexing in 1-2 weeks",
+   "2-3 real backlinks: directories, profiles, guest posts. No link farms",
+   "Track weekly in Search Console; improve, do not rewrite daily",
+   "Honest: weeks to months. Nobody can guarantee position 1."])}</div>`;
+}
+run();
+</script></body></html>

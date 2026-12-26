@@ -85,6 +85,30 @@ def test_score_v2_ci_and_grade():
     v2b = score_v2(BASE, live, 50)
     assert (v2b["confidence_interval"][1] - v2b["confidence_interval"][0]) < (hi - lo)
 
+
+from keyword_finder import analyze_keyword, classify_intent, cpc_proxy
+
+def test_keyword_intent():
+    assert classify_intent("buy shoes near me") == "transactional"
+    assert classify_intent("best seo tools") == "commercial"
+    assert classify_intent("how to rank a website") == "informational"
+
+def test_keyword_analyze_all_in_one():
+    r = analyze_keyword("bakery website design",
+                        ["bakery website design cost", "bakery website templates"],
+                        ["bakery website design tutorial"],
+                        ["how much does bakery website design cost"])
+    for key in ["intent", "difficulty_estimate", "monetization", "trend",
+                "serp_title_ideas", "content_brief", "internal_link_plan",
+                "schema_suggestion", "rank_checklist"]:
+        assert key in r, key
+    assert len(r["serp_title_ideas"]) == 5 and len(r["rank_checklist"]) >= 10
+    assert "estimate" in r["monetization"]["basis"]
+
+def test_cpc_proxy_labelled():
+    c = cpc_proxy("best plumber near me cost", 60)
+    assert c["cpc_proxy_usd_estimate"] > 0 and "not Google Ads" in c["basis"]
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

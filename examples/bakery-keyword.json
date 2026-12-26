@@ -1,0 +1,108 @@
+{
+  "seed_keyword": "bakery website design",
+  "intent": "navigational/general",
+  "google_suggestions": [
+    "bakery website design",
+    "bakery website design ideas",
+    "bakery website design template",
+    "bakery website design inspiration",
+    "bakery website design figma",
+    "bakery website design examples",
+    "bakery website layout",
+    "best bakery website design",
+    "bakery website ui design",
+    "modern bakery website design"
+  ],
+  "youtube_suggestions": [
+    "bakery website design",
+    "bakery website design figma"
+  ],
+  "all_suggestions_count": 10,
+  "questions": {
+    "total_unique": 1,
+    "buyer_questions": [
+      "best bakery website design"
+    ],
+    "buyer_ratio": 1.0
+  },
+  "difficulty_estimate": {
+    "score": 38.1,
+    "band": "possible",
+    "basis": "estimate: suggestion saturation + generality + commercial density"
+  },
+  "monetization": {
+    "cpc_proxy_usd_estimate": 0.39,
+    "basis": "estimate only: buyer/commercial words + difficulty; not Google Ads CPC"
+  },
+  "trend": {
+    "label": "unknown",
+    "basis": "no Wikipedia title matched seed"
+  },
+  "serp_title_ideas": [
+    "Bakery website design: Complete Guide (2026)",
+    "Best Bakery website design \u2014 Prices, Pros and How to Choose",
+    "How Much Does Bakery website design Cost? Honest Price Breakdown",
+    "Bakery website design Near You: What to Check Before You Buy",
+    "Bakery website design Mistakes That Waste Money (And How to Avoid Them)"
+  ],
+  "content_brief": {
+    "target_keyword": "bakery website design",
+    "intent": "navigational/general",
+    "word_count_guide": "1200-2000 words if competitors are deep; match intent, not a magic number",
+    "h1": "Bakery website design: Complete Guide (2026)",
+    "sections": [
+      "Direct answer in first 100 words",
+      "What it is / who it is for",
+      "Price or cost breakdown (real numbers only)",
+      "How to choose / step by step",
+      "Common mistakes",
+      "FAQs from real questions below",
+      "Clear call to action"
+    ],
+    "faq_questions_to_answer": [
+      "best bakery website design"
+    ],
+    "eeat": "Show real experience: own photos, real prices, named author, dates. No fake reviews/stats."
+  },
+  "internal_link_plan": {
+    "pillar_page": "bakery website design",
+    "cluster_pages_to_create_or_link": [
+      "bakery website design examples",
+      "bakery website design figma",
+      "bakery website design ideas",
+      "bakery website design inspiration",
+      "bakery website design template",
+      "bakery website layout"
+    ],
+    "rule": "Link pillar <-> each cluster page with descriptive anchor text; link from homepage/services if relevant; no orphan pages."
+  },
+  "schema_suggestion": [
+    "Article",
+    "FAQPage (visible FAQs only)",
+    "BreadcrumbList",
+    "HowTo only if real steps shown (no rich-result promise)"
+  ],
+  "rank_checklist": [
+    "1. Pick ONE keyword per page. Check intent matches your page type.",
+    "2. Title tag: keyword early, under ~60 chars, click-worthy, honest.",
+    "3. Meta description: benefit + keyword, ~150 chars, unique per page.",
+    "4. One H1 with keyword. H2 sections answering real questions.",
+    "5. Answer the main question in the first 100 words.",
+    "6. Real proof: photos, prices, examples, named author. No fake claims.",
+    "7. Internal links: 3-5 relevant pages link to this page.",
+    "8. Images: descriptive filenames + alt text, compressed, WebP if possible.",
+    "9. Schema: add suggested types, validate in Rich Results Test.",
+    "10. Mobile + speed: test PageSpeed, fix LCP/CLS basics.",
+    "11. Submit URL in Google Search Console, check indexing after 1-2 weeks.",
+    "12. Get 2-3 real backlinks: directories, profiles, guest posts. No link farms.",
+    "13. Track position weekly in Search Console. Improve page, do not rewrite daily.",
+    "Honest: ranking takes weeks to months. Nobody can guarantee position 1."
+  ],
+  "honesty": "Suggestions/questions live if fetched; difficulty/CPC are labelled estimates; ranking never guaranteed.",
+  "live_status": {
+    "google_suggest": "live",
+    "youtube_suggest": "live",
+    "question_mining": "live",
+    "questions_found_total": 4
+  }
+}

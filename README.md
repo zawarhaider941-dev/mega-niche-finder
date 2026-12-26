@@ -55,3 +55,37 @@ estimates, paid data is not equal to ours.
 Live: https://github.com/zawarhaider941-dev/mega-niche-finder
 
 MIT License. See LICENSE.
+
+## All-in-one Keyword Finder (anyone can use)
+Web UI: `docs/index.html` (GitHub Pages). Python:
+```bash
+python3 src/keyword_cli.py "bakery website design" --html report.html --json report.json
+```
+Seed keyword gives: Google + YouTube suggestions, questions people ask,
+search intent, difficulty estimate, CPC/monetization proxy (labelled
+estimate, not real CPC), trend, SERP title ideas, content brief, internal
+link plan, schema suggestion, rank checklist.
+
+## Beginner guide: rank your site with this tool
+1. Socho customer Google par kya likhega. Woh seed keyword dalo.
+   Example: `bakery website design`, `plumber near me`, `seo services pakistan`.
+2. Suggestions dekho. Jo keyword lamba aur specific ho (3+ words),
+   difficulty kam hoti hai. `possible` ya `easy` band wala chuno.
+3. Intent check karo. Buy/cost/near me = paisa wala page banao.
+   How/what = guide wala page banao. Dono ek page par mat ghusao.
+4. Ek page = ek keyword. Title ideas mein se ek chuno, apne words mein likho.
+5. Content brief follow karo. Pehle 100 words mein seedha jawab.
+   Questions wale hisse ko FAQ bana kar jawab do.
+6. Asal proof dalo: apni photos, asal prices, apna naam. Fake review
+   ya fake number dala to Google aur customer dono pakad lenge.
+7. Internal links: apni site ke 3-5 relevant pages se is page ko link karo.
+   Cluster pages banao jo tool ne suggest kiye, sab ko aapas mein link karo.
+8. Schema suggestion add karo, Rich Results Test mein validate karo.
+9. Page publish karke Google Search Console mein URL submit karo.
+   1-2 haftay mein indexing check karo.
+10. Backlinks: directories, profiles (GitHub, Behance, LinkedIn),
+    guest posts. Link farm ya paid spam links kabhi nahi, site mar jayegi.
+11. Har haftay Search Console mein position dekho. Page behtar karo,
+    roz rewrite mat karo. Rank hafton se mahinon mein ata hai.
+12. Sach: koi tool position 1 guarantee nahi kar sakta. Ye tool sahi
+    keyword, sahi page aur sahi checklist deta hai. Kaam tumhara hai.
