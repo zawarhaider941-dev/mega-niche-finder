@@ -89,3 +89,7 @@ link plan, schema suggestion, rank checklist.
     roz rewrite mat karo. Rank hafton se mahinon mein ata hai.
 12. Sach: koi tool position 1 guarantee nahi kar sakta. Ye tool sahi
     keyword, sahi page aur sahi checklist deta hai. Kaam tumhara hai.
+
+## Expert tools reverse engineering
+
+41 expert tools, 11 categories: keyword, content, technical, links, local, rank, analytics, speed, schema, AI search, digital PR. Clean-room methods, implemented modules aur roadmap gaps: [expert-tools-reverse.md](expert-tools-reverse.md)

@@ -114,3 +114,35 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn(); print("PASS", name)
     print("ALL PASS")
+
+from expert_stack import (content_score, local_grid_score, rank_share_of_voice,
+                          link_quality, geo_visibility, pr_opportunity, expert_registry)
+
+def test_content_score_coverage():
+    comp=["bakery website design cost menu online ordering gallery reviews"]*3
+    good=content_score("# Bakery\nbakery website design cost menu online ordering gallery reviews "*5, comp, "bakery website")
+    bad=content_score("hello world", comp, "bakery website")
+    assert good["content_score"] > bad["content_score"] and good["grade"] in "ABC"
+
+def test_local_grid_solv():
+    r=local_grid_score([1,2,3,5,None,None,2,10,None])
+    assert r["share_of_local_voice_pct"]==44.4 and r["atrp"]>r["arp"]
+
+def test_rank_sov():
+    r=rank_share_of_voice([("a",1000,1),("b",1000,None)])
+    assert 40 < r["visibility_pct"] < 60 and r["top3"]==1
+
+def test_link_quality_toxic():
+    links=[{"domain":f"d{i}.com","anchor":"click here","trust":5,"topical_relevance":0.05} for i in range(5)]
+    r=link_quality(links)
+    assert r["toxic_links"]==5 and r["health_score"]<50
+
+def test_geo_and_pr():
+    runs=[{"prompt":"best bakery site","engine":"chatgpt","answer":"Zawar Haider builds","citations":["https://zawar.me/"]},
+          {"prompt":"x","engine":"perplexity","answer":"others","citations":["https://example.com"]}]
+    g=geo_visibility(runs,"Zawar Haider")
+    assert g["mention_rate_pct"]==50.0
+    p=pr_opportunity([{"title":"a","relevance":0.9,"outlet_authority":80,"days_left":1},
+                      {"title":"b","relevance":0.1,"outlet_authority":20,"days_left":13}])
+    assert p[0]["title"]=="a"
+    assert expert_registry()["tools_documented"]==41
