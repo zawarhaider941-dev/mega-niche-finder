@@ -7,6 +7,10 @@ Methods reverse-engineered from public tools (see research-tools.md):
 No ToS-violating scraping: official/public endpoints only, low rate, cached by caller.
 """
 import json, urllib.request, urllib.parse, urllib.error
+from datetime import datetime, timezone
+
+def _ts():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 UA = {"User-Agent": "MegaNicheFinder/1.0 (research; contact via zawar.me)"}
 
@@ -88,6 +92,9 @@ def collect_live(niche):
     out["github_ecosystem"] = {"value": gh, "source": "live" if gh else "missing"}
     qm = question_mining(seed)
     out["question_mining"] = {"value": qm, "source": "live" if qm else "missing"}
+    ts = _ts()
+    for v in out.values():
+        v["timestamp"] = ts  # proof: freshness of this fetch
     return out
 
 def github_ecosystem(seed):

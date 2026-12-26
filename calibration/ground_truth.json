@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "captured": "2026-12-26",
+  "rule": "No claim without proof: source, timestamp, sample size, confidence. Missing = NO DATA/unverified.",
+  "gsc_zawar_me": {
+    "source": "Google Search Console domain property zawar.me, owner account, read 2026-12-26 (recorded in seo-mastery/backlink-plan.md + us-ranking-plan.md; raw export not in repo = proof incomplete, re-export CSV to upgrade)",
+    "period": "last 28 days at read time",
+    "clicks": 3, "impressions": 29, "ctr_percent": 10.3, "avg_position": 10.4,
+    "indexed_pages": 9, "sitemap_urls": 30,
+    "tool_claims_to_check": {"sitemap_urls": 30, "traffic_band_low": 30, "traffic_band_high": 1800, "monetization_signal": "none found"}
+  },
+  "keyword_ordering_known": {
+    "source": "VALIDATION.md live Google/YouTube Suggest 2026-12-26 + known demand ordering (head term >> long-tail >> obscure)",
+    "expected_demand_order": ["seo", "best ai tools", "plumber near me", "bakery website design", "web designer multan", "xyzqw obscure zzzterm"],
+    "tool_demand_scores": {"seo": 85, "best ai tools": 46, "plumber near me": 40, "bakery website design": 37, "web designer multan": 28, "xyzqw obscure zzzterm": 15},
+    "suggest_sample_sizes": {"seo": [15, 15], "best ai tools": [15, 15], "plumber near me": [15, 5], "bakery website design": [12, 1], "web designer multan": [7, 0], "xyzqw obscure zzzterm": [0, 0]}
+  },
+  "ranked_sites_known": {
+    "source": "VALIDATION.md live DNS/fetch test 2026-12-26",
+    "sites": [
+      {"domain": "wikipedia.org", "known": "very high authority", "dns_pass": true, "html_bytes": 119992},
+      {"domain": "ahrefs.com", "known": "high authority SEO brand", "dns_pass": true, "html_bytes": 966717},
+      {"domain": "semrush.com", "known": "high authority SEO brand", "dns_pass": true, "html_bytes": 177525},
+      {"domain": "zawar.me", "known": "small new site, 9/30 indexed", "dns_pass": true, "html_bytes": 113263}
+    ]
+  }
+}

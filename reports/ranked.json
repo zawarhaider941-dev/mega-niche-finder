@@ -2,7 +2,7 @@
   {
     "name": "Local Multan business websites",
     "seed": "website designer multan",
-    "score": 62.5,
+    "score": 51.9,
     "parts": {
       "demand": 45.0,
       "growth": 33.4,
@@ -13,7 +13,7 @@
       "competition": 60,
       "difficulty": 35
     },
-    "chance_percent_estimate": 38,
+    "chance_percent_estimate": 24,
     "time_to_money": "days to 2 weeks",
     "money_path": "Rs25k website, Rs49k bundle, JazzCash advance",
     "live_signals": {
@@ -22,12 +22,14 @@
         "source": "live",
         "samples": [
           "website designer in multan"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:32+00:00"
       },
       "youtube_suggest_count": {
         "value": 0,
         "source": "live",
-        "samples": []
+        "samples": [],
+        "timestamp": "2026-12-26T20:48:32+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -47,21 +49,24 @@
           14188,
           14708
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:32+00:00"
       },
       "hn_buzz": {
         "value": {
           "stories": 2,
           "points": 12
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:32+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 0,
           "top_stars": 0
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:32+00:00"
       },
       "question_mining": {
         "value": {
@@ -69,15 +74,16 @@
           "buyer_questions": [],
           "buyer_ratio": 0
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:32+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 61.3,
+      "score_v2": 60.1,
       "confidence_interval": [
-        57.3,
-        65.3
+        56.1,
+        64.1
       ],
       "data_quality": {
         "grade": "A",
@@ -91,7 +97,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 39,
+      "chance_percent_estimate_v2": 38,
       "modules": {
         "keyword_difficulty": {
           "score": 43.5,
@@ -130,12 +136,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 63.2,
+      "confidence_interval": [
+        59.2,
+        67.2
+      ],
+      "chance_percent_estimate_v3": 37,
+      "verdict": "GO",
+      "competitor_gate": "pass",
+      "competitor": {
+        "score": 59.3,
+        "competitor_pressure": 45.0,
+        "serp_weakness": 55.7,
+        "authority_gap": 64.7,
+        "content_gap": 70,
+        "saturation_live": 5.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=website%20designer%20multan",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 1,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=website%20designer%20multan",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Multan/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=website%20designer%20multan&tags=story",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 2,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=website%20designer%20multan",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=website%20designer%20multan",
+          "timestamp": "2026-12-26T20:48:32+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 18,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "Toy store websites US",
     "seed": "toy store website",
-    "score": 60.2,
+    "score": 52.4,
     "parts": {
       "demand": 42.0,
       "growth": 40,
@@ -146,7 +257,7 @@
       "competition": 45,
       "difficulty": 40
     },
-    "chance_percent_estimate": 38,
+    "chance_percent_estimate": 28,
     "time_to_money": "1-4 weeks outreach",
     "money_path": "$495 website + Shopify setup",
     "live_signals": {
@@ -159,26 +270,30 @@
           "toy store website templates",
           "toy shops websites",
           "toy store web"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:54+00:00"
       },
       "youtube_suggest_count": {
         "value": 0,
         "source": "live",
-        "samples": []
+        "samples": [],
+        "timestamp": "2026-12-26T20:48:54+00:00"
       },
       "hn_buzz": {
         "value": {
-          "stories": 1588,
+          "stories": 1303,
           "points": 691
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:54+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 373,
           "top_stars": 23
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:54+00:00"
       },
       "question_mining": {
         "value": {
@@ -192,15 +307,16 @@
           ],
           "buyer_ratio": 0.714
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:54+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 60.8,
+      "score_v2": 59.9,
       "confidence_interval": [
-        54.4,
-        67.2
+        53.5,
+        66.3
       ],
       "data_quality": {
         "grade": "A",
@@ -213,7 +329,7 @@
         ],
         "live_ratio": 0.83
       },
-      "chance_percent_estimate_v2": 38,
+      "chance_percent_estimate_v2": 37,
       "modules": {
         "keyword_difficulty": {
           "score": 48.8,
@@ -257,12 +373,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 60.2,
+      "confidence_interval": [
+        53.8,
+        66.6
+      ],
+      "chance_percent_estimate_v3": 35,
+      "verdict": "TEST",
+      "competitor_gate": "pass",
+      "competitor": {
+        "score": 51.6,
+        "competitor_pressure": 48.7,
+        "serp_weakness": 51.4,
+        "authority_gap": 49.2,
+        "content_gap": 56.1,
+        "saturation_live": 50.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=toy%20store%20website",
+          "timestamp": "2026-12-26T20:48:54+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=toy%20store%20website",
+          "timestamp": "2026-12-26T20:48:54+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "NO DATA",
+          "verified": false,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/toy%20store%20website/monthly/2025100100/2026123100",
+          "timestamp": null,
+          "sample_size": 0,
+          "confidence": "none",
+          "note": "source missing/blocked; claim unverified, number nahi banaya"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=toy%20store%20website&tags=story",
+          "timestamp": "2026-12-26T20:48:54+00:00",
+          "sample_size": 1303,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=toy%20store%20website",
+          "timestamp": "2026-12-26T20:48:54+00:00",
+          "sample_size": 373,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=toy%20store%20website",
+          "timestamp": "2026-12-26T20:48:54+00:00",
+          "sample_size": 7,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 5,
+      "total_signals": 6,
+      "sample_size_total": 1693,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "Plumber/HVAC marketing + CallBackly",
     "seed": "plumber marketing",
-    "score": 66.1,
+    "score": 51.4,
     "parts": {
       "demand": 64.0,
       "growth": 58.1,
@@ -273,7 +494,7 @@
       "competition": 70,
       "difficulty": 55
     },
-    "chance_percent_estimate": 39,
+    "chance_percent_estimate": 21,
     "time_to_money": "2-6 weeks",
     "money_path": "CallBackly $19-79/mo + website $495",
     "live_signals": {
@@ -286,7 +507,8 @@
           "plumber marketing",
           "plumber marketing company",
           "plumber marketing usa reviews"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "youtube_suggest_count": {
         "value": 2,
@@ -294,7 +516,8 @@
         "samples": [
           "plumber marketing",
           "plumbing marketing ideas"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -314,25 +537,29 @@
           70263,
           14621
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "hn_buzz": {
         "value": {
-          "stories": 4,
-          "points": 4
+          "stories": 5,
+          "points": 10
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "reddit": {
         "value": null,
-        "source": "missing"
+        "source": "missing",
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 22,
           "top_stars": 3
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:44+00:00"
       },
       "question_mining": {
         "value": {
@@ -344,15 +571,16 @@
           ],
           "buyer_ratio": 0.6
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:44+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 58.5,
+      "score_v2": 57.0,
       "confidence_interval": [
-        54.5,
-        62.5
+        53.0,
+        61.0
       ],
       "data_quality": {
         "grade": "A",
@@ -366,7 +594,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 34,
+      "chance_percent_estimate_v2": 33,
       "modules": {
         "keyword_difficulty": {
           "score": 65.9,
@@ -375,10 +603,10 @@
           "live_inputs": true
         },
         "trend_velocity": {
-          "score": 54.7,
-          "label": "regular",
+          "score": 56.0,
+          "label": "growing",
           "wiki_velocity": 69.2,
-          "hn_buzz_score": 25.2,
+          "hn_buzz_score": 31.7,
           "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
         },
         "content_gap": {
@@ -409,12 +637,382 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 59.0,
+      "confidence_interval": [
+        55.0,
+        63.0
+      ],
+      "chance_percent_estimate_v3": 31,
+      "verdict": "TEST",
+      "competitor_gate": "capped: competition medium-high",
+      "competitor": {
+        "score": 38.8,
+        "competitor_pressure": 65.5,
+        "serp_weakness": 37.0,
+        "authority_gap": 46.6,
+        "content_gap": 42.9,
+        "saturation_live": 60.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=plumber%20marketing",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=plumber%20marketing",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 2,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Plumber/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=plumber%20marketing&tags=story",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 5,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=plumber%20marketing",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 22,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=plumber%20marketing",
+          "timestamp": "2026-12-26T20:48:44+00:00",
+          "sample_size": 5,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 59,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
+    }
+  },
+  {
+    "name": "Shopify stores Pakistan sellers",
+    "seed": "shopify store pakistan",
+    "score": 55.1,
+    "parts": {
+      "demand": 72.0,
+      "growth": 66.5,
+      "monetization": 80,
+      "buyer_intent": 85,
+      "content_gap": 60,
+      "fit": 85,
+      "competition": 65,
+      "difficulty": 45
+    },
+    "chance_percent_estimate": 25,
+    "time_to_money": "1-4 weeks",
+    "money_path": "Rs25-40k store setup",
+    "live_signals": {
+      "google_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "shopify store pakistan",
+          "shopify store pakistan online",
+          "shopify store pakistan price",
+          "shopify store pakistan online shopping",
+          "ecommerce store pakistan"
+        ],
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      },
+      "youtube_suggest_count": {
+        "value": 10,
+        "source": "live",
+        "samples": [
+          "shopify store pakistan",
+          "shopify store setup pakistan",
+          "shopify store design pakistan",
+          "shopify store payment setup pakistan",
+          "shopify store setting in pakistan"
+        ],
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      },
+      "wiki_pageviews": {
+        "value": [
+          42825,
+          46999,
+          43596,
+          46719,
+          44235,
+          42107,
+          41379,
+          48770,
+          48262,
+          48784,
+          50539,
+          51926,
+          64931,
+          74979,
+          54912
+        ],
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      },
+      "hn_buzz": {
+        "value": {
+          "stories": 0,
+          "points": 0
+        },
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      },
+      "github_ecosystem": {
+        "value": {
+          "total_repos": 7,
+          "top_stars": 1
+        },
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      },
+      "question_mining": {
+        "value": {
+          "total_unique": 16,
+          "buyer_questions": [
+            "best ecommerce store in pakistan",
+            "best products for shopify store in pakistan",
+            "best shopify store in pakistan",
+            "best shopify store names in pakistan",
+            "what are the best shopify stores"
+          ],
+          "buyer_ratio": 0.312
+        },
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:17+00:00"
+      }
+    },
+    "data_honesty": "estimates labelled; live signals marked live/missing",
+    "v2": {
+      "score_v2": 52.1,
+      "confidence_interval": [
+        48.1,
+        56.1
+      ],
+      "data_quality": {
+        "grade": "A",
+        "live_sources": [
+          "google_suggest_count",
+          "youtube_suggest_count",
+          "hn_buzz",
+          "github_ecosystem",
+          "question_mining",
+          "wiki_pageviews"
+        ],
+        "live_ratio": 1.0
+      },
+      "chance_percent_estimate_v2": 29,
+      "modules": {
+        "keyword_difficulty": {
+          "score": 66.8,
+          "band": "difficult",
+          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
+          "live_inputs": true
+        },
+        "trend_velocity": {
+          "score": 48.6,
+          "label": "regular",
+          "wiki_velocity": 56.6,
+          "hn_buzz_score": 0,
+          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        },
+        "content_gap": {
+          "score": 47.0,
+          "questions_found": 16,
+          "buyer_ratio": 0.312,
+          "sample_buyer_questions": [
+            "best ecommerce store in pakistan",
+            "best products for shopify store in pakistan",
+            "best shopify store in pakistan",
+            "best shopify store names in pakistan",
+            "what are the best shopify stores"
+          ],
+          "basis": "live question mining + analyst estimate"
+        },
+        "competitor_authority": {
+          "score": 45.8,
+          "github_repos": 7,
+          "github_top_stars": 1,
+          "directories_declared": [],
+          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        },
+        "monetization": {
+          "score": 50.8,
+          "price_anchors_usd_equiv": [
+            142.86
+          ],
+          "recurring_signal": false,
+          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        }
+      }
+    },
+    "v3": {
+      "score_v3": 58.2,
+      "confidence_interval": [
+        54.2,
+        62.2
+      ],
+      "chance_percent_estimate_v3": 30,
+      "verdict": "TEST",
+      "competitor_gate": "pass",
+      "competitor": {
+        "score": 42.2,
+        "competitor_pressure": 64.2,
+        "serp_weakness": 39.9,
+        "authority_gap": 54.2,
+        "content_gap": 47.0,
+        "saturation_live": 100,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=shopify%20store%20pakistan",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=shopify%20store%20pakistan",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Shopify/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=shopify%20store%20pakistan&tags=story",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=shopify%20store%20pakistan",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 7,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=shopify%20store%20pakistan",
+          "timestamp": "2026-12-26T20:49:17+00:00",
+          "sample_size": 16,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 58,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "US bakery websites",
     "seed": "bakery website design",
-    "score": 64.1,
+    "score": 53.7,
     "parts": {
       "demand": 52.0,
       "growth": 45,
@@ -425,7 +1023,7 @@
       "competition": 55,
       "difficulty": 40
     },
-    "chance_percent_estimate": 40,
+    "chance_percent_estimate": 27,
     "time_to_money": "1-4 weeks outreach",
     "money_path": "$495 website, $119/week video bundle",
     "live_signals": {
@@ -438,7 +1036,8 @@
           "bakery website design template",
           "bakery website design inspiration",
           "bakery website design figma"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:38+00:00"
       },
       "youtube_suggest_count": {
         "value": 2,
@@ -446,25 +1045,29 @@
         "samples": [
           "bakery website design",
           "bakery website design figma"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:38+00:00"
       },
       "hn_buzz": {
         "value": {
           "stories": 1,
           "points": 20
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:38+00:00"
       },
       "reddit": {
         "value": null,
-        "source": "missing"
+        "source": "missing",
+        "timestamp": "2026-12-26T20:48:38+00:00"
       },
       "github_ecosystem": {
         "value": {
-          "total_repos": 861,
+          "total_repos": 862,
           "top_stars": 62
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:38+00:00"
       },
       "question_mining": {
         "value": {
@@ -474,15 +1077,16 @@
           ],
           "buyer_ratio": 0.25
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:38+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 55.3,
+      "score_v2": 54.1,
       "confidence_interval": [
-        48.9,
-        61.7
+        47.7,
+        60.5
       ],
       "data_quality": {
         "grade": "A",
@@ -495,7 +1099,7 @@
         ],
         "live_ratio": 0.83
       },
-      "chance_percent_estimate_v2": 33,
+      "chance_percent_estimate_v2": 32,
       "modules": {
         "keyword_difficulty": {
           "score": 57.4,
@@ -521,7 +1125,7 @@
         },
         "competitor_authority": {
           "score": 61.3,
-          "github_repos": 861,
+          "github_repos": 862,
           "github_top_stars": 62,
           "directories_declared": [],
           "basis": "estimate: competition + GitHub ecosystem + declared directories"
@@ -536,12 +1140,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 57.9,
+      "confidence_interval": [
+        51.5,
+        64.3
+      ],
+      "chance_percent_estimate_v3": 31,
+      "verdict": "TEST",
+      "competitor_gate": "pass",
+      "competitor": {
+        "score": 41.9,
+        "competitor_pressure": 57.5,
+        "serp_weakness": 41.9,
+        "authority_gap": 38.7,
+        "content_gap": 44.3,
+        "saturation_live": 60.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=bakery%20website%20design",
+          "timestamp": "2026-12-26T20:48:38+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=bakery%20website%20design",
+          "timestamp": "2026-12-26T20:48:38+00:00",
+          "sample_size": 2,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "NO DATA",
+          "verified": false,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/bakery%20website%20design/monthly/2025100100/2026123100",
+          "timestamp": null,
+          "sample_size": 0,
+          "confidence": "none",
+          "note": "source missing/blocked; claim unverified, number nahi banaya"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=bakery%20website%20design&tags=story",
+          "timestamp": "2026-12-26T20:48:38+00:00",
+          "sample_size": 1,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=bakery%20website%20design",
+          "timestamp": "2026-12-26T20:48:38+00:00",
+          "sample_size": 862,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=bakery%20website%20design",
+          "timestamp": "2026-12-26T20:48:38+00:00",
+          "sample_size": 4,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 5,
+      "total_signals": 6,
+      "sample_size_total": 879,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "SEO services Pakistan/US",
     "seed": "seo services pakistan",
-    "score": 65.8,
+    "score": 49.7,
     "parts": {
       "demand": 69.0,
       "growth": 64.3,
@@ -552,7 +1261,7 @@
       "competition": 75,
       "difficulty": 50
     },
-    "chance_percent_estimate": 38,
+    "chance_percent_estimate": 19,
     "time_to_money": "2-8 weeks",
     "money_path": "Rs15-25k/mo local, $249/mo US",
     "live_signals": {
@@ -565,16 +1274,18 @@
           "seo in pakistan",
           "seo company pakistan",
           "seo company pakistan reviews"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:49+00:00"
       },
       "youtube_suggest_count": {
         "value": 3,
         "source": "live",
         "samples": [
           "seo in pakistan",
-          "seo earning in pakistan",
-          "seo freelancing"
-        ]
+          "seo kaj",
+          "seo earning in pakistan"
+        ],
+        "timestamp": "2026-12-26T20:48:49+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -594,21 +1305,24 @@
           165699,
           127917
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:49+00:00"
       },
       "hn_buzz": {
         "value": {
           "stories": 0,
           "points": 0
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:49+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 39,
           "top_stars": 5
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:49+00:00"
       },
       "question_mining": {
         "value": {
@@ -628,15 +1342,16 @@
           ],
           "buyer_ratio": 0.786
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:49+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 54.8,
+      "score_v2": 53.0,
       "confidence_interval": [
-        50.8,
-        58.8
+        49.0,
+        57.0
       ],
       "data_quality": {
         "grade": "A",
@@ -650,7 +1365,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 31,
+      "chance_percent_estimate_v2": 30,
       "modules": {
         "keyword_difficulty": {
           "score": 66.9,
@@ -695,166 +1410,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
-    }
-  },
-  {
-    "name": "Shopify stores Pakistan sellers",
-    "seed": "shopify store pakistan",
-    "score": 69.0,
-    "parts": {
-      "demand": 72.0,
-      "growth": 66.5,
-      "monetization": 80,
-      "buyer_intent": 85,
-      "content_gap": 60,
-      "fit": 85,
-      "competition": 65,
-      "difficulty": 45
     },
-    "chance_percent_estimate": 42,
-    "time_to_money": "1-4 weeks",
-    "money_path": "Rs25-40k store setup",
-    "live_signals": {
-      "google_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "shopify store pakistan",
-          "shopify store pakistan online",
-          "shopify store pakistan price",
-          "shopify store pakistan online shopping",
-          "ecommerce store pakistan"
-        ]
-      },
-      "youtube_suggest_count": {
-        "value": 10,
-        "source": "live",
-        "samples": [
-          "shopify store pakistan",
-          "shopify store setup pakistan",
-          "shopify store design pakistan",
-          "shopify store payment setup pakistan",
-          "shopify store setting in pakistan"
-        ]
-      },
-      "wiki_pageviews": {
-        "value": [
-          42825,
-          46999,
-          43596,
-          46719,
-          44235,
-          42107,
-          41379,
-          48770,
-          48262,
-          48784,
-          50539,
-          51926,
-          64931,
-          74979,
-          54912
-        ],
-        "source": "live"
-      },
-      "hn_buzz": {
-        "value": {
-          "stories": 0,
-          "points": 0
-        },
-        "source": "live"
-      },
-      "github_ecosystem": {
-        "value": {
-          "total_repos": 7,
-          "top_stars": 1
-        },
-        "source": "live"
-      },
-      "question_mining": {
-        "value": {
-          "total_unique": 16,
-          "buyer_questions": [
-            "best ecommerce store in pakistan",
-            "best products for shopify store in pakistan",
-            "best shopify store in pakistan",
-            "best shopify store names in pakistan",
-            "what are the best shopify stores"
-          ],
-          "buyer_ratio": 0.312
-        },
-        "source": "live"
-      }
-    },
-    "data_honesty": "estimates labelled; live signals marked live/missing",
-    "v2": {
-      "score_v2": 53.8,
+    "v3": {
+      "score_v3": 57.5,
       "confidence_interval": [
-        49.8,
-        57.8
+        53.5,
+        61.5
       ],
-      "data_quality": {
-        "grade": "A",
-        "live_sources": [
-          "google_suggest_count",
-          "youtube_suggest_count",
-          "hn_buzz",
-          "github_ecosystem",
-          "question_mining",
-          "wiki_pageviews"
-        ],
-        "live_ratio": 1.0
+      "chance_percent_estimate_v3": 29,
+      "verdict": "TEST",
+      "competitor_gate": "capped: competition medium-high",
+      "competitor": {
+        "score": 37.5,
+        "competitor_pressure": 66.8,
+        "serp_weakness": 33.9,
+        "authority_gap": 41.2,
+        "content_gap": 50.1,
+        "saturation_live": 65.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
       },
-      "chance_percent_estimate_v2": 31,
-      "modules": {
-        "keyword_difficulty": {
-          "score": 66.8,
-          "band": "difficult",
-          "basis": "estimate: competition + suggest saturation + authority proxy + seed generality",
-          "live_inputs": true
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=seo%20services%20pakistan",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
         },
-        "trend_velocity": {
-          "score": 48.6,
-          "label": "regular",
-          "wiki_velocity": 56.6,
-          "hn_buzz_score": 0,
-          "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=seo%20services%20pakistan",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 3,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
         },
-        "content_gap": {
-          "score": 47.0,
-          "questions_found": 16,
-          "buyer_ratio": 0.312,
-          "sample_buyer_questions": [
-            "best ecommerce store in pakistan",
-            "best products for shopify store in pakistan",
-            "best shopify store in pakistan",
-            "best shopify store names in pakistan",
-            "what are the best shopify stores"
-          ],
-          "basis": "live question mining + analyst estimate"
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Search%20engine%20optimization/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
         },
-        "competitor_authority": {
-          "score": 45.8,
-          "github_repos": 7,
-          "github_top_stars": 1,
-          "directories_declared": [],
-          "basis": "estimate: competition + GitHub ecosystem + declared directories"
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=seo%20services%20pakistan&tags=story",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 0,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
         },
-        "monetization": {
-          "score": 50.8,
-          "price_anchors_usd_equiv": [
-            142.86
-          ],
-          "recurring_signal": false,
-          "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=seo%20services%20pakistan",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 39,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=seo%20services%20pakistan",
+          "timestamp": "2026-12-26T20:48:49+00:00",
+          "sample_size": 14,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
         }
-      }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 81,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "WhatsApp automation for local shops",
     "seed": "whatsapp business automation",
-    "score": 65.6,
+    "score": 52.8,
     "parts": {
       "demand": 76.0,
       "growth": 53.8,
@@ -865,7 +1531,7 @@
       "competition": 60,
       "difficulty": 55
     },
-    "chance_percent_estimate": 40,
+    "chance_percent_estimate": 25,
     "time_to_money": "1-4 weeks",
     "money_path": "Rs15-30k setup + monthly",
     "live_signals": {
@@ -878,7 +1544,8 @@
           "whatsapp business automation free",
           "whatsapp business automation platform",
           "whatsapp business automation software"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:23+00:00"
       },
       "youtube_suggest_count": {
         "value": 10,
@@ -889,7 +1556,8 @@
           "whatsapp business automation n8n",
           "whatsapp business automation setup",
           "whatsapp business automation tutorial"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:23+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -909,21 +1577,24 @@
           723097,
           394309
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:23+00:00"
       },
       "hn_buzz": {
         "value": {
-          "stories": 21,
-          "points": 284
+          "stories": 25,
+          "points": 283
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:23+00:00"
       },
       "github_ecosystem": {
         "value": {
-          "total_repos": 930,
+          "total_repos": 931,
           "top_stars": 286
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:23+00:00"
       },
       "question_mining": {
         "value": {
@@ -934,15 +1605,16 @@
           ],
           "buyer_ratio": 0.133
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:23+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 51.7,
+      "score_v2": 50.2,
       "confidence_interval": [
-        47.7,
-        55.7
+        46.2,
+        54.2
       ],
       "data_quality": {
         "grade": "A",
@@ -956,7 +1628,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 29,
+      "chance_percent_estimate_v2": 28,
       "modules": {
         "keyword_difficulty": {
           "score": 69.0,
@@ -965,10 +1637,10 @@
           "live_inputs": true
         },
         "trend_velocity": {
-          "score": 63.8,
+          "score": 64.1,
           "label": "growing",
           "wiki_velocity": 52.6,
-          "hn_buzz_score": 63.9,
+          "hn_buzz_score": 65.5,
           "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
         },
         "content_gap": {
@@ -983,7 +1655,7 @@
         },
         "competitor_authority": {
           "score": 68.0,
-          "github_repos": 930,
+          "github_repos": 931,
           "github_top_stars": 286,
           "directories_declared": [],
           "basis": "estimate: competition + GitHub ecosystem + declared directories"
@@ -997,12 +1669,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 53.6,
+      "confidence_interval": [
+        49.6,
+        57.6
+      ],
+      "chance_percent_estimate_v3": 26,
+      "verdict": "TEST",
+      "competitor_gate": "capped: competition medium-high",
+      "competitor": {
+        "score": 34.6,
+        "competitor_pressure": 67.5,
+        "serp_weakness": 33.1,
+        "authority_gap": 32.0,
+        "content_gap": 46.0,
+        "saturation_live": 100,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=whatsapp%20business%20automation",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=whatsapp%20business%20automation",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/WhatsApp/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=whatsapp%20business%20automation&tags=story",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 25,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=whatsapp%20business%20automation",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 931,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=whatsapp%20business%20automation",
+          "timestamp": "2026-12-26T20:49:23+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 1006,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "AI influencer Amazon finds",
     "seed": "amazon finds",
-    "score": 52.1,
+    "score": 31.4,
     "parts": {
       "demand": 92.0,
       "growth": 49.7,
@@ -1013,7 +1790,7 @@
       "competition": 90,
       "difficulty": 60
     },
-    "chance_percent_estimate": 26,
+    "chance_percent_estimate": 3,
     "time_to_money": "2-6 months",
     "money_path": "Amazon affiliate commission",
     "live_signals": {
@@ -1026,18 +1803,20 @@
           "amazon finds for women",
           "amazon finds for men",
           "amazon finds india instagram"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:48:59+00:00"
       },
       "youtube_suggest_count": {
         "value": 10,
         "source": "live",
         "samples": [
           "amazon finds",
-          "amazon finds for teens",
           "amazon finds 2026",
           "amazon finds for men",
-          "amazon finds for home"
-        ]
+          "amazon finds for home",
+          "amazon finds clothes"
+        ],
+        "timestamp": "2026-12-26T20:48:59+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -1057,21 +1836,24 @@
           354758,
           264836
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:59+00:00"
       },
       "hn_buzz": {
         "value": {
           "stories": 1031,
           "points": 509
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:59+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 1598,
           "top_stars": 2481
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:59+00:00"
       },
       "question_mining": {
         "value": {
@@ -1093,15 +1875,16 @@
           ],
           "buyer_ratio": 0.394
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:48:59+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 38.8,
+      "score_v2": 36.4,
       "confidence_interval": [
-        34.8,
-        42.8
+        32.4,
+        40.4
       ],
       "data_quality": {
         "grade": "A",
@@ -1115,7 +1898,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 17,
+      "chance_percent_estimate_v2": 15,
       "modules": {
         "keyword_difficulty": {
           "score": 90.6,
@@ -1157,12 +1940,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 41.5,
+      "confidence_interval": [
+        37.5,
+        45.5
+      ],
+      "chance_percent_estimate_v3": 14,
+      "verdict": "AVOID",
+      "competitor_gate": "blocked: competitors bohat zyada/mazboot",
+      "competitor": {
+        "score": 15.0,
+        "competitor_pressure": 90.4,
+        "serp_weakness": 9.0,
+        "authority_gap": 7.8,
+        "content_gap": 48.8,
+        "saturation_live": 100,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=amazon%20finds",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=amazon%20finds",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Amazon%20%28company%29/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=amazon%20finds&tags=story",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 1031,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=amazon%20finds",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 1598,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=amazon%20finds",
+          "timestamp": "2026-12-26T20:48:59+00:00",
+          "sample_size": 33,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 2697,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "Short-form clipping campaigns",
     "seed": "clip rewards",
-    "score": 41.9,
+    "score": 23.7,
     "parts": {
       "demand": 75.0,
       "growth": 35.0,
@@ -1173,7 +2061,7 @@
       "competition": 85,
       "difficulty": 45
     },
-    "chance_percent_estimate": 19,
+    "chance_percent_estimate": 3,
     "time_to_money": "days, tiny amounts",
     "money_path": "$1.50-5 per 1k approved views",
     "live_signals": {
@@ -1186,7 +2074,8 @@
           "clip reward bot",
           "clip rewards campaign",
           "rewards clip art"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:06+00:00"
       },
       "youtube_suggest_count": {
         "value": 5,
@@ -1197,7 +2086,8 @@
           "ssemble clipper rewards",
           "content rewards clip kaise banaye",
           "content rewards clipfarm"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:06+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -1217,21 +2107,24 @@
           343361,
           219851
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:06+00:00"
       },
       "hn_buzz": {
         "value": {
-          "stories": 83,
+          "stories": 64,
           "points": 244
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:06+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 56,
           "top_stars": 53
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:06+00:00"
       },
       "question_mining": {
         "value": {
@@ -1241,15 +2134,16 @@
           ],
           "buyer_ratio": 1.0
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:06+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 31.7,
+      "score_v2": 29.5,
       "confidence_interval": [
-        27.7,
-        35.7
+        25.5,
+        33.5
       ],
       "data_quality": {
         "grade": "A",
@@ -1263,7 +2157,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 13,
+      "chance_percent_estimate_v2": 12,
       "modules": {
         "keyword_difficulty": {
           "score": 79.1,
@@ -1272,10 +2166,10 @@
           "live_inputs": true
         },
         "trend_velocity": {
-          "score": 58.8,
+          "score": 58.3,
           "label": "growing",
           "wiki_velocity": 39.2,
-          "hn_buzz_score": 75.8,
+          "hn_buzz_score": 73.3,
           "basis": "estimate+live: wiki slope, HN buzz, analyst growth"
         },
         "content_gap": {
@@ -1303,12 +2197,117 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 38.1,
+      "confidence_interval": [
+        34.1,
+        42.1
+      ],
+      "chance_percent_estimate_v3": 13,
+      "verdict": "AVOID",
+      "competitor_gate": "capped: competition high, sirf test",
+      "competitor": {
+        "score": 25.2,
+        "competitor_pressure": 79.0,
+        "serp_weakness": 22.2,
+        "authority_gap": 29.2,
+        "content_gap": 35.8,
+        "saturation_live": 75.0,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=clip%20rewards",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=clip%20rewards",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 5,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/TikTok/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=clip%20rewards&tags=story",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 64,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=clip%20rewards",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 56,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=clip%20rewards",
+          "timestamp": "2026-12-26T20:49:06+00:00",
+          "sample_size": 1,
+          "confidence": "low",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 151,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   },
   {
     "name": "Roblox story reels",
     "seed": "roblox stories",
-    "score": 40.4,
+    "score": 21.9,
     "parts": {
       "demand": 88.0,
       "growth": 30.0,
@@ -1319,7 +2318,7 @@
       "competition": 85,
       "difficulty": 50
     },
-    "chance_percent_estimate": 18,
+    "chance_percent_estimate": 3,
     "time_to_money": "2-6 months",
     "money_path": "Facebook monetization, uncertain",
     "live_signals": {
@@ -1332,7 +2331,8 @@
           "roblox stories text to speech",
           "roblox stories rp",
           "roblox stories tiktok"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:11+00:00"
       },
       "youtube_suggest_count": {
         "value": 10,
@@ -1343,7 +2343,8 @@
           "roblox stories berry avenue",
           "roblox stories in this town",
           "roblox stories sus"
-        ]
+        ],
+        "timestamp": "2026-12-26T20:49:11+00:00"
       },
       "wiki_pageviews": {
         "value": [
@@ -1363,21 +2364,24 @@
           300966,
           210092
         ],
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:11+00:00"
       },
       "hn_buzz": {
         "value": {
           "stories": 9,
           "points": 79
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:11+00:00"
       },
       "github_ecosystem": {
         "value": {
           "total_repos": 246,
-          "top_stars": 501
+          "top_stars": 502
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:11+00:00"
       },
       "question_mining": {
         "value": {
@@ -1395,15 +2399,16 @@
           ],
           "buyer_ratio": 0.409
         },
-        "source": "live"
+        "source": "live",
+        "timestamp": "2026-12-26T20:49:11+00:00"
       }
     },
     "data_honesty": "estimates labelled; live signals marked live/missing",
     "v2": {
-      "score_v2": 28.2,
+      "score_v2": 26.0,
       "confidence_interval": [
-        24.2,
-        32.2
+        22.0,
+        30.0
       ],
       "data_quality": {
         "grade": "A",
@@ -1417,7 +2422,7 @@
         ],
         "live_ratio": 1.0
       },
-      "chance_percent_estimate_v2": 10,
+      "chance_percent_estimate_v2": 8,
       "modules": {
         "keyword_difficulty": {
           "score": 86.0,
@@ -1448,7 +2453,7 @@
         "competitor_authority": {
           "score": 80.2,
           "github_repos": 246,
-          "github_top_stars": 501,
+          "github_top_stars": 502,
           "directories_declared": [],
           "basis": "estimate: competition + GitHub ecosystem + declared directories"
         },
@@ -1459,6 +2464,111 @@
           "basis": "estimate: analyst monetization + ticket anchors (PKR/280) + recurring + buyer words"
         }
       }
+    },
+    "v3": {
+      "score_v3": 35.4,
+      "confidence_interval": [
+        31.4,
+        39.4
+      ],
+      "chance_percent_estimate_v3": 10,
+      "verdict": "AVOID",
+      "competitor_gate": "blocked: competitors bohat zyada/mazboot",
+      "competitor": {
+        "score": 20.7,
+        "competitor_pressure": 85.1,
+        "serp_weakness": 15.9,
+        "authority_gap": 19.8,
+        "content_gap": 45.6,
+        "saturation_live": 100,
+        "basis": "RANGE ESTIMATE/unverified: competition estimate + KD proxy + authority proxy + seed generality + live suggest saturation; live SERP top-10 proof NO DATA"
+      },
+      "weights": {
+        "competitor_opportunity": 0.35,
+        "monetization": 0.18,
+        "buyer_intent": 0.12,
+        "demand": 0.1,
+        "fit": 0.1,
+        "growth": 0.05,
+        "content_gap": 0.05,
+        "v1_score": 0.05
+      },
+      "basis": "competitor-first v3; estimates unverified, proof bundle alag hai"
+    },
+    "proof": {
+      "records": [
+        {
+          "signal": "google_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=roblox%20stories",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "youtube_suggest_count",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=roblox%20stories",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 10,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "wiki_pageviews",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/all-agents/Roblox/monthly/2025100100/2026123100",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 15,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "hn_buzz",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://hn.algolia.com/api/v1/search?query=roblox%20stories&tags=story",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 9,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "github_ecosystem",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://api.github.com/search/repositories?q=roblox%20stories",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 246,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        },
+        {
+          "signal": "question_mining",
+          "badge": "LIVE REAL",
+          "verified": true,
+          "source_link": "https://suggestqueries.google.com/complete/search?client=firefox&q=roblox%20stories",
+          "timestamp": "2026-12-26T20:49:11+00:00",
+          "sample_size": 22,
+          "confidence": "medium",
+          "note": "public endpoint live fetch; sample size upar hai"
+        }
+      ],
+      "verified_count": 6,
+      "total_signals": 6,
+      "sample_size_total": 312,
+      "confidence": "medium",
+      "analyst_estimates": {
+        "badge": "UNVERIFIED",
+        "verified": false,
+        "note": "competition/demand/monetization analyst estimates hain; SERP/backlink proof ke baghair fact nahi",
+        "serp_evidence": "NO DATA \u2014 live SERP top-10 fetch nahi hai; competitor strength proxy estimate hai"
+      },
+      "generated_at": "2026-12-26T20:49:23+00:00"
     }
   }
 ]
