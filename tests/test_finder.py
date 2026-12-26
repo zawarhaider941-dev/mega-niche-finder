@@ -257,6 +257,30 @@ def test_proof_no_proof_no_claim():
     assert "NO DATA" in proof_summary(b)
     assert b["analyst_estimates"]["verified"] is False
 
+# ---- hash-free / NO DATA audit fix (2026-12-26) ----
+def test_keyword_spelling_no_hash_difference():
+    # Mandatory audit pairs: sirf spelling badli, score farq zero.
+    for a, b in [("plumber near me", "plumbers near me"), ("seo", "seoo")]:
+        ra, rb = analyze_keyword(a), analyze_keyword(b)
+        assert ra["difficulty_estimate"] == rb["difficulty_estimate"], (a, b)
+        assert ra["monetization"] == rb["monetization"], (a, b)
+        ra2 = analyze_keyword(a, [], [], [])
+        rb2 = analyze_keyword(b, [], [], [])
+        assert ra2["difficulty_estimate"] == rb2["difficulty_estimate"], (a, b)
+
+def test_keyword_missing_live_no_fake_neutral():
+    # Live suggestions missing: weight redistribute, fake 40/50 nahi.
+    # Sirf generality bachta hai: 1 word = 100, 3 words = 56.
+    assert analyze_keyword("seo")["difficulty_estimate"]["score"] == 100
+    assert analyze_keyword("bakery website design")["difficulty_estimate"]["score"] == 56
+
+def test_js_source_hash_free():
+    path = os.path.join(os.path.dirname(__file__), "..", "docs", "assets", "app.js")
+    src = open(path).read()
+    assert "function hash(" not in src and "function rnd(" not in src
+    assert "rnd(" not in src
+    assert "NO DATA" in src and "NO_DATA_TERMS" in src
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

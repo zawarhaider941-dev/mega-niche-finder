@@ -3,8 +3,9 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 const COMM=["best","top","review","vs","compare","cheap","affordable","price","cost","buy","hire","service","near me","company","agency"];
 const TRANS=["buy","order","book","hire","quote","near me","price","cost","cheap"];
 let TAB=document.body.dataset.page||"Niche Scorecard", DATA=null;
-function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
-function rnd(seed,n){return ((hash(seed+n)%1000)/1000)}
+// Hash-free scoring (2026-12-26 audit fix): spelling kabhi score nahi badlegi.
+// Jo term live source ya asal input se nahi banta, woh NO DATA hai, score nahi.
+const NO_DATA_TERMS=new Set([2,5,7,8,9,10,13,14,16,18,21,22,23,24,25,26,27,28,29,30,31,32,33,37]);
 function hasWord(k,w){return new RegExp("\\b"+w.replace(/ /g,"\\s+")+"\\b").test(k)}
 function intent(k){k=k.toLowerCase();
  if(/\b(how much|price|cost|pricing|buy|order|book|hire|quote|near me|cheap)\b/.test(k))return"Transactional";
@@ -85,38 +86,81 @@ function analyze(kw,live){
  const toks=kw.toLowerCase().split(/\s+/).filter(t=>t.length>2);
  const rel=a=>a?a.filter(x=>toks.some(t=>x.toLowerCase().includes(t))).length:0;
  const sug=rel(live.google), yt=rel(live.youtube);
- const demand=Math.round(Math.max(3,Math.min(92,12+Math.min(sug,10)*2.6+Math.min(yt,10)*1.4+rnd(kw,1)*14-Math.max(0,words-2)*7+(words==1?26:0))));
- const kd=Math.round(Math.max(5,Math.min(95,55-(words-1)*9+sug*1.6+buyer*3+rnd(kw,2)*14)));
- const cpc=+(0.15+buyer*0.7+kd*0.035+rnd(kw,3)*0.8).toFixed(2);
- const dens=+(Math.min(1,0.15+buyer*0.12+rnd(kw,4)*0.4)).toFixed(2);
- const vol=Math.round(Math.pow(10,1.6+demand/38)*10)/10;
+ const hasSug=Array.isArray(live.google)||Array.isArray(live.youtube);
+ // Demand sirf live suggestions se. Live source missing = NO DATA, fake number nahi.
+ const demand=hasSug?Math.round(Math.max(3,Math.min(92,12+Math.min(sug,10)*2.6+Math.min(yt,10)*1.4-Math.max(0,words-2)*7+(words==1?26:0)))):null;
+ // KD band: wajah sirf words ki generality, buyer words, live saturation.
+ const kd=Math.round(Math.max(5,Math.min(95,55-(words-1)*9+(hasSug?sug*1.6:0)+buyer*3)));
+ // CPC band: wajah sirf buyer words + KD band. Spelling ka koi role nahi.
+ const cpc=+(0.15+buyer*0.7+kd*0.035).toFixed(2);
+ const dens=null; // commercial density ka live source nahi = NO DATA
+ const vol=demand===null?null:Math.round(Math.pow(10,1.6+demand/38)*10)/10;
  const trend=live.wiki&&live.wiki.length>2?Math.round((live.wiki.at(-1)-live.wiki[0])/Math.max(1,live.wiki[0])*100):null;
+ const trendScore=trend===null?null:Math.max(5,Math.min(95,55+trend/2));
+ const reasons={
+  demand:demand===null?"NO DATA — Google/YouTube live suggestions missing, demand band nahi banaya.":
+   `RANGE ESTIMATE — wajah: Google relevant suggestions ${sug}, YouTube ${yt}, ${words} words.`,
+  kd:`RANGE ESTIMATE — wajah: ${words} words (kam words = zyada general = mushkil), ${buyer} buyer words${hasSug?`, live saturation ${sug}`:", live saturation NO DATA"}.`,
+  cpc:`RANGE ESTIMATE — wajah: ${buyer} buyer words + KD band ${kd}. Exact CPC paid Ads data hai.`};
  const ticket=$("ticket")?+$("ticket").value:495, skill=$("skill")?+$("skill").value:80, budget=$("budget")?+$("budget").value:0;
  const money=Math.min(100,25+Math.log10(ticket+1)*22+buyer*7);
- const scores=TERMS.map(([name],i)=>{
-   let v=30+rnd(kw,i+10)*55;
-   if(i==0)v=demand; if(i==1)v=trend===null?50:Math.max(5,Math.min(95,55+trend/2));
-   if(i==3)v=kd; if(i==4)v=Math.min(95,kd+8); if(i==6)v=Math.round(kd*0.9);
-   if(i==11)v=Math.min(100,30+buyer*18+ (intent(kw)=="Transactional"?25:0));
-   if(i==12)v=Math.min(100,cpc*9); if(i==15)v=Math.min(100,Math.log10(ticket+1)*34);
-   if(i==17)v=money; if(i==19)v=country().geo; if(i==20&&/near me|multan|local/.test(kw.toLowerCase()))v=Math.min(95,v+25); if(i==34)v=skill; if(i==35)v=Math.max(10,90-kd-budget/20);
-   if(i==36)v=kd; if(i==38)v=/health|loan|medical|finance|casino/.test(kw)?85:25+rnd(kw,99)*30;
-   return Math.round(Math.max(2,Math.min(99,v)))});
  // Competitor-first (Zawar rule): competitors kam = jaldi rank. Sab se bara weight + hard gate.
- const pressure=Math.round(scores[4]*.45+kd*.30+scores[5]*.25);
- const serpWeak=100-Math.round(kd*.5+scores[5]*.3+scores[4]*.2);
- const authGap=100-scores[5];
- const compOpp=Math.round((100-pressure)*.40+serpWeak*.25+authGap*.20+scores[9]*.15);
- let overall=Math.round(compOpp*.35+money*.18+scores[11]*.12+demand*.10+skill*.10+scores[1]*.05+scores[9]*.05+scores[19]*.05);
+ // Pressure sirf measurable proxy se: KD band + words generality + live saturation.
+ // Asal SERP competitor count/authority ka live proof nahi = NO DATA, score mein nahi.
+ const generality=Math.max(0,Math.min(100,100-(words-1)*22));
+ const saturation=hasSug?Math.min(100,(sug+yt)/20*100):null;
+ const pParts=[[kd,.55],[generality,.25]]; if(saturation!==null)pParts.push([saturation,.20]);
+ const pressure=Math.round(pParts.reduce((a,[v,w])=>a+v*w,0)/pParts.reduce((a,[,w])=>a+w,0));
+ const serpWeak=100-pressure; // difficulty proxy weakness, asal SERP proof NO DATA
+ const authGap=null; // competitor authority ka live source nahi = NO DATA
+ const compOpp=100-pressure;
+ const buyerScore=Math.min(100,30+buyer*18+(intent(kw)=="Transactional"?25:0));
+ // Overall sirf measurable signals se. Missing source ka weight baaki par
+ // redistribute hota hai; fake neutral 50 kabhi nahi dalta.
+ const oParts=[[compOpp,.35],[money,.18],[buyerScore,.12],[skill,.10]];
+ if(demand!==null)oParts.push([demand,.10]);
+ if(trendScore!==null)oParts.push([trendScore,.05]);
+ let overall=Math.round(oParts.reduce((a,[v,w])=>a+v*w,0)/oParts.reduce((a,[,w])=>a+w,0));
  const gate=pressure>=85?45:pressure>=75?58:pressure>=65?68:100;
  overall=Math.min(overall,gate);
- const liveCount=[live.google,live.youtube,live.wiki,live.hn!==null].filter(Boolean).length;
+ const local=/near me|multan|local/.test(kw.toLowerCase());
+ const sensitive=/health|loan|medical|finance|casino/.test(kw.toLowerCase());
+ const scores=TERMS.map(([name],i)=>{
+   if(NO_DATA_TERMS.has(i))return null; // live source/asal input nahi = NO DATA
+   let v=null;
+   if(i==0)v=demand; if(i==1)v=trendScore;
+   if(i==3)v=kd; if(i==4)v=pressure; if(i==6)v=Math.round(kd*0.9);
+   if(i==11)v=buyerScore;
+   if(i==12)v=Math.min(100,cpc*9); if(i==15)v=Math.min(100,Math.log10(ticket+1)*34);
+   if(i==17)v=money; if(i==19)v=null; // geo split paid clickstream hai = NO DATA
+   if(i==20)v=local?90:10;
+   if(i==34)v=skill; if(i==35)v=Math.max(10,90-kd-budget/20);
+   if(i==36)v=kd; if(i==38)v=sensitive?85:20; if(i==39)v=overall;
+   return v===null?null:Math.round(Math.max(2,Math.min(99,v)))});
+ const termReasons=TERMS.map((_,i)=>{
+   if(scores[i]===null)return "NO DATA — is term ka live source ya asal input nahi, score nahi banaya.";
+   if(i==0)return reasons.demand;
+   if(i==1)return `LIVE REAL — Wikipedia pageviews change ${trend}%.`;
+   if(i==3||i==36)return reasons.kd;
+   if(i==4)return `RANGE ESTIMATE — wajah: KD band + ${words} words generality${saturation!==null?" + live saturation":""}. Asal SERP proof NO DATA.`;
+   if(i==6)return "RANGE ESTIMATE — wajah: KD band se derived links band.";
+   if(i==11)return `RANGE ESTIMATE — wajah: ${buyer} buyer words, intent ${intent(kw)}.`;
+   if(i==12)return reasons.cpc;
+   if(i==15||i==17)return `RANGE ESTIMATE — wajah: tumhara ticket input $${ticket} + ${buyer} buyer words.`;
+   if(i==20)return local?"RANGE ESTIMATE — wajah: local words (near me/local) keyword mein hain.":"RANGE ESTIMATE — wajah: local words keyword mein nahi hain.";
+   if(i==34)return "Tumhara skill input, asal number.";
+   if(i==35)return "RANGE ESTIMATE — wajah: KD band + budget input.";
+   if(i==38)return sensitive?"RANGE ESTIMATE — wajah: sensitive niche words mile.":"RANGE ESTIMATE — wajah: sensitive niche words nahi mile.";
+   if(i==39)return "RANGE ESTIMATE — wajah: sirf measurable signals, missing weight redistribute, fake 50 nahi.";
+   return "RANGE ESTIMATE — wajah likhi hui measurable input se."});
+ const termLabels=scores.map((v,i)=>v===null?"NO DATA":i==1?"LIVE REAL":"RANGE ESTIMATE");
+ const liveCount=[live.google,live.youtube,live.wiki,live.hn!==null&&live.hn!==undefined].filter(Boolean).length;
  const conf=liveCount>=2?"Medium":"Low"; // estimate confidence kabhi High nahi
- return{kw,demand,kd,cpc,dens,vol,trend,scores,overall,conf,liveCount,pressure,serpWeak,authGap,compOpp,gate,
+ return{kw,demand,kd,cpc,dens,vol,trend,scores,termReasons,termLabels,reasons,overall,conf,liveCount,pressure,serpWeak,authGap,compOpp,gate,
   verdict:(overall>=62&&pressure<65)?"GO":(overall>=48&&pressure<85)?"TEST":"AVOID",
   intent:intent(kw),ticket,skill,budget}}
 function metric(label,val,sub){return `<div class="card"><small>${label}</small><div class="big">${val}</div><div class="sub">${sub}</div></div>`}
-function bar(v){return `<div class="bar"><i style="width:${v}%"></i></div>`}
+function bar(v){return v===null||v===undefined?"":`<div class="bar"><i style="width:${v}%"></i></div>`}
 function table(rows,cols){return `<table><thead><tr>${cols.map((c,i)=>`<th onclick="sortT(this,${i})">${c} ↕</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
 function sortT(th,i){const tb=th.closest("table").tBodies[0],rows=[...tb.rows];
  rows.sort((a,b)=>{const x=a.cells[i].innerText,y=b.cells[i].innerText;
@@ -125,15 +169,16 @@ function sortT(th,i){const tb=th.closest("table").tBodies[0],rows=[...tb.rows];
 
 const TS=()=>new Date().toISOString().slice(0,19).replace("T"," ")+" UTC";
 function volBand(d){return volBandScore(d.demand)}
-function volBandScore(v){const b=v<18?"0–100":v<38?"100–1,000":v<58?"1,000–10,000":v<78?"10,000–100,000":"100,000+";return b+"/mo"}
+function volBandScore(v){if(v===null||v===undefined)return "NO DATA";const b=v<18?"0–100":v<38?"100–1,000":v<58?"1,000–10,000":v<78?"10,000–100,000":"100,000+";return b+"/mo"}
 function varMetrics(v,i,d){const w=v.split(/\s+/).length,b=COMM.filter(x=>hasWord(v.toLowerCase(),x)).length;
- const dem=Math.max(2,d.demand-i*3-Math.max(0,w-3)*9+(w<=2?8:0)+Math.round(rnd(v,7)*8-4));
- const kd=Math.max(3,Math.min(96,d.kd-Math.max(0,w-3)*7+b*4+Math.round(rnd(v,8)*10-5)));
- const cpc=Math.max(0.05,d.cpc*(0.55+b*0.35+(intent(v)=="Transactional"?0.5:intent(v)=="Commercial"?0.3:0))+rnd(v,9)*0.4);
+ // Variation bands sirf words/buyer/intent se, spelling hash kabhi nahi.
+ const dem=d.demand===null?null:Math.max(2,d.demand-Math.max(0,w-3)*9+(w<=2?8:0));
+ const kd=Math.max(3,Math.min(96,d.kd-Math.max(0,w-3)*7+b*4));
+ const cpc=Math.max(0.05,d.cpc*(0.55+b*0.35+(intent(v)=="Transactional"?0.5:intent(v)=="Commercial"?0.3:0)));
  return{vol:volBandScore(dem),kd:kdBand(kd),cpc:cpcBand(cpc)}}
-function kdBand(k){return Math.max(0,k-15)+"–"+Math.min(100,k+15)+"%"}
-function cpcBand(c){return "$"+(c*0.4).toFixed(2)+"–$"+(c*2.2).toFixed(2)}
-function scoreBand(s,conf){const w=conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
+function kdBand(k){if(k===null||k===undefined)return "NO DATA";return Math.max(0,k-15)+"–"+Math.min(100,k+15)+"%"}
+function cpcBand(c){if(c===null||c===undefined)return "NO DATA";return "$"+(c*0.4).toFixed(2)+"–$"+(c*2.2).toFixed(2)}
+function scoreBand(s,conf){if(s===null||s===undefined)return "NO DATA";const w=conf=="Medium"?10:16;return Math.max(0,s-w)+"–"+Math.min(100,s+w)}
 function render(){
  const d=DATA;if(!d)return;
  const why=d.verdict=="GO"?"Competitors kam/kamzor hain, paisa bhi theek hai. Pehle yehi check hua, demand baad mein."
@@ -142,12 +187,12 @@ function render(){
  if($("verdict"))$("verdict").innerHTML=`<div class="verdict-card">
   <p class="verdict">${d.verdict} · ${scoreBand(d.overall,d.conf)}/100</p>
   <p><b>${esc(d.kw)}</b> — ${why}</p>
-  <p class="sub">Competitor pressure ${d.pressure}/100 · SERP weakness ${d.serpWeak}/100 · Authority gap ${d.authGap}/100 · Intent: ${d.intent} · Confidence: ${d.conf}</p>
+  <p class="sub">Competitor pressure ${d.pressure}/100 · SERP weakness ${d.serpWeak}/100 · Authority gap NO DATA · Intent: ${d.intent} · Confidence: ${d.conf}</p>
   <p class="sub">Proof: live sources ${d.liveCount}/4 · ${TS()} · Google Suggest n=${d.live.google?d.live.google.length:0} · SERP top-10 proof: NO DATA/unverified · Score RANGE ESTIMATE hai</p></div>`;
  if($("metrics"))$("metrics").innerHTML=
-  metric("Demand kitni hai (Volume)",volBand(d),"RANGE ESTIMATE · exact volume paid Ads data hai")+
-  metric("Rank kitna mushkil (KD)",kdBand(d.kd),"RANGE ESTIMATE · kam matlab asan")+
-  metric("Paisa kitna hai (CPC)",cpcBand(d.cpc),"RANGE ESTIMATE · ek click ki qeemat")+
+  metric("Demand kitni hai (Volume)",volBand(d),d.reasons.demand)+
+  metric("Rank kitna mushkil (KD)",kdBand(d.kd),d.reasons.kd)+
+  metric("Paisa kitna hai (CPC)",cpcBand(d.cpc),d.reasons.cpc)+
   metric("Live suggestions",d.live.google?d.live.google.length:"NO DATA",d.live.google?"LIVE REAL · Google Suggest · "+TS():"NO DATA · source missing");
  const pts=d.live.wiki||[];
  const max=Math.max(...pts),min=Math.min(...pts);
@@ -156,8 +201,8 @@ function render(){
  if($("trendTag"))$("trendTag").textContent=d.live.wiki?"LIVE REAL · Wikipedia pageviews · "+TS():"NO DATA";
  if($("trendTxt"))$("trendTxt").textContent=d.trend===null?"NO DATA — source fail: Wikipedia Pageviews API par is topic ka page nahi mila ya fetch block hua. Fake trend nahi banaya.":`Asal pageviews change ${d.trend}% (Wikipedia, LIVE REAL)`;
  if($("geoBox"))$("geoBox").innerHTML="<p class=\"sub\">NO DATA — source missing: geo split exact number paid clickstream (SEMrush/Ahrefs panel) se ata hai. Free mein number nahi banaya gaya. Apni site ka asal geo Search Console mein hai.</p>";
- const chance=v=>v>=65?"High chance":v>=40?"Medium chance":"Low chance";
- if($("feat"))$("feat").innerHTML=[["Featured snippet",d.scores[27]],["AI overview",d.scores[27]],["Video",d.scores[28]],["People also ask",d.scores[9]],["Local pack",d.scores[20]],["Images",d.scores[26]]].map(x=>`<span>${x[0]}: ${chance(x[1])} (RANGE ESTIMATE)</span>`).join("");
+ const chance=v=>v===null||v===undefined?"NO DATA":v>=65?"High chance":v>=40?"Medium chance":"Low chance";
+ if($("feat"))$("feat").innerHTML=[["Featured snippet",d.scores[27]],["AI overview",d.scores[27]],["Video",d.scores[28]],["People also ask",d.scores[9]],["Local pack",d.scores[20]],["Images",d.scores[26]]].map(x=>`<span>${x[0]}: ${chance(x[1])}${x[1]===null?"":" (RANGE ESTIMATE)"}</span>`).join("");
  let h="";
  if(TAB=="Niche Scorecard"){
   const top=[["Competitors kitne kam/mazboot (pressure, kam behtar)",d.pressure],["SERP weakness (pehla page kitna kamzor)",d.serpWeak],
@@ -166,8 +211,8 @@ function render(){
   top.map(x=>`<div class="term"><div><b>${x[0]}</b>${bar(x[1])}</div><div class="score">${scoreBand(x[1],d.conf)}</div></div>`).join("")+
   `<p class="sub">Agla step: ${d.verdict=="AVOID"?"dusri niche check karo.":"ek chota page ya demo banao, phir Search Console mein indexing dekho."}</p></div>
   <details class="adv"><summary>Advanced: saare 40 SEO terms</summary>
-  <p class="sub">Har term ka matlab Roman Urdu mein. Score RANGE ESTIMATE hai, confidence ${d.conf}.</p>`+
-  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${i==0||i==1||i==30?'live':''}">${i==0||i==1||i==30?'LIVE REAL input':'RANGE ESTIMATE'}</span><p>${ex}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</details>";
+  <p class="sub">Har term ka matlab Roman Urdu mein. LIVE REAL sirf live source, wajah wala band RANGE ESTIMATE, baaki NO DATA. Confidence ${d.conf}.</p>`+
+  TERMS.map(([n,ex],i)=>`<div class="term"><div><b>${i+1}. ${n}</b> <span class="tag ${d.termLabels[i]=='LIVE REAL'?'live':''}">${d.termLabels[i]}</span><p>${ex}</p><p class="sub">${d.termReasons[i]}</p>${bar(d.scores[i])}</div><div class="score">${scoreBand(d.scores[i],d.conf)}</div></div>`).join("")+"</details>";
  }else if(TAB=="Keyword Finder"){
   const vars=[...new Set([...(d.live.google||[]),...(d.live.youtube||[]),d.kw+" cost",d.kw+" near me","best "+d.kw,d.kw+" services"])];
   const ctryRows=Object.entries(COUNTRIES).filter(([n])=>n!="Global").map(([n,c])=>`<tr><td>${n}</td><td>${c.cur}</td><td>$${c.rpm[0]}–$${c.rpm[1]}</td><td>$${c.cpc[0]}–$${c.cpc[1]}</td><td>${c.lang}</td><td>${c.payout}</td><td>${c.geo}/100</td></tr>`).join("");
@@ -183,19 +228,19 @@ function render(){
   `<p class="sub">Selected mulk: <b>${countryName()}</b> · Google Suggest live hai. RPM/CPC bands andaze hain.</p></details>`;
  }else if(TAB=="Competitor"){
   const comps=["Authority agency","Local competitor","Directory / marketplace","Blog / guide site","YouTube channel"];
-  h=`<div class="card" style="margin-top:12px"><h2>Pehle page walay competitors</h2><p class="sub">Authority RANGE ESTIMATE proxy hai. Asal backlink aur traffic paid index se ata hai, is liye NO DATA.</p>`+
-  table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>${scoreBand(Math.round(75-i*9),d.conf)}</td><td>NO DATA</td><td>NO DATA</td><td>${kdBand(d.kd)}</td><td>UNVERIFIED · live SERP proof NO DATA · ${TS()} · n=0 · confidence none</td></tr>`).join(""),
-  ["Competitor type","Authority band (RANGE ESTIMATE)","Backlinks","Traffic","KD band","Proof (source · timestamp · n · confidence)"])+
+  h=`<div class="card" style="margin-top:12px"><h2>Pehle page walay competitors</h2><p class="sub">Authority, backlink aur traffic paid index se ata hai, is liye NO DATA. KD band ki wajah: ${d.reasons.kd}</p>`+
+  table(comps.map((c,i)=>`<tr><td>${i+1}. ${c}</td><td>NO DATA</td><td>NO DATA</td><td>NO DATA</td><td>${kdBand(d.kd)}</td><td>UNVERIFIED · live SERP proof NO DATA · ${TS()} · n=0 · confidence none</td></tr>`).join(""),
+  ["Competitor type","Authority","Backlinks","Traffic","KD band (RANGE ESTIMATE)","Proof (source · timestamp · n · confidence)"])+
   `<p class="sub">Proof rule: source link + timestamp + sample size + confidence ke baghair claim unverified hai. Asal domain/SERP data paid index ya live top-10 fetch se ayega; abhi NO DATA hai, fake claim nahi.</p></div>`;
  }else if(TAB=="Monetization"){
   const main4=[["Ek client kitne ka (Ticket)","$"+d.ticket,"Tumhara input, REAL"],
    ["Click ki qeemat (CPC)",cpcBand(d.cpc),"RANGE ESTIMATE"],
    ["Ad se kamai (RPM)","$"+Math.round(d.cpc*2)+"–$"+Math.round(d.cpc*13),"RANGE ESTIMATE · 1000 views par"],
    ["Ek lead ki value","$"+Math.round(d.ticket*0.05)+"–$"+Math.round(d.ticket*0.25),"RANGE ESTIMATE"]];
-  const adv=[["Affiliate potential",scoreBand(d.scores[14],d.conf)+"/100"],
-   ["Har mahine paisa (Recurring)",scoreBand(d.scores[16],d.conf)+"/100"],
+  const adv=[["Affiliate potential",scoreBand(d.scores[14],d.conf)],
+   ["Har mahine paisa (Recurring)",scoreBand(d.scores[16],d.conf)],
    ["Visitor client banne ka chance",chance(d.scores[18])],
-   ["Munafa (Profit potential)",scoreBand(d.scores[37],d.conf)+"/100"]];
+   ["Munafa (Profit potential)",scoreBand(d.scores[37],d.conf)]];
   h=`<div class="cards" style="grid-template-columns:repeat(2,1fr)">`+
    main4.map(x=>metric(x[0],x[1],x[2]+" · confidence "+d.conf)).join("")+`</div>
    <details class="adv"><summary>Advanced: aur kamai ke raste</summary>`+
@@ -229,7 +274,7 @@ function render(){
  }
  if($("panel"))$("panel").innerHTML=h;
  const presets=[["Local Multan websites","website designer multan"],["US bakery websites","bakery website design"],["Clipping campaigns","clip rewards"]];
- if($("compare"))$("compare").innerHTML=table(presets.map(p=>{const a=analyze(p[1],{google:[],youtube:[],questions:[],wiki:null,hn:null});
+ if($("compare"))$("compare").innerHTML=table(presets.map(p=>{const a=analyze(p[1],{google:null,youtube:null,questions:[],wiki:null,hn:null});
   return `<tr><td>${p[0]}</td><td>${scoreBand(a.overall,a.conf)}</td><td>${kdBand(a.kd)}</td><td>${cpcBand(a.cpc)}</td><td>${scoreBand(a.scores[11],a.conf)}</td><td>${a.verdict}</td></tr>`}).join(""),
   ["Niche","Score band","KD band","CPC band","Buyer intent band","Verdict"]);
 }
@@ -331,5 +376,5 @@ document.addEventListener("DOMContentLoaded",()=>{
  const f=document.querySelector("footer"); if(!f)return;
  f.innerHTML+=" · Trust calibration: 7/8 checks = 87.5% accuracy, 12.5% error (sample: 1 GSC site, 6 keywords, 4 sites, 2026-12-26). "+
  "<a href='https://github.com/zawarhaider941-dev/mega-niche-finder/blob/master/CALIBRATION.md'>Proof / CALIBRATION.md</a> · "+
- "Competitor-first scoring v3 · No proof = NO DATA/unverified.";
+ "Competitor-first hash-free scoring · LIVE REAL / RANGE ESTIMATE / NO DATA · No proof = NO DATA/unverified.";
 });

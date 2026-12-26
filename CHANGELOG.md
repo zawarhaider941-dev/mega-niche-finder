@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.1 — 2026-12-26 hash hatao, NO DATA fix (audit)
+- `hash()`/`rnd()` scoring se poori tarah hata diya. Spelling score nahi badlegi:
+  `plumber near me` = `plumbers near me`, `seo` = `seoo` (JS + Python tests).
+- 24 hash terms + geo split ab score ki jagah NO DATA. Demand live suggestions
+  ke baghair NO DATA, trend missing par fake 50 nahi.
+- Overall verdict sirf measurable signals se (live suggestions/trend, buyer
+  words, ticket, skill, labelled difficulty band, competitor-first pressure).
+  Missing source ka weight redistribute, fake neutral nahi.
+- Demand/KD/CPC bands ke saath ek-line wajah. Labels: LIVE REAL /
+  RANGE ESTIMATE / NO DATA.
+- Python `keyword_finder`: missing suggestions par fake neutral 40 hata diya.
+
 ## v3.0 — 2026-12-26 competitor-first + proof + calibration
 - Scoring: competitor opportunity 35% (heaviest), demand 10%, growth 5%.
   Hard gate pressure >=85 cap 45 AVOID, >=75 cap 58, >=65 cap 68.

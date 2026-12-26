@@ -101,14 +101,21 @@ def analyze_keyword(seed, google_suggestions=None, youtube_suggestions=None,
     qs = questions or []
     all_sugg = sorted(set([s.lower() for s in gs + ys]))
     intent = classify_intent(seed)
-    # Difficulty estimate: saturation + generality + commercial density
-    saturation = min(100, len(all_sugg) * 4)
+    # Difficulty estimate: saturation + generality + commercial density.
+    # Hash-free / NO DATA rule (2026-12-26 audit): missing live suggestions
+    # ka weight redistribute hota hai, fake neutral 40/50 kabhi nahi.
     generality = max(0, 100 - (len(seed.split()) - 1) * 22)
-    commercial_density = (sum(1 for s in all_sugg
-                              if any(w in s for w in COMMERCIAL)) /
-                          len(all_sugg) * 100) if all_sugg else 40
-    difficulty = round(0.4 * saturation + 0.35 * generality +
-                       0.25 * commercial_density, 1)
+    parts = [(generality, 0.35)]
+    if google_suggestions is not None or youtube_suggestions is not None:
+        saturation = min(100, len(all_sugg) * 4)
+        parts.append((saturation, 0.4))
+        if all_sugg:
+            commercial_density = (sum(1 for s in all_sugg
+                                      if any(w in s for w in COMMERCIAL)) /
+                                  len(all_sugg) * 100)
+            parts.append((commercial_density, 0.25))
+    difficulty = round(sum(v * w for v, w in parts) /
+                       sum(w for _, w in parts), 1)
     band = ("very easy" if difficulty < 20 else "easy" if difficulty < 35 else
             "possible" if difficulty < 55 else "difficult" if difficulty < 75 else "hard")
     qclass = classify_questions(qs)
