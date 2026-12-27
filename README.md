@@ -121,3 +121,7 @@ Trust calibration: **7/8 = 87.5% accuracy, 12.5% error** (chota sample:
 1 GSC site zawar.me, 6 keywords, 4 ranked sites). Detail `CALIBRATION.md`,
 ground truth `calibration/ground_truth.json`, reproduce koi bhi:
 `python3 scripts/calibrate.py --write`
+
+## Related project
+
+[PriceMyService](https://pricemyservice.app/) — free pricing calculators for local service businesses, built by Zawar Haider.
